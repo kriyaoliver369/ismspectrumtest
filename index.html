@@ -260,6 +260,10 @@
 
       <div class="mt-5 p-4 rounded-xl bg-parchment border border-borderwarm space-y-3">
         <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-burgundy">Example Jurisdictions &amp; Streams</div>
+          <p id="modal-examples" class="text-sm text-ink font-bold mt-1 leading-relaxed"></p>
+        </div>
+        <div class="pt-2 border-t border-borderwarm/70">
           <div class="text-xs font-bold uppercase tracking-widest text-gold">Historical Roots &amp; Lineage</div>
           <p id="modal-roots" class="text-sm text-ink mt-1 leading-relaxed"></p>
         </div>
@@ -357,38 +361,41 @@
     const ARCHETYPES = [
       {
         id: "aglipayan-ifi",
-        name: "Aglipayan / Philippine Independent",
+        name: "Liberation & Peoples' Sacramentalist",
         stream: "Historic & National",
-        category: "National · Anti-Colonial · Ecumenical",
+        category: "Inculturated · Anti-Colonial · Ecumenical",
+        examples: "Iglesia Filipina Independiente (Aglipayan / IFI) & Global South inculturated national churches",
         motto: "Pro Deo et Patria — inculturated liturgy and solidarity with the people.",
-        desc: "You stand in the vibrant spirit of the Iglesia Filipina Independiente (IFI): deeply sacramental, fiercely anti-colonial, socially engaged with working families, and warmly ecumenical across global Catholic and Anglican communions.",
-        roots: "Proclaimed in 1902 by Filipino labor pioneer Isabelo de los Reyes with Gregorio Aglipay as first Obispo Máximo; today millions strong and in full communion with the Union of Utrecht and the Anglican Communion.",
-        liturgy: "Misa Filipina / Vernacular Peoples' Eucharist",
+        desc: "You unite historic Catholic sacraments with anti-colonial dignity, inculturated vernacular worship, advocacy for working families and migrants, and generous global ecumenism.",
+        roots: "Exemplified since 1902 by the Iglesia Filipina Independiente (proclaimed by labor pioneer Isabelo de los Reyes with Obispo Máximo Gregorio Aglipay), today millions strong and in full communion with Utrecht and the Anglican Communion.",
+        liturgy: "Inculturated Peoples' Mass (e.g., Misa Filipina)",
         thinkers: "Gregorio Aglipay, Dom Carlos Duarte Costa, Marcus Borg",
         motif: "national_ifi",
         target: { t: 62, p: 86, e: 28, l: 74, b: 82 }
       },
       {
         id: "pncc-scranton",
-        name: "Polish National Catholic (PNCC)",
+        name: "Synodal Parish Traditionalist",
         stream: "Historic & National",
-        category: "Synodal · Traditional · Parish-Centered",
-        motto: "Traditional sacraments, married pastors, and parishes governed by the people.",
-        desc: "You embody the classic Polish National Catholic ethos: orthodox Catholic sacraments and Eucharistic reverence paired with married clergy, vernacular worship, and democratic synods where lay parishioners have a real voice.",
-        roots: "Founded in 1897 in Scranton, Pennsylvania under Prime Bishop Francis Hodur; consecrated in the Old Catholic succession (1907) and steward of the Union of Scranton declaration.",
-        liturgy: "PNCC Vernacular Mass & Feast of the Word of God",
+        category: "Synodal · Traditional · Parish-Governed",
+        examples: "Polish National Catholic Church (PNCC), Union of Scranton & Nordic Catholic Church",
+        motto: "Traditional sacraments, married pastors, and parishes governed with the laity.",
+        desc: "You pair orthodox Catholic sacraments and deep Eucharistic reverence with married clergy, vernacular worship, and democratic synods where lay parishioners share real stewardship alongside their bishops.",
+        roots: "Pioneered in 1897 in Scranton, Pennsylvania under Prime Bishop Francis Hodur (consecrated in the Old Catholic line in 1907) and carried forward today across Union of Scranton parishes.",
+        liturgy: "Vernacular Parish Mass & Feast of the Word of God",
         thinkers: "Francis Hodur, St. Irenaeus of Lyons, Martin Luther",
         motif: "synodal_pncc",
         target: { t: 84, p: 44, e: 20, l: 72, b: 48 }
       },
       {
         id: "bncc-icab",
-        name: "Brazilian National-Catholic (ICAB / BNCC)",
+        name: "Pastoral Solidarity Independent",
         stream: "Historic & National",
-        category: "Pastoral · Socially Active · Duarte Costa Line",
-        motto: "The Bishop of the Poor's legacy: fearless pastoral mercy and open doors.",
-        desc: "Like Dom Carlos Duarte Costa, you believe sacraments belong to ordinary working people, not distant palaces. You pair warm Catholic devotion and married priesthood with outspoken compassion for the marginalized.",
-        roots: "Established in 1945 in Brazil by Dom Carlos Duarte Costa (former Roman Bishop of Botucatu and titular Bishop of Maura), whose courageous consecrations became a foundational lineage for modern ISM jurisdictions worldwide.",
+        category: "Populist · Socially Active · Pastoral Mercy",
+        examples: "Brazilian Catholic Apostolic Church (ICAB / BNCC) & Duarte Costa–lineage pastoral churches",
+        motto: "Sacraments belong to working families and the poor—never to distant palaces.",
+        desc: "You believe the altar exists to comfort and empower ordinary people. You combine warm Catholic devotion, Marian piety, and married priesthood with outspoken pastoral mercy and zero curial elitism.",
+        roots: "Catalyzed in 1945 by Dom Carlos Duarte Costa ('Bishop of the Poor' and founder of ICAB in Brazil), whose courageous consecrations became one of the primary episcopal lineages across the modern ISM.",
         liturgy: "Vernacular Apostolic Mass of Pastoral Solidarity",
         thinkers: "Dom Carlos Duarte Costa, Gregorio Aglipay, John Wesley",
         motif: "brazilian_icab",
@@ -396,12 +403,13 @@
       },
       {
         id: "mosc-syriac-eastern",
-        name: "MOSC & Syriac / Eastern-Lineage Independent",
+        name: "Eastern-Rite & Syriac Sacramentalist",
         stream: "Eastern & Old Catholic",
-        category: "Syriac & Oriental Roots · Mystical · High Ritual",
+        category: "Syriac & Byzantine Roots · Mystical · High Ritual",
+        examples: "Malankara-Syriac (MOSC / Alvarez–Vilatte) heritage, American Orthodox (Ofiesh) & Eastern-rite ISM synods",
         motto: "Antiochian incense, icons of light, and the ancient Syrian succession.",
-        desc: "Your heart beats with the Christian East. Drawn to the Malankara-Syriac and Byzantine heritage woven into ISM history, you cherish theosis, smoking thuribles, chanted anaphoras, and the healing mystery of the sacraments.",
-        roots: "Honors the historic 1889–1892 Colombo consecrations under Malankara Orthodox Syrian (MOSC) / Syrian Patriarchate authority via Mar Julius I (Alvarez) to Joseph René Vilatte, alongside Archbishop Aftimios Ofiesh's Western-language Orthodox vision.",
+        desc: "Your heart beats with the Christian East. Drawn to the Syriac-Oriental and Byzantine heritage woven into Independent Sacramental history, you cherish theosis, smoking thuribles, chanted anaphoras, and the healing mystery of the altar.",
+        roots: "Honors the 1889–1892 Colombo consecrations under Malankara Orthodox Syrian (MOSC) / Syrian Patriarchate authority via Mar Julius I (Alvarez) to Joseph René Vilatte, alongside Archbishop Aftimios Ofiesh's indigenous Western Orthodoxy.",
         liturgy: "Divine Liturgy of St. James or St. John Chrysostom",
         thinkers: "Mar Julius I (Alvarez), Aftimios Ofiesh, St. Gregory of Nyssa, Joseph René Vilatte",
         motif: "syriac_eastern",
@@ -409,25 +417,27 @@
       },
       {
         id: "old-catholic-utrecht",
-        name: "Classic Old Catholic (Utrecht Style)",
+        name: "Classic Synodal Old Catholic",
         stream: "Eastern & Old Catholic",
-        category: "Synodal · Historic · Sober Dignity",
+        category: "Conciliar · Patristic · Sober Dignity",
+        examples: "Old Catholic Churches of the Union of Utrecht & European-model Old Catholic synods",
         motto: "Ancient undivided faith, married clergy, and clean canonical paperwork.",
-        desc: "You stand in the measured dignity of Utrecht: loyal to the undivided early Church, synodal accountability, educated clergy, and vernacular liturgy—thoroughly Catholic without ultramontane papal centralism.",
-        roots: "Anchored in the ancient See of Utrecht (1723) and the 1889 Declaration of Utrecht, rejecting Vatican I's papal infallibility in favor of conciliar, historic Catholicity.",
-        liturgy: "Old Catholic Utrecht Rite in the Vernacular",
+        desc: "You stand in measured conciliar dignity: loyal to the undivided early Church, synodal accountability, educated clergy, and vernacular liturgy—thoroughly Catholic without ultramontane papal centralism.",
+        roots: "Anchored in the ancient See of Utrecht (1723) and the 1889 Declaration of Utrecht, rejecting Vatican I's papal infallibility in favor of patristic, conciliar Catholicity.",
+        liturgy: "Classic Old Catholic Rite in the Vernacular",
         thinkers: "St. Irenaeus of Lyons, Arnold Harris Mathew, N. T. Wright",
         motif: "utrecht",
         target: { t: 80, p: 56, e: 24, l: 70, b: 60 }
       },
       {
         id: "traditionalist-old-roman",
-        name: "Traditionalist Independent (Pre-Vatican II / Old Roman)",
+        name: "Pre-Conciliar & Old Roman Traditionalist",
         stream: "Eastern & Old Catholic",
         category: "Traditionalist · Strict Form & Matter",
+        examples: "Old Roman Catholic jurisdictions (Mathew & Carfora lines) & Independent Traditional Latin chapels",
         motto: "Latin, lace, six beeswax candles, and zero interest in liturgical experiments.",
-        desc: "You treasure the timeless precision, reverence, and doctrinal clarity of historic Western Catholicism—strict sacramental form, matter, and intent, Gregorian chant, and the classical Missal—unencumbered by modern bureaucratic politics.",
-        roots: "Flowing through Old Roman Catholic episcopal lines (such as Arnold Harris Mathew and Carmel Henry Carfora), preserving classical Tridentine and pre-conciliar Catholic worship.",
+        desc: "You treasure the timeless precision, reverence, and doctrinal clarity of historic Western Catholicism—strict sacramental form, matter, and intent, Gregorian chant, and the classical Missal—independent of modern Vatican bureaucracy.",
+        roots: "Flowing through Old Roman Catholic episcopal lines in Britain and North America (such as Arnold Harris Mathew and Carmel Henry Carfora), preserving classical Tridentine worship.",
         liturgy: "1962 Roman Missal / Traditional Western Rite",
         thinkers: "St. Thomas Aquinas, St. Ignatius of Antioch, Arnold Harris Mathew",
         motif: "tridentine",
@@ -435,77 +445,97 @@
       },
       {
         id: "lineage-collector",
-        name: "Lineage Collector / Eclectic Bridge-Builder",
+        name: "Multi-Lineage Bridge-Builder",
         stream: "Eastern & Old Catholic",
-        category: "Multi-Lineage · Intercommunion · Archivist",
+        category: "Convergent · Intercommunion · Archivist",
+        examples: "Cross-lineage ISM concordat communions & Vilatte / Mathew / Duarte Costa / Utrecht archival sees",
         motto: "Five apostolic lines framed on the wall and wide-open intercommunion.",
-        desc: "You love both the intricate family tree of the ISM—where Utrecht, Syrian-Malankara, Brazilian, and Polish streams converge—and the ecumenical generosity of building concordats rather than turf wars.",
-        roots: "Carries forward the cross-pollinating spirit of Vilatte, Mathew, Duarte Costa, and modern concordat bishops who unite Eastern and Western successions under one hospitable roof.",
-        liturgy: "Pontifical Convergent High Mass with Concordat Commemorations",
+        desc: "You love both the intricate historical family tree of the movement—where Utrecht, Syrian-Malankara, Brazilian, and Polish lines intersect—and the ecumenical generosity of signing concordats rather than fighting turf wars.",
+        roots: "Carries forward the cross-pollinating spirit of bishops and archivists who unite Eastern and Western apostolic streams under one hospitable roof.",
+        liturgy: "Pontifical Convergent Mass with Concordat Commemorations",
         thinkers: "Joseph René Vilatte, Aftimios Ofiesh, Arnold Harris Mathew",
         motif: "lineage_bridge",
         target: { t: 76, p: 52, e: 50, l: 88, b: 95 }
       },
       {
         id: "affirming-sacramentalist",
-        name: "Affirming / Progressive Sacramentalist",
+        name: "Affirming & Inclusive Sacramentalist",
         stream: "Affirming & Critical",
-        category: "Inclusive · Open Table · Justice-Driven",
+        category: "Traditional-Progressive · Open Table · Inclusive Orders",
+        examples: "Catholic Apostolic Church of Antioch (Spruit–Newman branch), Ecumenical Catholic Communion (ECC) & Inclusive Catholic parishes",
         motto: "Valid sacraments, wide-open altar rails, and zero institutional gatekeeping.",
-        desc: "For you, Independent Catholicism exists to heal what rigid institutions fractured. You unite real historic sacraments with full women's and LGBTQ+ ordination, an open communion rail, and joyful community justice.",
-        roots: "Flourishing across modern Ecumenical Catholic, Inclusive Catholic, and independent affirming parishes born over the past half-century of sacramental renewal.",
-        liturgy: "Inclusive Egalitarian & Justice-Oriented Eucharist",
-        thinkers: "Marcus Borg, John Shelby Spong, Dom Carlos Duarte Costa",
+        desc: "You hold together recognizable Catholic liturgy and valid apostolic sacraments with wholehearted progressive inclusion—women's and LGBTQ+ ordination, an open communion rail, and active pastoral justice.",
+        roots: "Pioneered early in the ISM by Herman Adrian & Matriarch Meri Louise Spruit's women's ordinations (carried forward in a grounded traditional-progressive Catholic key by CACA under Bp. Mark Newman) alongside the Ecumenical Catholic Communion.",
+        liturgy: "Inclusive Vernacular Catholic Eucharist",
+        thinkers: "Herman Adrian & Meri Louise Spruit, Marcus Borg, Dom Carlos Duarte Costa",
         motif: "affirming",
-        target: { t: 32, p: 95, e: 38, l: 56, b: 76 }
+        target: { t: 48, p: 94, e: 40, l: 64, b: 78 }
       },
       {
         id: "critical-scholar-priest",
         name: "Critical-Scholar Sacramentalist",
         stream: "Affirming & Critical",
         category: "Historical-Critical · Post-Dogmatic Liturgy",
+        examples: "Post-dogmatic Eucharistic fellowships, progressive scholar-priest chapels & Westar-inspired communities",
         motto: "Reads Bart Ehrman on Saturday night, elevates the chalice on Sunday morning.",
         desc: "You refuse to check your intellect at the sacristy door. Textual criticism and historical Jesus scholarship free you from literalism, allowing Eucharistic ritual to shine as transformative sacred poetry and shared humanity.",
-        roots: "Inspired by seminary-trained independent clergy, modern biblical criticism, and post-dogmatic liturgical communities.",
+        roots: "Inspired by seminary-trained independent clergy, modern biblical criticism, and post-literalist liturgical communities.",
         liturgy: "Reflective Contemporary & Poetic Eucharist",
         thinkers: "Bart Ehrman, Robert Funk & The Jesus Seminar, John Shelby Spong",
         motif: "critical_scholar",
         target: { t: 16, p: 93, e: 32, l: 28, b: 94 }
       },
       {
-        id: "liberal-catholic-mystic",
-        name: "Liberal Catholic / Theosophical Mystic",
+        id: "prog-mystical-antioch",
+        name: "Progressive-Mystical & Liberal Sacramentalist",
         stream: "Esoteric & Mystical",
-        category: "Esoteric · Subtle-Body Liturgy",
+        category: "Progressive Christian · Liberal-Catholic Mysticism",
+        examples: "Ascension Alliance / Australian Church of Antioch (Spruit mystical branch), Young Rite & progressive Liberal Catholic synods",
+        motto: "Inclusive progressive Christianity wedded to a radiant, mystical Liberal-Catholic altar.",
+        desc: "You bridge progressive Christian openness and social inclusion with the esoteric sacramental grace of the Liberal Catholic tradition—celebrating feminine and masculine faces of the Divine without frozen Edwardian formalism.",
+        roots: "Grew out of Archbishop Herman Adrian Spruit's 1958 Church of Antioch synthesis of Liberal Catholic succession and progressive mysticism, flourishing today in the Australian Church of Antioch / Ascension Alliance and progressive LCC renewals.",
+        liturgy: "Contemporary Mystical & Liberal-Catholic Eucharist",
+        thinkers: "Herman Adrian & Meri Louise Spruit, James Ingall Wedgwood, Marcus Borg",
+        motif: "prog_mystic",
+        target: { t: 32, p: 88, e: 86, l: 70, b: 88 }
+      },
+      {
+        id: "liberal-catholic-mystic",
+        name: "Esoteric & Theosophical Liturgist",
+        stream: "Esoteric & Mystical",
+        category: "Classic Esoteric · Subtle-Body Ceremonial",
+        examples: "The Liberal Catholic Church (classic Wedgwood–Leadbeater LCC) & traditional St. Alban Rite chapels",
         motto: "Angelic ceremonial architecture, radiant incense, and complete freedom of thought.",
-        desc: "Walking in the footsteps of Wedgwood and Leadbeater, you experience the Mass as a luminous spiritual instrument pouring blessing into the world—combining high ceremonial beauty with total intellectual freedom for every congregant.",
-        roots: "Founded in 1916 when Old Catholic succession met Theosophical esotericism under Bishops James Ingall Wedgwood and C. W. Leadbeater.",
-        liturgy: "The Liberal Catholic Liturgy",
+        desc: "You experience the Mass as a classical spiritual edifice pouring subtle-body blessing across the neighborhood—preserving stately 1919 St. Alban high-church ritual alongside intellectual freedom of interpretation.",
+        roots: "Pioneered in 1916 when Old Catholic episcopal succession met Theosophical esotericism under Bishops James Ingall Wedgwood and C. W. Leadbeater.",
+        liturgy: "The Liberal Catholic Liturgy (1919 St. Alban Rite)",
         thinkers: "James Ingall Wedgwood, C. W. Leadbeater, Emanuel Swedenborg",
         motif: "theosophical",
-        target: { t: 38, p: 44, e: 96, l: 90, b: 66 }
+        target: { t: 42, p: 38, e: 96, l: 92, b: 62 }
       },
       {
         id: "gnostic-eclectic",
-        name: "Gnostic Eclectic / Esoteric Sacramentalist",
+        name: "Gnostic & Perennial Sacramentalist",
         stream: "Esoteric & Mystical",
         category: "Gnostic · Nag Hammadi · Contemplative",
+        examples: "Ecclesia Gnostica (Bp. Stephan Hoeller), Apostolic Johannite Church & French Gnostic–lineage chapels",
         motto: "Nag Hammadi wisdom, twin altar candles, and direct inner gnosis.",
-        desc: "You seek the hidden mystical stream beneath conventional orthodoxy. Valentinus, the Gospel of Thomas, Divine Sophia, and depth psychology feel like home, and liturgy is a sacred drama awakening the divine spark within.",
-        roots: "Rooted in the French Gnostic Catholic revival (Doinel) and Bishop Stephan Hoeller's Ecclesia Gnostica in dialogue with Jungian and perennial traditions.",
-        liturgy: "Gnostic Ecclesia Eucharist & Sophia Rite",
+        desc: "You seek the hidden mystical stream beneath conventional orthodoxy. Valentinus, the Gospel of Thomas, Divine Sophia, and Jungian depth psychology feel like home, and liturgy is a mystery awakening the divine spark within.",
+        roots: "Rooted in the French Gnostic Catholic revival (Jules Doinel) and modern Gnostic sacramental churches in dialogue with perennial wisdom.",
+        liturgy: "Gnostic Holy Eucharist & Sophia Rite",
         thinkers: "Stephan Hoeller, Emanuel Swedenborg, St. Gregory of Nyssa",
         motif: "gnostic",
         target: { t: 24, p: 50, e: 96, l: 68, b: 86 }
       },
       {
         id: "new-thought-sacramentalist",
-        name: "New Thought Sacramentalist",
+        name: "New Thought & Healing Sacramentalist",
         stream: "Esoteric & Mystical",
         category: "Affirmative Prayer · Practical Mysticism",
+        examples: "Independent Christian healing orders, Unity- & Science of Mind–aligned chapels & Christ-Sophia ministries",
         motto: "Indwelling Christ-light, affirmative healing prayer, and grace without guilt.",
-        desc: "You weave tactile sacramental beauty together with the practical Christian mysticism of Unity and Religious Science. Original blessing replaces original guilt, and prayer aligns the heart with divine wholeness.",
-        roots: "Bridges independent sacramental healing ministries with Myrtle Fillmore's Unity movement and Ernest Holmes's Science of Mind.",
+        desc: "You weave tactile sacramental beauty together with practical Christian mysticism. Original blessing replaces original guilt, and prayer aligns human consciousness with indwelling divine wholeness.",
+        roots: "Bridges independent sacramental anointing and table ministry with Myrtle Fillmore's Unity movement and Ernest Holmes's Religious Science.",
         liturgy: "Contemplative Healing Eucharist & Affirmative Prayer",
         thinkers: "Myrtle Fillmore, Ernest Holmes, Emanuel Swedenborg",
         motif: "new_thought",
@@ -513,12 +543,13 @@
       },
       {
         id: "celtic-sarum-revivalist",
-        name: "Celtic / Sarum / Western-Rite Revivalist",
+        name: "Celtic & Ancient-Rite Revivalist",
         stream: "Pastoral & Contemplative",
-        category: "Ancient Local Rites · Creation Spirituality",
+        category: "Ancient Local Uses · Creation Spirituality",
+        examples: "Celtic Catholic & Culdee communities, Sarum/Gallican Western-Rite orders & monastic eco-chapels",
         motto: "Chanted psalms, ancient local uses, and reverence for wild creation.",
         desc: "You are enchanted by pre-Tridentine local liturgical treasures—Sarum, Gallican, and Celtic monasticism—where poetic prayer, local saints, holy wells, and creation spirituality meet grounded sacramental life.",
-        roots: "Draws on ancient British, Irish, and Gallican liturgical revivals cherished across independent monastic and Western-Rite communities.",
+        roots: "Draws on ancient British, Irish, and Gallican liturgical revivals cherished across independent monastic and creation-honoring jurisdictions.",
         liturgy: "Restored Sarum Use or Celtic Monastic Mass",
         thinkers: "St. Irenaeus of Lyons, C. S. Lewis, St. Gregory of Nyssa",
         motif: "celtic",
@@ -526,12 +557,13 @@
       },
       {
         id: "kitchen-table-mission",
-        name: "Kitchen-Table Mission / House-Church Priest",
+        name: "Kitchen-Table & Worker-Priest Missionary",
         stream: "Pastoral & Contemplative",
         category: "Worker-Priest · Low Ritual · Pastoral Pragmatism",
+        examples: "Independent worker-priest collectives, street & hospice chaplaincies & house-church micro-dioceses",
         motto: "A fold-out altar, a stole over a work shirt, and coffee brewing nearby.",
         desc: "Cathedrals are lovely, but your church fits inside a backpack. Pragmatic, warm, and unpretentious, you bring valid sacraments straight to living rooms, diners, shelters, and hospital bedsides.",
-        roots: "Inspired by the worker-priest movement, early Christian house churches, and tentmaking ISM clergy who serve entirely without stipend or pomp.",
+        roots: "Inspired by the European worker-priest movement, early Christian house churches, and tentmaking ISM clergy who serve entirely without stipend or pomp.",
         liturgy: "House-Church Table Eucharist & Anointing of the Sick",
         thinkers: "John Wesley, Dom Carlos Duarte Costa, Marcus Borg",
         motif: "house_church",
@@ -539,12 +571,13 @@
       },
       {
         id: "quiet-oratory-contemplative",
-        name: "Quiet Oratory / Solitary Contemplative",
+        name: "Quiet Oratory & Solitary Contemplative",
         stream: "Pastoral & Contemplative",
         category: "Daily Office · Single Candle · Zero Synod Drama",
+        examples: "Independent domestic oratories, dispersed contemplative hermitages & solitary priestly ministries",
         motto: "Vespers by a single candle, faithful intercession, and zero synod drama.",
-        desc: "You have zero appetite for ecclesiastical titles, Facebook debates, or convention politics. Anchored in the Daily Office, silence, and a peaceful home oratory, you hold your neighbors quietly before God.",
-        roots: "Echoes the desert hermits, anchorites, and dispersed domestic chapels that quietly sustain prayer at the heart of the ISM.",
+        desc: "You have zero appetite for ecclesiastical titles, online debates, or convention politics. Anchored in the Daily Office, silence, and a peaceful home oratory, you hold your neighbors quietly before God.",
+        roots: "Echoes the desert hermits, anchorites, and hidden domestic chapels that quietly sustain prayer at the heart of the ISM.",
         liturgy: "Daily Office of the Hours & Quiet Oratory Mass",
         thinkers: "St. Gregory of Nyssa, C. S. Lewis, Emanuel Swedenborg",
         motif: "solitary",
@@ -552,12 +585,13 @@
       },
       {
         id: "reformed-sacramentalist",
-        name: "Reformed / Evangelical Sacramentalist",
+        name: "Evangelical & Reformed Sacramentalist",
         stream: "Pastoral & Contemplative",
         category: "Word & Table · Gospel Clarity",
+        examples: "Convergence / Charismatic Episcopal streams, Evangelical-Catholic synods & Wesleyan-sacramental fellowships",
         motto: "Scripture clearly preached, grace freely given, and Christ truly at the Table.",
         desc: "You unite historic sacramental realism and apostolic order with Reformation gospel clarity, sturdy congregational singing, and plainspoken discipleship—all Word and Table, zero clericalism.",
-        roots: "Resonates with Convergence, Evangelical-Catholic, and Wesleyan-sacramental streams within independent churches.",
+        roots: "Resonates with three-streams Convergence churches, Evangelical-Catholic parishes, and Wesleyan-sacramental movements.",
         liturgy: "Classic Vernacular Word & Table Service",
         thinkers: "Martin Luther, John Wesley, C. S. Lewis, N. T. Wright",
         motif: "reformed",
@@ -578,6 +612,7 @@
       { name: "Arnold Harris Mathew", era: "Old Roman Bishop (1852–1919)", group: "National & ISM Pioneer", bio: "Consecrated at Utrecht in 1908 for Britain, his Old Roman Catholic lineage seeded both traditional Western independents and the Liberal Catholic stream.", motif: "tridentine", t: 88, p: 26, e: 32, l: 90, b: 58 },
       { name: "James Ingall Wedgwood", era: "Liberal Catholic Co-Founder (1883–1951)", group: "National & ISM Pioneer", bio: "Organist, liturgist, and Theosophist who crafted the radiant Liberal Catholic Liturgy uniting high ceremonial beauty with complete freedom of conscience.", motif: "theosophical", t: 44, p: 46, e: 92, l: 92, b: 70 },
       { name: "C. W. Leadbeater", era: "Liberal Catholic Bishop (1854–1934)", group: "Esoteric & ISM Pioneer", bio: "Mystical author of 'The Science of the Sacraments' who envisioned the Eucharist as a towering spiritual edifice pouring subtle-body light across the neighborhood.", motif: "theosophical", t: 30, p: 36, e: 98, l: 92, b: 62 },
+      { name: "Herman Adrian & Meri Louise Spruit", era: "Church of Antioch Pioneers (1958)", group: "Progressive & Esoteric Pioneer", bio: "Founding Patriarch and Matriarch of the Catholic Apostolic Church of Antioch who opened ISM apostolic orders to women and seeded both traditional-progressive Catholic and progressive-mystical Liberal Catholic branches.", motif: "prog_mystic", t: 40, p: 88, e: 80, l: 70, b: 88 },
       { name: "Aftimios Ofiesh", era: "American Orthodox Archbishop (1880–1966)", group: "Eastern & ISM Pioneer", bio: "Syrian-born visionary who labored to build a unified, English-speaking, indigenous American Orthodox-Catholic Church free of old-world ethnic rivalries.", motif: "syriac_eastern", t: 80, p: 44, e: 58, l: 88, b: 76 },
 
       // Church Fathers & Classic Doctors
@@ -693,7 +728,7 @@
           { text: "Sober Northern European Old Catholicism (Utrecht & Scranton)—vernacular, scholarly, and grounded.", t: 82, p: 52, e: 22, l: 68, b: 56, motif: "utrecht" },
           { text: "Inculturated Global South & people's Catholicism (Manila to Rio)—warm, public, and justice-minded.", t: 64, p: 84, e: 28, l: 70, b: 78, motif: "national_ifi" },
           { text: "Ancient Celtic, Sarum, or Gallican uses rooted in creation, poetry, and local saints.", t: 66, p: 56, e: 74, l: 70, b: 84, motif: "celtic" },
-          { text: "A perennial sanctuary where East, West, esoteric wisdom, and modern seekers meet freely.", t: 26, p: 62, e: 90, l: 52, b: 96, motif: "gnostic" }
+          { text: "A perennial sanctuary where progressive seekers, Liberal-Catholic liturgy, and esoteric wisdom meet freely.", t: 30, p: 82, e: 90, l: 68, b: 94, motif: "prog_mystic" }
         ]
       },
       {
@@ -730,7 +765,7 @@
           { text: "Married and celibate men called by the Church, preserving classic Old Catholic, PNCC, and Eastern custom.", t: 88, p: 24, e: 22, l: 76, b: 36, motif: "synodal_pncc" },
           { text: "Strict traditional standards—historic male priesthood with rigorous classical seminary formation.", t: 96, p: 10, e: 18, l: 88, b: 18, motif: "tridentine" },
           { text: "People of every gender and LGBTQ+ identity—Christ's call is never restricted by patriarchy.", t: 22, p: 98, e: 42, l: 54, b: 74, motif: "affirming" },
-          { text: "The soul transcends gender; anyone inwardly awakened and spiritually prepared may serve the Mysteries.", t: 22, p: 72, e: 96, l: 66, b: 84, motif: "gnostic" },
+          { text: "The soul transcends gender; anyone inwardly awakened and spiritually prepared may serve the Mysteries.", t: 28, p: 86, e: 92, l: 68, b: 86, motif: "prog_mystic" },
           { text: "Grounded bi-vocational worker-priests formed inside real neighborhoods rather than clerical ivory towers.", t: 40, p: 84, e: 36, l: 22, b: 82, motif: "brazilian_icab" },
           { text: "Each synod should discern prayerfully while keeping charitable intercommunion across differences.", t: 62, p: 66, e: 44, l: 60, b: 95, motif: "lineage_bridge" }
         ]
@@ -807,7 +842,7 @@
         options: [
           { text: "Build full communion partnerships (like Utrecht, Scranton, or Anglican-IFI concordats) rooted in historic faith.", t: 74, p: 72, e: 28, l: 70, b: 86, motif: "utrecht" },
           { text: "Hold affectionately to the fullness of Catholic & Orthodox truth while respecting seeds of light elsewhere.", t: 92, p: 22, e: 28, l: 82, b: 34, motif: "tridentine" },
-          { text: "All great traditions are facets of one Perennial Wisdom shining through different sacred languages.", t: 14, p: 58, e: 98, l: 56, b: 94, motif: "theosophical" },
+          { text: "All great traditions are facets of one Perennial Wisdom shining through inclusive, evolving sacred languages.", t: 22, p: 78, e: 94, l: 64, b: 94, motif: "prog_mystic" },
           { text: "Partner shoulder-to-shoulder across religions for peace, justice, and care for our shared earth.", t: 20, p: 96, e: 44, l: 36, b: 84, motif: "affirming" },
           { text: "Seek reunion between East and West—recovering the undivided patristic spirit before medieval schisms.", t: 80, p: 46, e: 66, l: 84, b: 78, motif: "syriac_eastern" },
           { text: "Study Christian mysticism freely alongside Sufism, Buddhism, Kabbalah, Vedanta, and depth psychology.", t: 18, p: 58, e: 96, l: 46, b: 96, motif: "gnostic" }
@@ -875,7 +910,7 @@
           { text: "Modeling a fearless, fully affirming sacramental Christianity where everyone belongs at the altar.", t: 26, p: 98, e: 36, l: 50, b: 76, motif: "affirming" },
           { text: "Preserving the esoteric, Gnostic, and contemplative mystery school at the heart of the Gospel.", t: 22, p: 46, e: 98, l: 70, b: 82, motif: "gnostic" },
           { text: "Sending nimble house-church priests and deacons out to kitchen tables, hospitals, and forgotten places.", t: 32, p: 86, e: 38, l: 16, b: 82, motif: "house_church" },
-          { text: "Serving as a generous ecumenical bridge where East, West, critical scholarship, and mysticism converse in peace.", t: 54, p: 72, e: 64, l: 62, b: 98, motif: "lineage_bridge" }
+          { text: "Serving as a generous bridge where progressive inclusion, mystical liturgy, and East-West roots converse in peace.", t: 44, p: 84, e: 80, l: 68, b: 98, motif: "prog_mystic" }
         ]
       }
     ];
@@ -1007,6 +1042,16 @@
       let bestArch = ARCHETYPES[0];
       let bestDist = Infinity;
 
+      function getMotifShare(motifKey) {
+        if (!motifKey) return 0;
+        if (motifKey === "prog_mystic") {
+          const direct = motifCounts["prog_mystic"] || 0;
+          const overlap = Math.min(motifCounts["affirming"] || 0, motifCounts["theosophical"] || 0) * 1.4;
+          return (direct + overlap) / Math.max(totalWeight, 1);
+        }
+        return (motifCounts[motifKey] || 0) / Math.max(totalWeight, 1);
+      }
+
       ARCHETYPES.forEach(arch => {
         const baseDist = Math.hypot(
           t - arch.target.t,
@@ -1015,9 +1060,7 @@
           l - arch.target.l,
           (b - arch.target.b) * 0.82
         );
-        const motifShare = (arch.motif && motifCounts[arch.motif])
-          ? (motifCounts[arch.motif] / Math.max(totalWeight, 1))
-          : 0;
+        const motifShare = getMotifShare(arch.motif);
         const motifBonus = Math.min(18, motifShare * 52);
         const d = baseDist - motifBonus;
         if (d < bestDist) {
@@ -1034,9 +1077,7 @@
           (l - th.l) * 0.75,
           (b - th.b) * 0.75
         );
-        const motifShare = (th.motif && motifCounts[th.motif])
-          ? (motifCounts[th.motif] / Math.max(totalWeight, 1))
-          : 0;
+        const motifShare = getMotifShare(th.motif);
         const sameAsArchBonus = (th.motif && th.motif === bestArch.motif) ? 5 : 0;
         return {
           ...th,
@@ -1360,9 +1401,9 @@
 
       // 6. Lower Archival Folio Box
       const boxX = 96;
-      const boxY = 924;
+      const boxY = 912;
       const boxW = W - 192;
-      const boxH = 262;
+      const boxH = 278;
 
       ctx.fillStyle = "#FFFDF9";
       ctx.fillRect(boxX, boxY, boxW, boxH);
@@ -1376,29 +1417,33 @@
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#6B1D2A";
-      ctx.font = "700 16px 'Atkinson Hyperlegible', sans-serif";
-      ctx.fillText("PRIMARY HISTORICAL MATCH", boxX + 34, boxY + 42);
+      ctx.font = "700 15px 'Atkinson Hyperlegible', sans-serif";
+      ctx.fillText("PRIMARY HISTORICAL MATCH", boxX + 34, boxY + 38);
 
       ctx.fillStyle = "#1F1917";
-      ctx.font = "700 33px Cinzel, Georgia, serif";
-      ctx.fillText(primaryThinker.name, boxX + 34, boxY + 84);
+      ctx.font = "700 32px Cinzel, Georgia, serif";
+      ctx.fillText(primaryThinker.name, boxX + 34, boxY + 78);
 
       ctx.fillStyle = "#574C46";
-      ctx.font = "700 17px 'Atkinson Hyperlegible', sans-serif";
-      ctx.fillText(primaryThinker.era, boxX + 34, boxY + 112);
+      ctx.font = "700 16px 'Atkinson Hyperlegible', sans-serif";
+      ctx.fillText(primaryThinker.era, boxX + 34, boxY + 104);
 
       ctx.fillStyle = "#8C6527";
-      ctx.font = "700 16px 'Atkinson Hyperlegible', sans-serif";
-      ctx.fillText("ON YOUR READING SHELF", boxX + 34, boxY + 156);
+      ctx.font = "700 15px 'Atkinson Hyperlegible', sans-serif";
+      ctx.fillText("ON YOUR READING SHELF", boxX + 34, boxY + 144);
 
       ctx.fillStyle = "#1F1917";
-      ctx.font = "400 22px 'Atkinson Hyperlegible', sans-serif";
+      ctx.font = "400 21px 'Atkinson Hyperlegible', sans-serif";
       const shelfLine = shelfThinkers.slice(0, 3).map(s => s.name).join("  •  ");
-      wrapCanvasLeft(ctx, shelfLine, boxX + 34, boxY + 188, boxW - 68, 28);
+      wrapCanvasLeft(ctx, shelfLine, boxX + 34, boxY + 173, boxW - 68, 26);
+
+      ctx.fillStyle = "#6B1D2A";
+      ctx.font = "700 15px 'Atkinson Hyperlegible', sans-serif";
+      ctx.fillText("EXAMPLE JURISDICTIONS & STREAMS", boxX + 34, boxY + 218);
 
       ctx.fillStyle = "#1B5E5A";
-      ctx.font = "700 20px 'Atkinson Hyperlegible', sans-serif";
-      ctx.fillText(`Signature Liturgy: ${archetype.liturgy}`, boxX + 34, boxY + 238);
+      ctx.font = "700 18px 'Atkinson Hyperlegible', sans-serif";
+      wrapCanvasLeft(ctx, archetype.examples, boxX + 34, boxY + 244, boxW - 68, 23);
 
       // 7. Silk Ribbons & Embossed Burgundy Wax Seal (Bottom Right)
       const sealX = W - 158;
@@ -1603,8 +1648,9 @@
                 ${escapeHtml(a.desc)}
               </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-borderwarm/70 flex items-center justify-between text-xs text-inkmuted">
-              <span class="font-bold text-ink truncate">${escapeHtml(a.liturgy)}</span>
+            <div class="mt-4 pt-3 border-t border-borderwarm/70">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-burgundy">Example Jurisdictions &amp; Streams</div>
+              <div class="text-xs font-bold text-ink mt-0.5 leading-snug">${escapeHtml(a.examples)}</div>
             </div>
           </button>
         `;
@@ -1618,10 +1664,10 @@
                 ✠ Types of Independent Catholicism
               </div>
               <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">
-                Explore All ${ARCHETYPES.length} Global &amp; Sacramental Streams
+                Explore All ${ARCHETYPES.length} Sacramental Dispositions
               </h2>
               <p class="text-sm text-inkmuted mt-1.5 max-w-2xl">
-                From historic national churches in the Philippines, Scranton, and Brazil to Malankara-Syriac roots, Utrecht Old Catholics, affirming parishes, esoteric mystics, and kitchen-table missions. Tap any tradition to inspect its lineage and 5-axis profile.
+                Each descriptive disposition maps a distinct theological and liturgical posture across the movement, paired with real-world example jurisdictions and lineages. Tap any card to open its full folio.
               </p>
             </div>
             <button type="button" onclick="${toggleFnName}()" aria-expanded="${isOpen}"
@@ -2072,9 +2118,9 @@
                 <div class="text-xs font-bold text-inkmuted mt-0.5">${escapeHtml(r.primaryThinker.era)}</div>
               </div>
               <div class="sm:border-l sm:border-borderwarm sm:pl-5">
-                <div class="text-xs font-bold uppercase tracking-widest text-verdigris">Signature Liturgy</div>
-                <div class="font-bold text-ink text-base mt-1">${escapeHtml(arch.liturgy)}</div>
-                <div class="text-xs text-inkmuted mt-0.5">Reading Companions: ${r.shelfThinkers.map(t => escapeHtml(t.name)).join(", ")}</div>
+                <div class="text-xs font-bold uppercase tracking-widest text-verdigris">Example Jurisdictions &amp; Streams</div>
+                <div class="font-bold text-ink text-sm mt-1 leading-snug">${escapeHtml(arch.examples)}</div>
+                <div class="text-xs text-inkmuted mt-1">Liturgy: ${escapeHtml(arch.liturgy)}</div>
               </div>
             </div>
 
@@ -2119,9 +2165,15 @@
               <p class="text-base text-ink mt-3 leading-relaxed">
                 ${escapeHtml(arch.desc)}
               </p>
-              <div class="mt-4 p-4 rounded-xl bg-parchment border border-borderwarm">
-                <div class="text-xs font-bold uppercase tracking-widest text-gold">Historical Roots &amp; Lineage</div>
-                <p class="text-sm text-ink mt-1 leading-relaxed">${escapeHtml(arch.roots)}</p>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="p-4 rounded-xl bg-burgundysoft/55 border border-burgundy/20">
+                  <div class="text-xs font-bold uppercase tracking-widest text-burgundy">Example Jurisdictions &amp; Streams</div>
+                  <p class="text-sm text-ink font-bold mt-1 leading-relaxed">${escapeHtml(arch.examples)}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-parchment border border-borderwarm">
+                  <div class="text-xs font-bold uppercase tracking-widest text-gold">Historical Roots &amp; Lineage</div>
+                  <p class="text-sm text-ink mt-1 leading-relaxed">${escapeHtml(arch.roots)}</p>
+                </div>
               </div>
             </div>
 
@@ -2304,6 +2356,7 @@
       document.getElementById("modal-badge").textContent = a.category;
       document.getElementById("modal-motto").textContent = `“${a.motto}”`;
       document.getElementById("modal-desc").textContent = a.desc;
+      document.getElementById("modal-examples").textContent = a.examples;
       document.getElementById("modal-roots").textContent = a.roots;
       document.getElementById("modal-liturgy").textContent = a.liturgy;
       document.getElementById("modal-thinkers").textContent = a.thinkers;
@@ -2372,6 +2425,7 @@
         `Traditionalist: ${s.t}% | Progressive: ${s.p}% | Esoteric: ${s.e}% | Liturgical Pomp: ${s.l}% | Eclectic: ${s.b}%`,
         `Primary Historical Match: ${primaryThinker.name}`,
         `Reading Shelf: ${shelfThinkers.map(t => t.name).join(", ")}`,
+        `Example Jurisdictions & Streams: ${archetype.examples}`,
         `Signature Liturgy: ${archetype.liturgy}`
       ].join("\n");
       copyTextToClipboard(lines, "Shareable summary copied!");
