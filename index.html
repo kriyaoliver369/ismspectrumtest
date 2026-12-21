@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Independens — The Independent Catholic &amp; ISM Spectrum Test</title>
-  <meta name="description" content="A theologically literate, multi-select 5-axis spectrum test and tradition directory for Independent Catholicism and the Independent Sacramental Movement (ISM)." />
+  <meta name="description" content="Explore 17 Independent Catholic &amp; Sacramental Movement dispositions with an additive 5-axis spectrum and downloadable Ex Libris certificate." />
+  <meta property="og:title" content="Independens — Independent Catholic &amp; ISM Spectrum Test" />
+  <meta property="og:description" content="Explore 17 Independent Catholic &amp; Sacramental Movement dispositions with a multi-select 5-axis spectrum and downloadable Ex Libris certificate." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236B1D2A'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%23C5A059' stroke-width='1.4' stroke-dasharray='2 1.5'/%3E%3Cpath d='M16 5.5v21M8 14.5h16' stroke='%23FAF6EE' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='14.5' r='2.5' fill='%23C5A059'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -131,10 +136,7 @@
     }
 
     .option-tile {
-      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
-    }
-    .option-tile:active {
-      transform: scale(0.995);
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
     @keyframes fadeUp {
@@ -142,76 +144,100 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeUp 0.28s ease-out forwards;
+      animation: fadeUp 0.26s ease-out forwards;
     }
 
-    /* High-contrast burnished antique gold when used as readable text for 65+ eyes */
-    .text-gold {
-      color: #7A571C;
+    /* Native Dialog Backdrop */
+    dialog#archetype-modal {
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-width: 36rem;
+      width: calc(100% - 1.5rem);
+      max-height: 90vh;
+    }
+    dialog#archetype-modal::backdrop {
+      background: rgba(31, 25, 23, 0.62);
+      backdrop-filter: blur(3px);
     }
 
     /* High-visibility WCAG AAA Focus Ring */
     button:focus-visible,
     input:focus-visible,
-    [role="checkbox"]:focus-visible {
+    a:focus-visible,
+    main:focus-visible {
       outline: 3px solid #6B1D2A;
       outline-offset: 2px;
     }
 
-    /* Custom subtle scrollbar for filter bar */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-fade-up { animation: none !important; opacity: 1; transform: none; }
+      .option-tile, * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-burgundy selection:text-vellum">
 
-  <!-- Top Liturgical Masthead -->
-  <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-borderwarm shadow-xs">
+  <!-- Keyboard Skip Link -->
+  <a href="#app" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-burgundy focus:text-vellum focus:px-4 focus:py-2.5 focus:rounded-xl focus:font-bold focus:shadow-lg">
+    Skip to main content
+  </a>
+
+  <!-- Top Liturgical Masthead (Valid HTML5 phrasing spans inside button) -->
+  <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-borderwarm shadow-sm">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <button onclick="goHome()" class="flex items-center gap-3 text-left group rounded-lg p-1 -ml-1">
-        <div class="w-11 h-11 rounded-xl bg-burgundy border-2 border-goldbright flex items-center justify-center shrink-0 shadow-sm group-hover:bg-burgundydark transition">
-          <!-- Episcopal Rose-Cross Seal -->
+      <button type="button" data-action="go-home" class="flex items-center gap-3 text-left group rounded-lg p-1 -ml-1">
+        <span class="w-11 h-11 rounded-xl bg-burgundy border-2 border-goldbright flex items-center justify-center shrink-0 shadow-sm group-hover:bg-burgundydark transition">
           <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <circle cx="14" cy="14" r="10.5" stroke="#C5A059" stroke-width="1.4" stroke-dasharray="2 1.5" />
             <path d="M14 4.5V23.5M6.5 13H21.5" stroke="#FAF6EE" stroke-width="2.1" stroke-linecap="round" />
             <path d="M11.5 7H16.5" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round" />
             <circle cx="14" cy="13" r="2.3" fill="#C5A059" />
           </svg>
-        </div>
-        <div>
+        </span>
+        <span class="block">
           <span class="font-display text-lg sm:text-xl font-extrabold tracking-wider text-burgundy block leading-none">INDEPENDENS</span>
           <span class="text-xs text-inkmuted font-bold tracking-wide block mt-1">Independent Catholic &amp; ISM Spectrum</span>
-        </div>
+        </span>
       </button>
 
       <div class="flex items-center gap-2">
-        <button id="header-directory-btn" onclick="scrollToDirectory()"
+        <button id="header-directory-btn" type="button" data-action="scroll-directory"
                 class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-parchmentdeep hover:bg-goldsoft border border-borderwarm text-ink text-sm font-bold transition">
-          Traditions
+          Dispositions
         </button>
         <!-- Senior-Friendly A / A+ Large Print Toggle -->
-        <button id="text-size-btn" onclick="toggleTextSize()" aria-pressed="false"
-                class="px-3.5 py-2 rounded-lg bg-vellum hover:bg-goldsoft border-2 border-gold text-ink text-sm font-bold tracking-wide transition flex items-center gap-1.5 shadow-2xs"
+        <button id="text-size-btn" type="button" data-action="toggle-text-size" aria-pressed="false"
+                class="px-3.5 py-2 rounded-lg bg-vellum hover:bg-goldsoft border-2 border-gold text-ink text-sm font-bold tracking-wide transition flex items-center gap-1.5 shadow-sm"
                 title="Toggle between Standard (18px) and Large Print (22px)">
           <span class="text-burgundy font-display font-bold">A</span>
           <span class="text-inkmuted">/</span>
-          <span id="text-size-label" class="font-bold">A+</span>
+          <span id="text-size-label" class="font-bold text-goldink">A+</span>
         </button>
-        <button id="header-retake-btn" onclick="startQuiz()"
-                class="hidden px-3.5 py-2 rounded-lg bg-burgundy hover:bg-burgundydark text-vellum text-sm font-bold transition shadow-xs">
+        <button id="header-retake-btn" type="button" data-action="retake-quiz"
+                class="hidden px-3.5 py-2 rounded-lg bg-burgundy hover:bg-burgundydark text-vellum text-sm font-bold transition shadow-sm">
           Retake
         </button>
       </div>
     </div>
   </header>
 
+  <noscript>
+    <div class="max-w-xl mx-auto my-10 p-6 rounded-2xl bg-vellum border-2 border-burgundy text-center shadow-sm">
+      <p class="font-display font-bold text-lg text-burgundy">JavaScript Required</p>
+      <p class="text-base text-ink mt-2">
+        Independens calculates your 5-axis sacramental radar and Ex Libris certificate entirely in your browser with zero server tracking. Please enable JavaScript to begin.
+      </p>
+    </div>
+  </noscript>
+
   <!-- Main Content -->
-  <main id="app" class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-10">
+  <main id="app" tabindex="-1" class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 outline-none">
     <!-- Dynamic views injected here -->
   </main>
 
@@ -227,7 +253,7 @@
         Inspired by classic theological spectrum tests; built independently for the ISM.
       </p>
       <p class="text-xs text-inkmuted">
-        20 Multi-Select Questions &bull; 5-Axis Parchment Radar &bull; Global National, Eastern &amp; Sacramental Traditions &bull; Zero Backend Tracking
+        16 Additive Multi-Select Questions &bull; 5-Axis Parchment Radar &bull; 17 Global Dispositions &bull; Zero Backend Tracking
       </p>
     </div>
   </footer>
@@ -235,21 +261,21 @@
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite"
        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
-    <div id="toast-msg" class="bg-ink text-parchment border-2 border-goldbright px-5 py-3 rounded-xl shadow-xl text-sm font-bold">
+    <div id="toast-msg" class="bg-ink text-parchment border-2 border-goldbright px-5 py-3 rounded-xl shadow-xl text-sm font-bold text-center">
       Copied!
     </div>
   </div>
 
-  <!-- Tradition / Archetype Detail Modal -->
-  <div id="archetype-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4" onclick="closeModal()">
-    <div class="missal-card rounded-2xl max-w-xl w-full p-6 sm:p-8 border-2 border-gold animate-fade-up max-h-[90vh] overflow-y-auto relative" onclick="event.stopPropagation()">
+  <!-- Accessible Native <dialog> for Tradition Folio -->
+  <dialog id="archetype-modal" aria-labelledby="modal-title" class="rounded-2xl">
+    <div id="modal-panel" class="missal-card rounded-2xl w-full p-6 sm:p-8 border-2 border-gold max-h-[88vh] overflow-y-auto text-ink">
       <div class="flex items-start justify-between gap-4">
         <div>
           <div id="modal-stream" class="text-xs font-bold uppercase tracking-widest text-burgundy"></div>
           <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1 leading-snug"></h3>
-          <div id="modal-badge" class="inline-block mt-2 text-xs font-bold px-2.5 py-1 rounded-md bg-goldsoft border border-borderwarm text-gold"></div>
+          <div id="modal-badge" class="inline-block mt-2 text-xs font-bold px-2.5 py-1 rounded-md bg-goldsoft border border-borderwarm text-goldink"></div>
         </div>
-        <button onclick="closeModal()" aria-label="Close tradition details"
+        <button type="button" data-action="close-modal" aria-label="Close disposition folio"
                 class="w-11 h-11 rounded-xl bg-parchmentdeep border border-borderwarm hover:border-burgundy text-ink flex items-center justify-center text-lg font-bold shrink-0 transition">
           ✕
         </button>
@@ -264,7 +290,7 @@
           <p id="modal-examples" class="text-sm text-ink font-bold mt-1 leading-relaxed"></p>
         </div>
         <div class="pt-2 border-t border-borderwarm/70">
-          <div class="text-xs font-bold uppercase tracking-widest text-gold">Historical Roots &amp; Lineage</div>
+          <div class="text-xs font-bold uppercase tracking-widest text-goldink">Historical Roots &amp; Lineage</div>
           <p id="modal-roots" class="text-sm text-ink mt-1 leading-relaxed"></p>
         </div>
         <div class="pt-2 border-t border-borderwarm/70 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -279,21 +305,20 @@
         </div>
       </div>
 
-      <!-- Mini 5-Axis Profile Bars in Modal -->
       <div id="modal-bars" class="mt-5 space-y-2"></div>
 
-      <button onclick="closeModal()" class="mt-6 w-full py-3.5 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base transition shadow-sm">
-        Close Tradition Folio
+      <button type="button" data-action="close-modal" class="mt-6 w-full py-3.5 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base transition shadow-sm">
+        Close Disposition Folio
       </button>
     </div>
-  </div>
+  </dialog>
 
   <!-- Hidden High-Res Canvas for 1080x1350 Ex Libris PNG Export -->
   <canvas id="export-canvas" width="1080" height="1350" class="hidden"></canvas>
 
   <script>
     // =========================================================================
-    // 1. 5 INDEPENDENT AXES (HIGH-CONTRAST LITURGICAL PARCHMENT INKS)
+    // 1. 5 INDEPENDENT AXES (DECOUPLED & ADDITIVE — NO REGRESSION TO THE MEAN)
     // =========================================================================
     const AXES = [
       {
@@ -302,8 +327,8 @@
         short: "Traditionalist",
         roman: "I",
         color: "#7A1C28",
-        summary: "Historic canons, apostolic validity, patristic faith, and sacramental realism.",
-        detail: "Measures fidelity to historic Catholic & Eastern doctrine, Real Presence, patristic authority, and valid sacramental form, matter, and intent—from Utrecht and Scranton to Old Roman and Syriac streams."
+        summary: "Patristic faith, apostolic validity, historic canons, and sacramental realism.",
+        detail: "Measures fidelity to historic Catholic and Eastern doctrine, Real Presence, patristic authority, and strict sacramental form, matter, and intent—from Utrecht and Scranton to Old Roman and Syriac streams."
       },
       {
         key: "p",
@@ -312,7 +337,7 @@
         roman: "II",
         color: "#1B5E5A",
         summary: "Open altar rail, affirming ordination, anti-colonial & social justice witness.",
-        detail: "Captures commitment to social liberation, anti-colonial solidarity (such as Aglipayan and Duarte Costa movements), women's and LGBTQ+ ordination, historical-critical honesty, and radical hospitality."
+        detail: "Captures commitment to social liberation, anti-colonial solidarity (such as Aglipayan and Duarte Costa movements), women's and LGBTQ+ ordination, historical-critical honesty, and wide-open hospitality."
       },
       {
         key: "e",
@@ -329,33 +354,38 @@
         short: "Liturgical Pomp",
         roman: "IV",
         color: "#8F6112",
-        summary: "High ceremonial, chant, icons, thurible & vestments vs. kitchen-table simplicity.",
-        detail: "Distinguishes love for solemn ceremonial—beeswax candles, frankincense, Syriac anaphoras, copes, and chant—from unadorned worker-priest living-room missions and quiet home oratories."
+        summary: "Solemn ritual, chant, icons, thurible & vestments vs. kitchen-table simplicity.",
+        detail: "Distinguishes love for high ceremonial—beeswax candles, frankincense, Syriac anaphoras, copes, and chant—from unadorned worker-priest living-room missions and quiet single-candle home oratories."
       },
       {
-        key: "b",
-        label: "Eclectic / Synodal",
-        short: "Eclectic",
+        key: "c",
+        label: "Ecumenical / Convergent",
+        short: "Convergent",
         roman: "V",
         color: "#2D5A34",
-        summary: "Weaving lineages, wide intercommunion, synodal spirit, and broad bookshelves.",
-        detail: "Measures openness to bridging East and West, holding concordats across multiple apostolic lines, democratic synodality, and pairing Church Fathers with Reformers, scholars, or mystics."
+        summary: "Bridging East & West, cross-lineage concordats, and drawing across traditions.",
+        detail: "Measures openness to full-communion partnerships, cross-lineage concordats, East-West synthesis, and drawing freely across Catholic, Orthodox, Reformation, critical, and perennial streams."
       }
     ];
 
     // =========================================================================
-    // 2. EXPANDED GLOBAL ISM TAXONOMY (16 TRADITIONS ACROSS 4 STREAMS)
-    // Covers Aglipayan/IFI, PNCC, BNCC/ICAB, MOSC/Syriac, Utrecht, Old Roman,
-    // Affirming, Liberal Catholic, Gnostic, Celtic/Sarum, Kitchen-Table,
-    // Solitary Oratory, Lineage Collector, New Thought, Critical, Reformed.
+    // 2. 17 DESCRIPTIVE ISM DISPOSITIONS ACROSS 5 STREAMS
+    // Every category is descriptive and paired with real example jurisdictions.
     // =========================================================================
     const DIRECTORY_STREAMS = [
-      "All Traditions",
+      "All Dispositions",
       "Historic & National",
       "Eastern & Old Catholic",
       "Affirming & Critical",
       "Esoteric & Mystical",
       "Pastoral & Contemplative"
+    ];
+
+    const FEATURED_DISPOSITION_IDS = [
+      "aglipayan-ifi",
+      "mosc-syriac-eastern",
+      "affirming-sacramentalist",
+      "prog-mystical-antioch"
     ];
 
     const ARCHETYPES = [
@@ -371,7 +401,7 @@
         liturgy: "Inculturated Peoples' Mass (e.g., Misa Filipina)",
         thinkers: "Gregorio Aglipay, Dom Carlos Duarte Costa, Marcus Borg",
         motif: "national_ifi",
-        target: { t: 62, p: 86, e: 28, l: 74, b: 82 }
+        target: { t: 62, p: 86, e: 22, l: 72, c: 84 }
       },
       {
         id: "pncc-scranton",
@@ -380,12 +410,12 @@
         category: "Synodal · Traditional · Parish-Governed",
         examples: "Polish National Catholic Church (PNCC), Union of Scranton & Nordic Catholic Church",
         motto: "Traditional sacraments, married pastors, and parishes governed with the laity.",
-        desc: "You pair orthodox Catholic sacraments and deep Eucharistic reverence with married clergy, vernacular worship, and democratic synods where lay parishioners share real stewardship alongside their bishops.",
-        roots: "Pioneered in 1897 in Scranton, Pennsylvania under Prime Bishop Francis Hodur (consecrated in the Old Catholic line in 1907) and carried forward today across Union of Scranton parishes.",
+        desc: "You pair orthodox Catholic doctrine, traditional ministry standards, and Eucharistic reverence with married clergy, vernacular worship, and democratic synods where lay parishioners share real parish stewardship.",
+        roots: "Pioneered in 1897 in Scranton, Pennsylvania under Prime Bishop Francis Hodur (consecrated at Utrecht in 1907) and anchored today in the 2008 Declaration of Scranton.",
         liturgy: "Vernacular Parish Mass & Feast of the Word of God",
         thinkers: "Francis Hodur, St. Irenaeus of Lyons, Martin Luther",
         motif: "synodal_pncc",
-        target: { t: 84, p: 44, e: 20, l: 72, b: 48 }
+        target: { t: 86, p: 30, e: 16, l: 72, c: 42 }
       },
       {
         id: "bncc-icab",
@@ -399,35 +429,35 @@
         liturgy: "Vernacular Apostolic Mass of Pastoral Solidarity",
         thinkers: "Dom Carlos Duarte Costa, Gregorio Aglipay, John Wesley",
         motif: "brazilian_icab",
-        target: { t: 68, p: 76, e: 30, l: 66, b: 74 }
+        target: { t: 68, p: 76, e: 24, l: 64, c: 70 }
       },
       {
         id: "mosc-syriac-eastern",
         name: "Eastern-Rite & Syriac Sacramentalist",
         stream: "Eastern & Old Catholic",
         category: "Syriac & Byzantine Roots · Mystical · High Ritual",
-        examples: "Malankara-Syriac (MOSC / Alvarez–Vilatte) heritage, American Orthodox (Ofiesh) & Eastern-rite ISM synods",
+        examples: "Undivided Malankara / Syriac Orthodox (Alvares–Vilatte) heritage, American Orthodox (Ofiesh) & Eastern-rite ISM synods",
         motto: "Antiochian incense, icons of light, and the ancient Syrian succession.",
         desc: "Your heart beats with the Christian East. Drawn to the Syriac-Oriental and Byzantine heritage woven into Independent Sacramental history, you cherish theosis, smoking thuribles, chanted anaphoras, and the healing mystery of the altar.",
-        roots: "Honors the 1889–1892 Colombo consecrations under Malankara Orthodox Syrian (MOSC) / Syrian Patriarchate authority via Mar Julius I (Alvarez) to Joseph René Vilatte, alongside Archbishop Aftimios Ofiesh's indigenous Western Orthodoxy.",
+        roots: "Honors the undivided Malankara / Syriac Orthodox heritage (pre-1912)—from Mar Julius I Alvares's 1889 consecration in Kottayam (with St. Gregorios of Parumala) to Vilatte's 1892 Colombo consecration—alongside Abp. Aftimios Ofiesh's indigenous Western Orthodoxy.",
         liturgy: "Divine Liturgy of St. James or St. John Chrysostom",
-        thinkers: "Mar Julius I (Alvarez), Aftimios Ofiesh, St. Gregory of Nyssa, Joseph René Vilatte",
+        thinkers: "Mar Julius I (Alvares), Aftimios Ofiesh, St. Gregory of Nyssa, Joseph René Vilatte",
         motif: "syriac_eastern",
-        target: { t: 82, p: 36, e: 74, l: 92, b: 64 }
+        target: { t: 84, p: 34, e: 74, l: 92, c: 64 }
       },
       {
         id: "old-catholic-utrecht",
         name: "Classic Synodal Old Catholic",
         stream: "Eastern & Old Catholic",
-        category: "Conciliar · Patristic · Sober Dignity",
+        category: "Conciliar · Patristic · Ecumenically Affirming",
         examples: "Old Catholic Churches of the Union of Utrecht & European-model Old Catholic synods",
-        motto: "Ancient undivided faith, married clergy, and clean canonical paperwork.",
-        desc: "You stand in measured conciliar dignity: loyal to the undivided early Church, synodal accountability, educated clergy, and vernacular liturgy—thoroughly Catholic without ultramontane papal centralism.",
-        roots: "Anchored in the ancient See of Utrecht (1723) and the 1889 Declaration of Utrecht, rejecting Vatican I's papal infallibility in favor of patristic, conciliar Catholicity.",
+        motto: "Ancient undivided faith, conciliar synods, and sober ecumenical dignity.",
+        desc: "You stand in contemporary Utrecht dignity: rooted in the patristic early Church, academic theology, and conciliar accountability, while embracing married and female clergy, inclusive pastoral care, and wide full-communion ties.",
+        roots: "Anchored in the ancient See of Utrecht (1723) and the 1889 Declaration of Utrecht, combining historic Catholicity with modern synodal reform and full communion with Anglicans, the Church of Sweden, and the IFI.",
         liturgy: "Classic Old Catholic Rite in the Vernacular",
-        thinkers: "St. Irenaeus of Lyons, Arnold Harris Mathew, N. T. Wright",
+        thinkers: "St. Irenaeus of Lyons, N. T. Wright, Arnold Harris Mathew",
         motif: "utrecht",
-        target: { t: 80, p: 56, e: 24, l: 70, b: 60 }
+        target: { t: 76, p: 72, e: 20, l: 70, c: 74 }
       },
       {
         id: "traditionalist-old-roman",
@@ -441,7 +471,7 @@
         liturgy: "1962 Roman Missal / Traditional Western Rite",
         thinkers: "St. Thomas Aquinas, St. Ignatius of Antioch, Arnold Harris Mathew",
         motif: "tridentine",
-        target: { t: 95, p: 15, e: 22, l: 95, b: 22 }
+        target: { t: 96, p: 10, e: 18, l: 96, c: 18 }
       },
       {
         id: "lineage-collector",
@@ -450,12 +480,12 @@
         category: "Convergent · Intercommunion · Archivist",
         examples: "Cross-lineage ISM concordat communions & Vilatte / Mathew / Duarte Costa / Utrecht archival sees",
         motto: "Five apostolic lines framed on the wall and wide-open intercommunion.",
-        desc: "You love both the intricate historical family tree of the movement—where Utrecht, Syrian-Malankara, Brazilian, and Polish lines intersect—and the ecumenical generosity of signing concordats rather than fighting turf wars.",
+        desc: "You love both the intricate historical family tree of the movement—where Utrecht, Syriac-Malankara, Brazilian, and Polish lines intersect—and the ecumenical generosity of signing concordats rather than fighting turf wars.",
         roots: "Carries forward the cross-pollinating spirit of bishops and archivists who unite Eastern and Western apostolic streams under one hospitable roof.",
         liturgy: "Pontifical Convergent Mass with Concordat Commemorations",
         thinkers: "Joseph René Vilatte, Aftimios Ofiesh, Arnold Harris Mathew",
         motif: "lineage_bridge",
-        target: { t: 76, p: 52, e: 50, l: 88, b: 95 }
+        target: { t: 76, p: 56, e: 48, l: 86, c: 96 }
       },
       {
         id: "affirming-sacramentalist",
@@ -465,11 +495,11 @@
         examples: "Catholic Apostolic Church of Antioch (Spruit–Newman branch), Ecumenical Catholic Communion (ECC) & Inclusive Catholic parishes",
         motto: "Valid sacraments, wide-open altar rails, and zero institutional gatekeeping.",
         desc: "You hold together recognizable Catholic liturgy and valid apostolic sacraments with wholehearted progressive inclusion—women's and LGBTQ+ ordination, an open communion rail, and active pastoral justice.",
-        roots: "Pioneered early in the ISM by Herman Adrian & Matriarch Meri Louise Spruit's women's ordinations (carried forward in a grounded traditional-progressive Catholic key by CACA under Bp. Mark Newman) alongside the Ecumenical Catholic Communion.",
+        roots: "Pioneered early in the ISM by Herman Adrian and Matriarch Meri Louise Spruit's women's ordinations (carried forward in a grounded Catholic key by CACA under Bp. Mark Newman) alongside the Ecumenical Catholic Communion.",
         liturgy: "Inclusive Vernacular Catholic Eucharist",
         thinkers: "Herman Adrian & Meri Louise Spruit, Marcus Borg, Dom Carlos Duarte Costa",
         motif: "affirming",
-        target: { t: 48, p: 94, e: 40, l: 64, b: 78 }
+        target: { t: 50, p: 94, e: 34, l: 64, c: 78 }
       },
       {
         id: "critical-scholar-priest",
@@ -481,9 +511,9 @@
         desc: "You refuse to check your intellect at the sacristy door. Textual criticism and historical Jesus scholarship free you from literalism, allowing Eucharistic ritual to shine as transformative sacred poetry and shared humanity.",
         roots: "Inspired by seminary-trained independent clergy, modern biblical criticism, and post-literalist liturgical communities.",
         liturgy: "Reflective Contemporary & Poetic Eucharist",
-        thinkers: "Bart Ehrman, Robert Funk & The Jesus Seminar, John Shelby Spong",
+        thinkers: "John Shelby Spong, Bart Ehrman, Robert Funk & The Jesus Seminar",
         motif: "critical_scholar",
-        target: { t: 16, p: 93, e: 32, l: 28, b: 94 }
+        target: { t: 16, p: 92, e: 26, l: 26, c: 86 }
       },
       {
         id: "prog-mystical-antioch",
@@ -497,7 +527,7 @@
         liturgy: "Contemporary Mystical & Liberal-Catholic Eucharist",
         thinkers: "Herman Adrian & Meri Louise Spruit, James Ingall Wedgwood, Marcus Borg",
         motif: "prog_mystic",
-        target: { t: 32, p: 88, e: 86, l: 70, b: 88 }
+        target: { t: 32, p: 88, e: 88, l: 70, c: 88 }
       },
       {
         id: "liberal-catholic-mystic",
@@ -511,7 +541,7 @@
         liturgy: "The Liberal Catholic Liturgy (1919 St. Alban Rite)",
         thinkers: "James Ingall Wedgwood, C. W. Leadbeater, Emanuel Swedenborg",
         motif: "theosophical",
-        target: { t: 42, p: 38, e: 96, l: 92, b: 62 }
+        target: { t: 44, p: 36, e: 96, l: 92, c: 60 }
       },
       {
         id: "gnostic-eclectic",
@@ -525,7 +555,7 @@
         liturgy: "Gnostic Holy Eucharist & Sophia Rite",
         thinkers: "Stephan Hoeller, Emanuel Swedenborg, St. Gregory of Nyssa",
         motif: "gnostic",
-        target: { t: 24, p: 50, e: 96, l: 68, b: 86 }
+        target: { t: 22, p: 48, e: 96, l: 68, c: 84 }
       },
       {
         id: "new-thought-sacramentalist",
@@ -535,11 +565,11 @@
         examples: "Independent Christian healing orders, Unity- & Science of Mind–aligned chapels & Christ-Sophia ministries",
         motto: "Indwelling Christ-light, affirmative healing prayer, and grace without guilt.",
         desc: "You weave tactile sacramental beauty together with practical Christian mysticism. Original blessing replaces original guilt, and prayer aligns human consciousness with indwelling divine wholeness.",
-        roots: "Bridges independent sacramental anointing and table ministry with Myrtle Fillmore's Unity movement and Ernest Holmes's Religious Science.",
+        roots: "Bridges independent sacramental anointing and table ministry (including Herman Spruit's early Religious Science roots) with Myrtle Fillmore's Unity movement and Ernest Holmes's Science of Mind.",
         liturgy: "Contemplative Healing Eucharist & Affirmative Prayer",
-        thinkers: "Myrtle Fillmore, Ernest Holmes, Emanuel Swedenborg",
+        thinkers: "Herman Adrian & Meri Louise Spruit, Myrtle Fillmore, Ernest Holmes",
         motif: "new_thought",
-        target: { t: 14, p: 66, e: 94, l: 24, b: 92 }
+        target: { t: 12, p: 66, e: 94, l: 20, c: 88 }
       },
       {
         id: "celtic-sarum-revivalist",
@@ -553,7 +583,7 @@
         liturgy: "Restored Sarum Use or Celtic Monastic Mass",
         thinkers: "St. Irenaeus of Lyons, C. S. Lewis, St. Gregory of Nyssa",
         motif: "celtic",
-        target: { t: 66, p: 56, e: 72, l: 70, b: 84 }
+        target: { t: 68, p: 56, e: 70, l: 70, c: 82 }
       },
       {
         id: "kitchen-table-mission",
@@ -567,7 +597,7 @@
         liturgy: "House-Church Table Eucharist & Anointing of the Sick",
         thinkers: "John Wesley, Dom Carlos Duarte Costa, Marcus Borg",
         motif: "house_church",
-        target: { t: 30, p: 86, e: 36, l: 15, b: 80 }
+        target: { t: 28, p: 86, e: 30, l: 12, c: 76 }
       },
       {
         id: "quiet-oratory-contemplative",
@@ -581,7 +611,7 @@
         liturgy: "Daily Office of the Hours & Quiet Oratory Mass",
         thinkers: "St. Gregory of Nyssa, C. S. Lewis, Emanuel Swedenborg",
         motif: "solitary",
-        target: { t: 52, p: 54, e: 68, l: 24, b: 74 }
+        target: { t: 54, p: 48, e: 72, l: 20, c: 46 }
       },
       {
         id: "reformed-sacramentalist",
@@ -595,344 +625,281 @@
         liturgy: "Classic Vernacular Word & Table Service",
         thinkers: "Martin Luther, John Wesley, C. S. Lewis, N. T. Wright",
         motif: "reformed",
-        target: { t: 72, p: 50, e: 18, l: 38, b: 80 }
+        target: { t: 72, p: 48, e: 16, l: 38, c: 78 }
       }
     ];
 
     // =========================================================================
-    // 3. HISTORICAL MATCH & READING SHELF ROSTER (25 PIONEERS & THINKERS)
+    // 3. 26 HISTORICAL PIONEERS & READING SHELF THINKERS
+    // ecclesial: true  => Eligible for Primary Historical Ecclesial Match
+    // ecclesial: false => Reserved for "Your Reading Shelf" companions
     // =========================================================================
     const THINKERS = [
-      // ISM & National Independent Pioneers
-      { name: "Gregorio Aglipay", era: "IFI Obispo Máximo (1860–1940)", group: "National & ISM Pioneer", bio: "Co-founder of the Iglesia Filipina Independiente who championed anti-colonial dignity, Filipino vernacular liturgy, and solidarity with working people.", motif: "national_ifi", t: 60, p: 88, e: 28, l: 74, b: 82 },
-      { name: "Francis Hodur", era: "PNCC Prime Bishop (1866–1953)", group: "National & ISM Pioneer", bio: "Organizer of the Polish National Catholic Church and architect of the Union of Scranton—uniting Catholic sacraments with democratic parish synods and vernacular worship.", motif: "synodal_pncc", t: 84, p: 46, e: 20, l: 72, b: 50 },
-      { name: "Dom Carlos Duarte Costa", era: "ICAB Founder (1888–1961)", group: "National & ISM Pioneer", bio: "Known across Brazil as the 'Bishop of the Poor,' he broke with Vatican authoritarianism to advocate vernacular Mass, married clergy, and relief for struggling families.", motif: "brazilian_icab", t: 68, p: 78, e: 28, l: 68, b: 76 },
-      { name: "Mar Julius I (Antonio F. X. Alvarez)", era: "Indo-Syriac Metropolitan (1836–1923)", group: "Eastern & ISM Pioneer", bio: "Goan-Ceylonese patriot priest consecrated under Malankara Orthodox Syrian authority (1889), who transmitted the Syrian-Antiochian episcopate to Vilatte in Colombo.", motif: "syriac_eastern", t: 84, p: 44, e: 66, l: 90, b: 68 },
-      { name: "Joseph René Vilatte", era: "ISM Pioneer (1854–1929)", group: "National & ISM Pioneer", bio: "Consecrated Mar Timotheus I in Ceylon (1892), the tireless grandfather of North American Independent Catholicism bridged Old Catholic and Syriac-Oriental worlds.", motif: "lineage_bridge", t: 78, p: 44, e: 42, l: 84, b: 88 },
-      { name: "Arnold Harris Mathew", era: "Old Roman Bishop (1852–1919)", group: "National & ISM Pioneer", bio: "Consecrated at Utrecht in 1908 for Britain, his Old Roman Catholic lineage seeded both traditional Western independents and the Liberal Catholic stream.", motif: "tridentine", t: 88, p: 26, e: 32, l: 90, b: 58 },
-      { name: "James Ingall Wedgwood", era: "Liberal Catholic Co-Founder (1883–1951)", group: "National & ISM Pioneer", bio: "Organist, liturgist, and Theosophist who crafted the radiant Liberal Catholic Liturgy uniting high ceremonial beauty with complete freedom of conscience.", motif: "theosophical", t: 44, p: 46, e: 92, l: 92, b: 70 },
-      { name: "C. W. Leadbeater", era: "Liberal Catholic Bishop (1854–1934)", group: "Esoteric & ISM Pioneer", bio: "Mystical author of 'The Science of the Sacraments' who envisioned the Eucharist as a towering spiritual edifice pouring subtle-body light across the neighborhood.", motif: "theosophical", t: 30, p: 36, e: 98, l: 92, b: 62 },
-      { name: "Herman Adrian & Meri Louise Spruit", era: "Church of Antioch Pioneers (1958)", group: "Progressive & Esoteric Pioneer", bio: "Founding Patriarch and Matriarch of the Catholic Apostolic Church of Antioch who opened ISM apostolic orders to women and seeded both traditional-progressive Catholic and progressive-mystical Liberal Catholic branches.", motif: "prog_mystic", t: 40, p: 88, e: 80, l: 70, b: 88 },
-      { name: "Aftimios Ofiesh", era: "American Orthodox Archbishop (1880–1966)", group: "Eastern & ISM Pioneer", bio: "Syrian-born visionary who labored to build a unified, English-speaking, indigenous American Orthodox-Catholic Church free of old-world ethnic rivalries.", motif: "syriac_eastern", t: 80, p: 44, e: 58, l: 88, b: 76 },
+      // ISM, National & Eastern Ecclesial Pioneers (ecclesial: true)
+      { name: "Gregorio Aglipay", era: "IFI Obispo Máximo (1860–1940)", group: "National & ISM Pioneer", ecclesial: true, bio: "Co-founder of the Iglesia Filipina Independiente who championed anti-colonial dignity, Filipino vernacular worship, and solidarity with working people.", motif: "national_ifi", t: 60, p: 88, e: 24, l: 72, c: 82 },
+      { name: "Francis Hodur", era: "PNCC Prime Bishop (1866–1953)", group: "National & ISM Pioneer", ecclesial: true, bio: "Organizer of the Polish National Catholic Church in Scranton—uniting orthodox Catholic sacraments with vernacular liturgy and lay-clergy parish synods.", motif: "synodal_pncc", t: 86, p: 34, e: 18, l: 72, c: 44 },
+      { name: "Dom Carlos Duarte Costa", era: "ICAB Founder (1888–1961)", group: "National & ISM Pioneer", ecclesial: true, bio: "Known across Brazil as the 'Bishop of the Poor,' he broke with Vatican centralism to champion vernacular Mass, married clergy, and relief for struggling families.", motif: "brazilian_icab", t: 68, p: 78, e: 24, l: 66, c: 72 },
+      { name: "Mar Julius I (Antonio F. X. Alvares)", era: "Indo-Syriac Metropolitan (1836–1923)", group: "Eastern & ISM Pioneer", ecclesial: true, bio: "Goan-Ceylonese patriot priest consecrated in Kottayam (1889) within the undivided Malankara / Syriac Orthodox heritage, who consecrated Vilatte in Colombo (1892).", motif: "syriac_eastern", t: 84, p: 42, e: 68, l: 90, c: 66 },
+      { name: "Joseph René Vilatte", era: "ISM Pioneer (1854–1929)", group: "National & ISM Pioneer", ecclesial: true, bio: "Consecrated Mar Timotheus I in Colombo (1892), the tireless grandfather of North American Independent Catholicism bridged Old Catholic and Syriac-Oriental worlds.", motif: "lineage_bridge", t: 78, p: 46, e: 44, l: 84, c: 92 },
+      { name: "Arnold Harris Mathew", era: "Old Roman Bishop (1852–1919)", group: "National & ISM Pioneer", ecclesial: true, bio: "Consecrated at Utrecht in 1908 for Britain, his Old Roman Catholic lineage seeded both traditional Western independents and the Liberal Catholic stream.", motif: "tridentine", t: 88, p: 22, e: 30, l: 90, c: 54 },
+      { name: "James Ingall Wedgwood", era: "Liberal Catholic Co-Founder (1883–1951)", group: "Esoteric & ISM Pioneer", ecclesial: true, bio: "Organist, liturgist, and Theosophist who crafted the radiant Liberal Catholic Liturgy uniting high ceremonial beauty with complete freedom of conscience.", motif: "theosophical", t: 44, p: 44, e: 94, l: 92, c: 66 },
+      { name: "C. W. Leadbeater", era: "Liberal Catholic Bishop (1854–1934)", group: "Esoteric & ISM Pioneer", ecclesial: true, bio: "Mystical author of 'The Science of the Sacraments' who envisioned the Eucharist as a luminous ceremonial edifice pouring subtle-body light across the community.", motif: "theosophical", t: 34, p: 32, e: 98, l: 92, c: 58 },
+      { name: "Herman Adrian & Meri Louise Spruit", era: "Church of Antioch Pioneers (1958)", group: "Progressive & Esoteric Pioneer", ecclesial: true, bio: "Founding Patriarch and Matriarch of the Catholic Apostolic Church of Antioch who opened ISM apostolic orders to women and seeded both affirming-Catholic and mystical Antiochian branches.", motif: "prog_mystic", t: 38, p: 88, e: 82, l: 68, c: 88 },
+      { name: "Aftimios Ofiesh", era: "American Orthodox Archbishop (1880–1966)", group: "Eastern & ISM Pioneer", ecclesial: true, bio: "Syrian-born visionary who labored to build a unified, English-speaking, indigenous American Orthodox-Catholic Church free of old-world ethnic rivalries.", motif: "syriac_eastern", t: 80, p: 42, e: 60, l: 88, c: 76 },
 
-      // Church Fathers & Classic Doctors
-      { name: "St. Ignatius of Antioch", era: "Church Father (c. 108)", group: "Patristic & Classic", bio: "Early Syrian martyr-bishop who first wrote of the 'Catholic Church' and praised the Eucharist as the 'medicine of immortality.'", motif: "tridentine", t: 95, p: 16, e: 32, l: 92, b: 22 },
-      { name: "St. Irenaeus of Lyons", era: "Church Father (c. 180)", group: "Patristic & Classic", bio: "Bridge between Asia Minor and Gaul who defended apostolic succession while declaring that 'the glory of God is a human being fully alive.'", motif: "utrecht", t: 82, p: 48, e: 38, l: 74, b: 58 },
-      { name: "St. Gregory of Nyssa", era: "Cappadocian Father (c. 395)", group: "Patristic & Classic", bio: "Eastern mystic of luminous darkness (*epektasis*), boundless theosis, opposition to slavery, and daring hope for universal restoration.", motif: "syriac_eastern", t: 66, p: 52, e: 84, l: 74, b: 74 },
-      { name: "St. Thomas Aquinas", era: "Scholastic Doctor (1225–1274)", group: "Patristic & Classic", bio: "Architect of classical Eucharistic theology and natural reason—who after a quiet mystical vision at Mass left his Summa unfinished as 'mere straw.'", motif: "tridentine", t: 96, p: 14, e: 28, l: 95, b: 24 },
+      // Church Fathers & Classic Doctors (ecclesial: true)
+      { name: "St. Ignatius of Antioch", era: "Church Father (c. 108)", group: "Patristic & Classic", ecclesial: true, bio: "Early Syrian martyr-bishop who first wrote of the 'Catholic Church' and praised the Eucharist as the 'medicine of immortality.'", motif: "tridentine", t: 95, p: 14, e: 30, l: 92, c: 22 },
+      { name: "St. Irenaeus of Lyons", era: "Church Father (c. 180)", group: "Patristic & Classic", ecclesial: true, bio: "Bridge between Asia Minor and Gaul who defended apostolic succession while declaring that 'the glory of God is a human being fully alive.'", motif: "utrecht", t: 80, p: 54, e: 38, l: 74, c: 64 },
+      { name: "St. Gregory of Nyssa", era: "Cappadocian Father (c. 395)", group: "Patristic & Classic", ecclesial: true, bio: "Eastern mystic of luminous darkness (epektasis), boundless theosis, opposition to slavery, and daring hope for universal restoration.", motif: "syriac_eastern", t: 68, p: 54, e: 84, l: 74, c: 74 },
+      { name: "St. Thomas Aquinas", era: "Scholastic Doctor (1225–1274)", group: "Patristic & Classic", ecclesial: true, bio: "Architect of classical Eucharistic theology and natural reason—who after a quiet mystical vision at Mass left his Summa unfinished as 'mere straw.'", motif: "tridentine", t: 96, p: 12, e: 26, l: 95, c: 22 },
 
-      // Reformers & Evangelicals
-      { name: "Martin Luther", era: "Reformer (1483–1546)", group: "Reformer & Evangelical", bio: "Fierce herald of grace alone, vernacular worship, and congregational hymnody who stoutly defended Christ's Real Presence in the Supper.", motif: "reformed", t: 74, p: 46, e: 16, l: 42, b: 76 },
-      { name: "John Wesley", era: "Methodist Founder (1703–1791)", group: "Reformer & Evangelical", bio: "High-church sacramental priest with a strangely warmed heart who carried communion, field preaching, and practical relief straight to coal miners and the poor.", motif: "house_church", t: 50, p: 76, e: 30, l: 28, b: 82 },
-      { name: "C. S. Lewis", era: "Lay Apologist (1898–1963)", group: "Reformer & Evangelical", bio: "Champion of 'Mere Christianity' who paired deep creedal orthodoxy and sacramental wonder with wit, humility, and zero taste for church politics.", motif: "solitary", t: 68, p: 48, e: 48, l: 44, b: 82 },
-      { name: "N. T. Wright", era: "Biblical Scholar & Bishop (b. 1948)", group: "Reformer & Evangelical", bio: "New Testament historian uniting rigorous Second-Temple scholarship with vibrant creedal orthodoxy, new-creation justice, and sacramental renewal.", motif: "utrecht", t: 70, p: 60, e: 24, l: 60, b: 86 },
+      // Reformers, Bishops & Sacramental Scholars (ecclesial: true)
+      { name: "Martin Luther", era: "Reformer (1483–1546)", group: "Reformer & Evangelical", ecclesial: true, bio: "Fierce herald of grace alone, vernacular worship, and congregational hymnody who stoutly defended Christ's Real Presence in the Supper.", motif: "reformed", t: 74, p: 46, e: 16, l: 42, c: 72 },
+      { name: "John Wesley", era: "Methodist Founder (1703–1791)", group: "Reformer & Evangelical", ecclesial: true, bio: "High-church sacramental priest with a strangely warmed heart who carried frequent communion, field preaching, and practical relief straight to working people.", motif: "house_church", t: 48, p: 78, e: 28, l: 24, c: 80 },
+      { name: "N. T. Wright", era: "Biblical Scholar & Bishop (b. 1948)", group: "Reformer & Evangelical", ecclesial: true, bio: "New Testament historian and bishop uniting Second-Temple scholarship with vibrant creedal orthodoxy, new-creation justice, and sacramental renewal.", motif: "utrecht", t: 74, p: 64, e: 22, l: 64, c: 82 },
+      { name: "John Shelby Spong", era: "Reformist Bishop (1931–2021)", group: "Critical & Progressive", ecclesial: true, bio: "Fearless advocate of LGBTQ+ and women's ordination who urged Christians to move beyond literalist dogma so sacramental community could thrive honestly.", motif: "critical_scholar", t: 16, p: 96, e: 28, l: 34, c: 86 },
+      { name: "Stephan Hoeller", era: "Gnostic Bishop (b. 1931)", group: "Esoteric & Gnostic", ecclesial: true, bio: "Regionary Bishop of the Ecclesia Gnostica uniting Nag Hammadi wisdom, Jungian depth psychology, and graceful esoteric Eucharist.", motif: "gnostic", t: 24, p: 48, e: 97, l: 70, c: 84 },
 
-      // Critical Scholars & Progressive Voices
-      { name: "John Shelby Spong", era: "Reformist Bishop (1931–2021)", group: "Critical & Progressive", bio: "Fearless advocate of LGBTQ+ and women's inclusion who urged Christians to move beyond literalist theism so faith could survive in the modern world.", motif: "affirming", t: 14, p: 96, e: 32, l: 38, b: 86 },
-      { name: "Marcus Borg", era: "Jesus Scholar (1942–2015)", group: "Critical & Progressive", bio: "Warm-hearted historical scholar and sacramental worshipper who portrayed Jesus as a Spirit-filled Jewish mystic, wisdom teacher, and prophet of compassion.", motif: "affirming", t: 30, p: 92, e: 54, l: 50, b: 88 },
-      { name: "Bart Ehrman", era: "Textual Critic (b. 1955)", group: "Critical & Progressive", bio: "Leading New Testament manuscript historian whose candid scholarship illuminates the rich, contested diversity of earliest Christian communities.", motif: "critical_scholar", t: 10, p: 92, e: 20, l: 20, b: 94 },
-      { name: "Robert Funk & The Jesus Seminar", era: "Critical Scholar (1926–2005)", group: "Critical & Progressive", bio: "Co-founder of the Jesus Seminar who brought historical-critical inquiry out of the academy so ordinary seekers could wrestle honestly with the Gospels.", motif: "critical_scholar", t: 12, p: 92, e: 28, l: 22, b: 94 },
-
-      // Esoteric, Gnostic & New Thought
-      { name: "Emanuel Swedenborg", era: "Christian Visionary (1688–1772)", group: "Esoteric & New Thought", bio: "Polymath scientist turned seer who read Scripture through inner spiritual correspondences, divine influx, and active love toward the neighbor.", motif: "gnostic", t: 24, p: 48, e: 95, l: 52, b: 82 },
-      { name: "Stephan Hoeller", era: "Gnostic Bishop (b. 1931)", group: "Esoteric & New Thought", bio: "Regionary Bishop of the Ecclesia Gnostica uniting Nag Hammadi wisdom, Jungian depth psychology, and graceful esoteric Eucharist.", motif: "gnostic", t: 26, p: 48, e: 97, l: 72, b: 86 },
-      { name: "Myrtle Fillmore", era: "Unity Co-Founder (1845–1931)", group: "Esoteric & New Thought", bio: "Gentle mystic who pioneered Silent Unity and affirmative healing prayer grounded in the indwelling Christ presence within every soul.", motif: "new_thought", t: 14, p: 68, e: 94, l: 22, b: 92 },
-      { name: "Ernest Holmes", era: "Religious Science Founder (1887–1960)", group: "Esoteric & New Thought", bio: "Author of 'The Science of Mind,' synthesizing perennial mysticism, affirmative spiritual mind treatment, and boundless creative optimism.", motif: "new_thought", t: 10, p: 64, e: 95, l: 18, b: 94 }
+      // Reading Shelf Companions: Lay Apologists, Critical Scholars & New Thought Mystics (ecclesial: false)
+      { name: "C. S. Lewis", era: "Lay Apologist (1898–1963)", group: "Reading Shelf · Apologist", ecclesial: false, bio: "Champion of 'Mere Christianity' who paired creedal orthodoxy and poetic wonder with wit, humility, and zero taste for church politics.", motif: "solitary", t: 66, p: 48, e: 48, l: 40, c: 76 },
+      { name: "Marcus Borg", era: "Jesus Scholar (1942–2015)", group: "Reading Shelf · Scholar", ecclesial: false, bio: "Warm-hearted historical Jesus scholar and liturgical worshipper who portrayed Jesus as a Spirit-filled Jewish mystic and prophet of compassion.", motif: "affirming", t: 32, p: 92, e: 56, l: 52, c: 88 },
+      { name: "Bart Ehrman", era: "Textual Critic (b. 1955)", group: "Reading Shelf · Critic", ecclesial: false, bio: "Leading New Testament manuscript historian whose candid textual criticism illuminates the rich, contested diversity of earliest Christianity.", motif: "critical_scholar", t: 10, p: 92, e: 18, l: 18, c: 88 },
+      { name: "Robert Funk & The Jesus Seminar", era: "Critical Scholar (1926–2005)", group: "Reading Shelf · Critic", ecclesial: false, bio: "Co-founder of the Jesus Seminar who brought historical-critical inquiry out of the academy so ordinary readers could weigh the Gospels honestly.", motif: "critical_scholar", t: 12, p: 92, e: 26, l: 20, c: 90 },
+      { name: "Emanuel Swedenborg", era: "Christian Visionary (1688–1772)", group: "Reading Shelf · Mystic", ecclesial: false, bio: "Scientist turned Christian seer who read Scripture through inner spiritual correspondences, divine influx, and active love toward the neighbor.", motif: "gnostic", t: 24, p: 48, e: 95, l: 50, c: 82 },
+      { name: "Myrtle Fillmore", era: "Unity Co-Founder (1845–1931)", group: "Reading Shelf · New Thought", ecclesial: false, bio: "Practical Christian mystic who pioneered Silent Unity and affirmative healing prayer grounded in the indwelling Christ presence.", motif: "new_thought", t: 12, p: 68, e: 94, l: 18, c: 88 },
+      { name: "Ernest Holmes", era: "Religious Science Founder (1887–1960)", group: "Reading Shelf · New Thought", ecclesial: false, bio: "Author of 'The Science of Mind,' synthesizing perennial mysticism, spiritual mind treatment, and boundless creative optimism.", motif: "new_thought", t: 10, p: 64, e: 95, l: 16, c: 90 }
     ];
 
     const LOADING_LINES = [
-      "Checking the 1892 Colombo-Vilatte line...",
+      "Tracing the 1889 Kottayam & 1892 Colombo lines...",
       "Verifying the Dutch Touch at Utrecht...",
       "Consulting Scranton, Manila & Botucatu...",
-      "Cross-referencing Leadbeater, Aquinas & Borg...",
+      "Cross-referencing Aquinas, Leadbeater & Spruit...",
       "Polishing the thurible & warming the sealing wax...",
       "Inscribing your Ex Libris certificate..."
     ];
 
     // =========================================================================
-    // 4. 20 MULTI-SELECT QUESTIONS (6 SHUFFLED OPTIONS EACH)
+    // 4. 16 STREAMLINED QUESTIONS × 5 PUNCHY OPTIONS (POSITIVE-ONLY WEIGHTS)
+    // Each option contributes ONLY positive weights (1–4) to relevant axes.
     // =========================================================================
+    const MAX_SELECTIONS = 2;
+
     const QUESTIONS = [
       {
         id: 1,
         topic: "Sunday Liturgy",
-        prompt: "What does your ideal Sunday Mass or Divine Liturgy look like?",
+        prompt: "What does your ideal Sunday liturgy look and feel like?",
         options: [
-          { text: "Solemn High Mass with chant, six beeswax candles, and enough frankincense to test the smoke alarm.", t: 95, p: 15, e: 25, l: 98, b: 22, motif: "tridentine" },
-          { text: "An Eastern or Syriac Divine Liturgy rich with icons, chanted litanies, and timeless mystery.", t: 84, p: 34, e: 76, l: 94, b: 62, motif: "syriac_eastern" },
-          { text: "A vibrant vernacular parish Mass rooted in local culture, strong hymns, and solidarity with ordinary people.", t: 68, p: 78, e: 25, l: 72, b: 74, motif: "national_ifi" },
-          { text: "A warm, open-table Eucharist where everyone is welcomed at the rail—zero gatekeeping.", t: 26, p: 96, e: 30, l: 48, b: 70, motif: "affirming" },
-          { text: "A luminous Liberal Catholic or Gnostic Mass tuned to angelic harmony and inner light.", t: 32, p: 42, e: 98, l: 88, b: 64, motif: "theosophical" },
-          { text: "A cozy kitchen-table Eucharist with friends, a linen cloth, and a fresh pot of coffee nearby.", t: 28, p: 82, e: 35, l: 12, b: 76, motif: "house_church" }
+          { text: "Solemn High Mass: Gregorian chant, six beeswax candles, and thick clouds of frankincense.", weights: { l: 4, t: 3 }, motif: "tridentine" },
+          { text: "An Eastern or Syriac Divine Liturgy alive with icons, chanted litanies, and mystery.", weights: { l: 4, e: 3, t: 2 }, motif: "syriac_eastern" },
+          { text: "A vibrant vernacular parish Mass rooted in local culture and solidarity with working people.", weights: { p: 3, l: 2, t: 2, c: 2 }, motif: "national_ifi" },
+          { text: "A radiant Liberal-Catholic or Gnostic Eucharist tuned to inner light and angelic harmony.", weights: { e: 4, l: 3 }, motif: "theosophical" },
+          { text: "A linen cloth on a kitchen table, a stole over everyday clothes, and fresh coffee nearby.", weights: { p: 3, c: 2 }, motif: "house_church" }
         ]
       },
       {
         id: 2,
-        topic: "Apostolic Succession",
-        prompt: "How do you view Apostolic Succession and episcopal lineages?",
+        topic: "The Eucharist",
+        prompt: "What happens at the altar during the Eucharist?",
         options: [
-          { text: "Essential: strict form, matter, and intent traced cleanly through Utrecht or historic Roman lines.", t: 96, p: 18, e: 20, l: 88, b: 28, motif: "utrecht" },
-          { text: "I treasure the Eastern & Syriac stream (like the 1892 Malankara/Colombo succession) as a living mystical link.", t: 82, p: 38, e: 72, l: 88, b: 68, motif: "syriac_eastern" },
-          { text: "Like Duarte Costa, Aglipay, and Hodur proved: valid succession exists to free the sacraments for the people, not control them.", t: 68, p: 80, e: 28, l: 68, b: 78, motif: "brazilian_icab" },
-          { text: "A real spiritual and energetic transmission linking the altar to the subtle Body of Christ.", t: 40, p: 38, e: 96, l: 84, b: 58, motif: "theosophical" },
-          { text: "I happily appreciate multiple converging lines—why choose one when intercommunion weaves them together?", t: 74, p: 54, e: 48, l: 84, b: 96, motif: "lineage_bridge" },
-          { text: "A meaningful historical symbol, though the Holy Spirit certainly isn't trapped in framed certificates.", t: 20, p: 88, e: 52, l: 24, b: 82, motif: "house_church" }
+          { text: "Christ becomes truly and substantially present—Body, Blood, Soul, and Divinity.", weights: { t: 4, l: 2 }, motif: "tridentine" },
+          { text: "Through the Spirit's epiclesis, bread, wine, and worshippers are transfigured toward divine life.", weights: { t: 3, e: 3, l: 2 }, motif: "syriac_eastern" },
+          { text: "A luminous outpouring of spiritual energy and Christ-consciousness blesses the neighborhood.", weights: { e: 4, l: 2 }, motif: "theosophical" },
+          { text: "An open-rail meal of radical welcome where everyone belongs without doctrinal gatekeeping.", weights: { p: 4, c: 2 }, motif: "affirming" },
+          { text: "Transformative sacred poetry and shared table fellowship—meaningful without medieval metaphysics.", weights: { p: 3, c: 3 }, motif: "critical_scholar" }
         ]
       },
       {
         id: 3,
-        topic: "The Eucharist",
-        prompt: "What happens at the altar during the Eucharist?",
+        topic: "Apostolic Succession",
+        prompt: "How do you view Apostolic Succession and episcopal lineages?",
         options: [
-          { text: "Christ becomes truly, really, and substantially present—Body, Blood, Soul, and Divinity.", t: 98, p: 18, e: 25, l: 94, b: 22, motif: "tridentine" },
-          { text: "Through the Holy Spirit's epiclesis, bread, wine, and worshippers are quietly transfigured into divine life.", t: 78, p: 44, e: 78, l: 86, b: 68, motif: "syriac_eastern" },
-          { text: "A vast outpouring of spiritual force and Christ-consciousness radiates blessing across the community.", t: 30, p: 42, e: 98, l: 86, b: 62, motif: "theosophical" },
-          { text: "Christ meets his people in a sacred mystery of Real Presence that nourishes parish unity and service.", t: 78, p: 58, e: 26, l: 68, b: 62, motif: "synodal_pncc" },
-          { text: "An open meal of radical hospitality where we remember Jesus and become bread for a hungry world.", t: 18, p: 96, e: 28, l: 32, b: 74, motif: "affirming" },
-          { text: "Sacred poetry and shared table fellowship—profoundly meaningful without needing medieval metaphysics.", t: 14, p: 90, e: 36, l: 24, b: 92, motif: "critical_scholar" }
+          { text: "Essential: strict form, matter, and intent traced cleanly through Utrecht or Old Roman lines.", weights: { t: 4, l: 2 }, motif: "utrecht" },
+          { text: "A living mystical link—especially honoring the pre-1912 Malankara-Syriac and Eastern heritage.", weights: { t: 3, e: 3, l: 2 }, motif: "syriac_eastern" },
+          { text: "A pastoral gift meant to free the sacraments for ordinary people, as Duarte Costa and Hodur showed.", weights: { p: 3, t: 2, c: 2 }, motif: "brazilian_icab" },
+          { text: "A tapestry best woven together—multiple valid lines united in generous concordats.", weights: { c: 4, t: 2, l: 2 }, motif: "lineage_bridge" },
+          { text: "An outer symbol of an inner anointing; the Spirit is never trapped in framed parchment.", weights: { e: 3, p: 2, c: 2 }, motif: "new_thought" }
         ]
       },
       {
         id: 4,
         topic: "Why Independent?",
-        prompt: "What draws you most to the Independent Catholic & Sacramental world?",
+        prompt: "What is the strongest reason for Independent Catholicism to exist?",
         options: [
-          { text: "National & cultural self-determination—a Church of the people, free from colonial or Vatican empire.", t: 64, p: 86, e: 26, l: 72, b: 80, motif: "national_ifi" },
-          { text: "Democratic synodality: married pastors, accountable bishops, and parishes governed with the laity.", t: 80, p: 52, e: 20, l: 68, b: 56, motif: "synodal_pncc" },
-          { text: "Preserving authentic, reverent Catholic liturgy and doctrine without compromises or modern novelties.", t: 96, p: 12, e: 20, l: 94, b: 20, motif: "tridentine" },
-          { text: "Offering a joyful sacramental home to women, LGBTQ+ clergy, divorced families, and everyone pushed aside.", t: 26, p: 98, e: 36, l: 52, b: 74, motif: "affirming" },
-          { text: "Space to explore Gnostic, Theosophical, and mystical Christianity without facing a heresy inquisition.", t: 22, p: 48, e: 98, l: 68, b: 84, motif: "gnostic" },
-          { text: "Pastoral agility: bringing quiet prayer and sacraments straight to homes and margins without red tape.", t: 38, p: 76, e: 50, l: 18, b: 80, motif: "house_church" }
+          { text: "Guarding classic pre-conciliar Catholic doctrine and liturgy free from modern compromises.", weights: { t: 4, l: 3 }, motif: "tridentine" },
+          { text: "Democratic parish synods, married pastors, and national autonomy free of foreign empire.", weights: { t: 3, p: 2, c: 2 }, motif: "synodal_pncc" },
+          { text: "Welcoming women, LGBTQ+ clergy, and everyone excluded by institutional gatekeepers.", weights: { p: 4, c: 2 }, motif: "affirming" },
+          { text: "Creating a free sanctuary for Gnostic, Theosophical, and mystical Christianity without heresy trials.", weights: { e: 4, c: 2 }, motif: "gnostic" },
+          { text: "Carrying nimble, red-tape-free sacraments straight to hospitals, shelters, and living rooms.", weights: { p: 3, c: 2 }, motif: "house_church" }
         ]
       },
       {
         id: 5,
-        topic: "Scripture & Authority",
-        prompt: "How should we read Scripture and discern Christian truth?",
+        topic: "Holy Orders & Ministry",
+        prompt: "Who belongs at the altar as deacon, priest, or bishop?",
         options: [
-          { text: "In harmony with the Church Fathers, the undivided Ecumenical Councils, and apostolic Tradition.", t: 94, p: 20, e: 30, l: 84, b: 28, motif: "utrecht" },
-          { text: "With modern historical-critical tools—give me Bart Ehrman, Marcus Borg, and honest textual context.", t: 12, p: 94, e: 28, l: 26, b: 94, motif: "critical_scholar" },
-          { text: "As a multi-layered mystical treasury alongside Swedenborgian correspondences and the Nag Hammadi library.", t: 20, p: 44, e: 98, l: 58, b: 84, motif: "gnostic" },
-          { text: "Preaching God's Word as a living sacrament in the congregation, illuminated by Reformation grace.", t: 74, p: 50, e: 18, l: 44, b: 74, motif: "reformed" },
-          { text: "Balancing Scripture, Tradition, Reason, and the synodal voice of the whole faithful community.", t: 72, p: 64, e: 32, l: 64, b: 82, motif: "synodal_pncc" },
-          { text: "Listening for the indwelling Christ-truth that awakens healing and spiritual wholeness in daily life.", t: 12, p: 64, e: 94, l: 22, b: 90, motif: "new_thought" }
+          { text: "Men formed in classic seminary rigor, preserving historic Western Catholic custom.", weights: { t: 4, l: 2 }, motif: "tridentine" },
+          { text: "Married and celibate men called by synodal parishes, in classic Scranton and Eastern fashion.", weights: { t: 4 }, motif: "synodal_pncc" },
+          { text: "Called people of every gender and LGBTQ+ identity, within recognizable Catholic order.", weights: { p: 4, t: 1, c: 2 }, motif: "affirming" },
+          { text: "The soul transcends gender; anyone inwardly awakened and mystically prepared may serve.", weights: { p: 3, e: 4, c: 2 }, motif: "prog_mystic" },
+          { text: "Bi-vocational worker-priests raised up inside local communities rather than clerical palaces.", weights: { p: 3, c: 2 }, motif: "brazilian_icab" }
         ]
       },
       {
         id: 6,
-        topic: "East, West & Local Roots",
-        prompt: "Which liturgical and historical landscape feels most like home?",
+        topic: "Scripture & Authority",
+        prompt: "How do you read Scripture and discern Christian truth?",
         options: [
-          { text: "Classic Western Latin & Roman dignity—stone altars, Latin chants, and precision ceremonial.", t: 94, p: 16, e: 24, l: 95, b: 24, motif: "tridentine" },
-          { text: "The Syriac, Malankara, and Byzantine East—icons, Antiochian prayers, and apophatic wonder.", t: 82, p: 36, e: 78, l: 92, b: 66, motif: "syriac_eastern" },
-          { text: "Sober Northern European Old Catholicism (Utrecht & Scranton)—vernacular, scholarly, and grounded.", t: 82, p: 52, e: 22, l: 68, b: 56, motif: "utrecht" },
-          { text: "Inculturated Global South & people's Catholicism (Manila to Rio)—warm, public, and justice-minded.", t: 64, p: 84, e: 28, l: 70, b: 78, motif: "national_ifi" },
-          { text: "Ancient Celtic, Sarum, or Gallican uses rooted in creation, poetry, and local saints.", t: 66, p: 56, e: 74, l: 70, b: 84, motif: "celtic" },
-          { text: "A perennial sanctuary where progressive seekers, Liberal-Catholic liturgy, and esoteric wisdom meet freely.", t: 30, p: 82, e: 90, l: 68, b: 94, motif: "prog_mystic" }
+          { text: "Through the Church Fathers, the undivided Ecumenical Councils, and sacred Tradition.", weights: { t: 4 }, motif: "utrecht" },
+          { text: "With modern historical-critical candor—give me Bart Ehrman, Marcus Borg, and context.", weights: { p: 4, c: 3 }, motif: "critical_scholar" },
+          { text: "Through inner mystical correspondences, the Nag Hammadi texts, and perennial gnosis.", weights: { e: 4, c: 2 }, motif: "gnostic" },
+          { text: "As the living Gospel of grace proclaimed clearly in Word and Table, alongside the Reformers.", weights: { t: 3, c: 3 }, motif: "reformed" },
+          { text: "Listening for the indwelling Christ-principle that awakens healing and affirmative wholeness.", weights: { e: 4, p: 2, c: 2 }, motif: "new_thought" }
         ]
       },
       {
         id: 7,
-        topic: "Confession & Healing",
-        prompt: "How do you approach Confession, sin, and spiritual healing?",
+        topic: "Sacred Roots & Geography",
+        prompt: "Which spiritual landscape feels closest to your soul?",
         options: [
-          { text: "Regular private confession to a priest is a treasured sacrament of mercy and moral clarity.", t: 95, p: 16, e: 24, l: 88, b: 22, motif: "tridentine" },
-          { text: "General liturgical absolution for the parish is ideal, with private confession always available.", t: 74, p: 62, e: 26, l: 64, b: 66, motif: "synodal_pncc" },
-          { text: "Like an Eastern soul-hospital: Holy Unction and gentle spiritual counsel aimed at healing, not legalism.", t: 76, p: 46, e: 74, l: 78, b: 68, motif: "syriac_eastern" },
-          { text: "I prefer affirmative prayer, Unity healing circles, and aligning with original blessing over dwelling on guilt.", t: 10, p: 66, e: 96, l: 20, b: 92, motif: "new_thought" },
-          { text: "Sin is mostly broken relationships and systemic injustice—we heal through truth-telling and making amends.", t: 20, p: 94, e: 32, l: 28, b: 76, motif: "affirming" },
-          { text: "Contemplative self-knowledge (gnosis) and clearing inner blocks so divine light can shine unhindered.", t: 20, p: 50, e: 95, l: 48, b: 84, motif: "gnostic" }
+          { text: "Sober European Old Catholicism (Utrecht): scholarly, conciliar, and ecumenically engaged.", weights: { t: 3, p: 2, c: 3 }, motif: "utrecht" },
+          { text: "The Antiochian, Syriac, and Byzantine East: icons, incense, and apophatic wonder.", weights: { t: 3, e: 3, l: 3 }, motif: "syriac_eastern" },
+          { text: "Inculturated peoples' Catholicism (Manila to Rio): public fiestas, courage, and social solidarity.", weights: { p: 4, l: 2, c: 2 }, motif: "national_ifi" },
+          { text: "Ancient Celtic and Sarum uses: chanted psalms, local saints, holy wells, and wild creation.", weights: { e: 3, t: 2, l: 2, c: 3 }, motif: "celtic" },
+          { text: "A progressive-mystical sanctuary where Liberal-Catholic ritual meets inclusive modern seekers.", weights: { p: 3, e: 4, l: 2, c: 3 }, motif: "prog_mystic" }
         ]
       },
       {
         id: 8,
-        topic: "Vestments & Sacred Aesthetics",
-        prompt: "How should the celebrant and altar look on Sunday?",
+        topic: "Vestments & Aesthetics",
+        prompt: "What belongs on the priest and around the altar?",
         options: [
-          { text: "Full historic vestments: amice, lace alb, maniple, fiddleback or Gothic chasuble—and a biretta.", t: 95, p: 15, e: 25, l: 100, b: 24, motif: "tridentine" },
-          { text: "Brocade Eastern vestments or solemn cope, hand-painted icons, oil lamps, and fragrant resin incense.", t: 82, p: 34, e: 76, l: 96, b: 62, motif: "syriac_eastern" },
-          { text: "Radiant vestments chosen for symbolic color resonance, sacred geometry, and ceremonial harmony.", t: 36, p: 42, e: 94, l: 90, b: 62, motif: "theosophical" },
-          { text: "Clean linen alb and woven stole (perhaps in local indigenous textiles) keeping focus on the community.", t: 54, p: 82, e: 32, l: 54, b: 76, motif: "national_ifi" },
-          { text: "A simple stole over everyday clothes—we're a neighborhood mission, not a royal court.", t: 20, p: 86, e: 32, l: 10, b: 78, motif: "house_church" },
-          { text: "A quiet wooden home altar, a single beeswax candle, and unhurried stillness.", t: 50, p: 52, e: 70, l: 22, b: 74, motif: "solitary" }
+          { text: "The full classical kit: lace alb, maniple, Roman or Gothic chasuble, and biretta.", weights: { l: 4, t: 3 }, motif: "tridentine" },
+          { text: "Brocade Eastern vestments or solemn cope, hand-written icons, and hanging oil lamps.", weights: { l: 4, e: 2, t: 2 }, motif: "syriac_eastern" },
+          { text: "Symbolic Liberal-Catholic colors, sacred geometry, and stately ceremonial choreography.", weights: { l: 4, e: 3 }, motif: "theosophical" },
+          { text: "A clean linen alb and woven stole that keeps attention on the gathered congregation.", weights: { p: 2, t: 2, c: 2 }, motif: "reformed" },
+          { text: "A quiet wooden home altar with a single beeswax candle—or a stole carried in a pocket.", weights: { e: 2 }, motif: "solitary" }
         ]
       },
       {
         id: 9,
-        topic: "Ordination & Ministry",
-        prompt: "Who belongs in Holy Orders (deacons, priests, and bishops)?",
+        topic: "Confession & Healing",
+        prompt: "How should the Church approach sin, confession, and healing?",
         options: [
-          { text: "Married and celibate men called by the Church, preserving classic Old Catholic, PNCC, and Eastern custom.", t: 88, p: 24, e: 22, l: 76, b: 36, motif: "synodal_pncc" },
-          { text: "Strict traditional standards—historic male priesthood with rigorous classical seminary formation.", t: 96, p: 10, e: 18, l: 88, b: 18, motif: "tridentine" },
-          { text: "People of every gender and LGBTQ+ identity—Christ's call is never restricted by patriarchy.", t: 22, p: 98, e: 42, l: 54, b: 74, motif: "affirming" },
-          { text: "The soul transcends gender; anyone inwardly awakened and spiritually prepared may serve the Mysteries.", t: 28, p: 86, e: 92, l: 68, b: 86, motif: "prog_mystic" },
-          { text: "Grounded bi-vocational worker-priests formed inside real neighborhoods rather than clerical ivory towers.", t: 40, p: 84, e: 36, l: 22, b: 82, motif: "brazilian_icab" },
-          { text: "Each synod should discern prayerfully while keeping charitable intercommunion across differences.", t: 62, p: 66, e: 44, l: 60, b: 95, motif: "lineage_bridge" }
+          { text: "Regular private confession to a priest as a vital sacrament of mercy and discipline.", weights: { t: 4, l: 2 }, motif: "tridentine" },
+          { text: "General parish absolution during Mass, with private confession available whenever desired.", weights: { t: 3, p: 2 }, motif: "synodal_pncc" },
+          { text: "Like an Eastern soul-hospital: Holy Unction and gentle spiritual medicine rather than courtroom law.", weights: { t: 2, e: 3, l: 2, c: 2 }, motif: "syriac_eastern" },
+          { text: "Affirmative prayer and spiritual mind treatment—releasing fear to align with original blessing.", weights: { e: 4, p: 2, c: 2 }, motif: "new_thought" },
+          { text: "Truth-telling, healing religious trauma, and making concrete amends where harm was done.", weights: { p: 4, c: 2 }, motif: "affirming" }
         ]
       },
       {
         id: 10,
-        topic: "Synods & Governance",
-        prompt: "How should an Independent Catholic church actually be governed?",
+        topic: "Governance & Community",
+        prompt: "What kind of church structure works best?",
         options: [
-          { text: "A democratic general synod where lay delegates and clergy vote together and parishes own their buildings.", t: 76, p: 64, e: 20, l: 64, b: 64, motif: "synodal_pncc" },
-          { text: "A disciplined college of bishops with clear canons, theological standards, and ecumenical accountability.", t: 88, p: 36, e: 24, l: 80, b: 44, motif: "utrecht" },
-          { text: "A socially engaged national communion partnering across borders for justice and ecumenical unity.", t: 60, p: 86, e: 28, l: 68, b: 84, motif: "national_ifi" },
-          { text: "A network of autonomous chapels and orders linked by warm concordats instead of top-down bureaucracy.", t: 54, p: 64, e: 64, l: 56, b: 96, motif: "lineage_bridge" },
-          { text: "A quiet contemplative hermitage or domestic oratory—please spare me another Zoom synod meeting.", t: 50, p: 48, e: 74, l: 24, b: 72, motif: "solitary" },
-          { text: "Flat, humble servant-leadership where titles mean nothing and everyone helps stack the chairs.", t: 24, p: 88, e: 38, l: 14, b: 80, motif: "house_church" }
+          { text: "A democratic synod where lay delegates and clergy vote together and parishes own their buildings.", weights: { t: 3, p: 2 }, motif: "synodal_pncc" },
+          { text: "A canonically accountable college of bishops in full communion with global ecumenical partners.", weights: { t: 3, p: 2, c: 4 }, motif: "utrecht" },
+          { text: "A cordial federation of autonomous chapels and orders linked by cross-lineage concordats.", weights: { c: 4, e: 2 }, motif: "lineage_bridge" },
+          { text: "A solitary domestic oratory or contemplative hermitage—zero committees, zero church politics.", weights: { e: 3, t: 1 }, motif: "solitary" },
+          { text: "A flat, grassroots mission team where titles matter little and everyone helps stack the chairs.", weights: { p: 3, c: 2 }, motif: "house_church" }
         ]
       },
       {
         id: 11,
-        topic: "Social Witness & Public Life",
-        prompt: "What role should the Church play in society and public life?",
+        topic: "Public Witness",
+        prompt: "Where should the Church show up in public life?",
         options: [
-          { text: "Standing visibly with workers, migrants, and movements for human dignity—Pro Deo et Patria!", t: 58, p: 90, e: 26, l: 66, b: 78, motif: "national_ifi" },
-          { text: "Serving the poor directly like Dom Carlos Duarte Costa—food, advocacy, and fearless pastoral solidarity.", t: 62, p: 84, e: 28, l: 58, b: 76, motif: "brazilian_icab" },
-          { text: "Championing full LGBTQ+ equality, gender justice, and healing from religious trauma.", t: 18, p: 98, e: 38, l: 44, b: 74, motif: "affirming" },
-          { text: "Guarding timeless moral truth, family stability, and reverent worship amidst a noisy secular age.", t: 94, p: 14, e: 22, l: 84, b: 24, motif: "tridentine" },
-          { text: "Elevating human consciousness—radiating peace, healing thought, and spiritual wisdom into the world.", t: 22, p: 54, e: 96, l: 56, b: 84, motif: "new_thought" },
-          { text: "Quiet local fidelity: hospital visits, listening ears, and unpretentious neighborhood kindness.", t: 48, p: 72, e: 48, l: 20, b: 78, motif: "house_church" }
+          { text: "Standing visibly with laborers, migrants, and movements for national and human dignity.", weights: { p: 4, t: 1, c: 2 }, motif: "national_ifi" },
+          { text: "Defending poor families directly in the spirit of Dom Carlos Duarte Costa's street-level mercy.", weights: { p: 4, t: 2 }, motif: "brazilian_icab" },
+          { text: "Championing marriage equality, trans and queer dignity, and fully inclusive ministry.", weights: { p: 4, c: 2 }, motif: "affirming" },
+          { text: "Bearing witness to classic Christian moral teaching and sacred reverence in a secular age.", weights: { t: 4, l: 2 }, motif: "tridentine" },
+          { text: "Radiating peace, conscious meditation, and spiritual healing into human collective life.", weights: { e: 4, p: 2, c: 2 }, motif: "prog_mystic" }
         ]
       },
       {
         id: 12,
-        topic: "Sacred Music",
-        prompt: "What music lifts your spirit highest in worship?",
+        topic: "Sacred Sound",
+        prompt: "What music lifts your heart highest in prayer?",
         options: [
-          { text: "Gregorian chant, Renaissance polyphony, and a pipe organ that shakes the floorboards.", t: 94, p: 20, e: 36, l: 98, b: 28, motif: "tridentine" },
-          { text: "Ancient Byzantine, Syriac, or Slavic chant floating over an atmospheric vocal drone.", t: 82, p: 34, e: 80, l: 92, b: 64, motif: "syriac_eastern" },
-          { text: "Sturdy congregational hymns from Luther, Wesley, and classic vernacular hymnals sung at full voice.", t: 74, p: 52, e: 20, l: 52, b: 76, motif: "reformed" },
-          { text: "Folk mass settings, local instruments, Taizé chants, and songs born from global liberation struggles.", t: 38, p: 92, e: 38, l: 46, b: 80, motif: "national_ifi" },
-          { text: "Celtic harp, plainchant psalms, singing bowls, or mystical choral harmonies.", t: 46, p: 48, e: 92, l: 68, b: 82, motif: "celtic" },
-          { text: "Unaccompanied spoken prayer and long, blessed stretches of contemplative silence.", t: 46, p: 50, e: 76, l: 16, b: 72, motif: "solitary" }
+          { text: "Pipe organ, Latin polyphony, and ancient Gregorian plainchant.", weights: { l: 4, t: 3 }, motif: "tridentine" },
+          { text: "Byzantine, Syriac, or Slavic chant resonating over a deep vocal drone.", weights: { l: 4, e: 3, t: 2 }, motif: "syriac_eastern" },
+          { text: "Four-part Reformation and Wesleyan hymns sung heartily by the whole congregation.", weights: { t: 2, c: 3 }, motif: "reformed" },
+          { text: "Inculturated folk Mass settings, Taizé refrains, and songs of global liberation.", weights: { p: 4, c: 3 }, motif: "national_ifi" },
+          { text: "Celtic harp, contemplative modes, singing bowls, or long stretches of sacred silence.", weights: { e: 4, c: 2 }, motif: "celtic" }
         ]
       },
       {
         id: 13,
-        topic: "Daily Prayer",
-        prompt: "What does your personal weekday prayer look like?",
+        topic: "Weekday Prayer",
+        prompt: "What anchors your personal prayer during the week?",
         options: [
-          { text: "Praying the Breviary or Monastic Diurnal—Lauds, Vespers, and Compline with ribbons marking the feast.", t: 90, p: 26, e: 40, l: 86, b: 40, motif: "tridentine" },
-          { text: "The Jesus Prayer on a knotted prayer rope before an icon corner and flickering lamp.", t: 80, p: 34, e: 82, l: 78, b: 64, motif: "syriac_eastern" },
-          { text: "Affirmative prayer, silent meditation, and practicing spiritual mind treatment in daily life.", t: 10, p: 62, e: 96, l: 18, b: 92, motif: "new_thought" },
-          { text: "Scripture reading, honest critical reflection, and journaling over a quiet cup of morning coffee.", t: 32, p: 82, e: 40, l: 24, b: 90, motif: "critical_scholar" },
-          { text: "The Rosary, parish novenas, and interceding for family, workers, and sick neighbors.", t: 76, p: 56, e: 32, l: 68, b: 56, motif: "brazilian_icab" },
-          { text: "Lighting one candle in my home oratory and resting silently in the presence of God.", t: 48, p: 52, e: 78, l: 24, b: 74, motif: "solitary" }
+          { text: "Praying the Breviary, Rosary, or classic devotions with ribbons marking the liturgical year.", weights: { t: 4, l: 3 }, motif: "tridentine" },
+          { text: "The Jesus Prayer on a knotted prayer rope before an icon corner and oil lamp.", weights: { e: 3, t: 3, l: 2 }, motif: "syriac_eastern" },
+          { text: "Silent Unity / affirmative prayer and contemplative alignment with indwelling Spirit.", weights: { e: 4, p: 2 }, motif: "new_thought" },
+          { text: "Critical biblical study, honest questioning, and journaling over morning coffee.", weights: { p: 3, c: 3 }, motif: "critical_scholar" },
+          { text: "Quietly chanting Compline by one candle in my home oratory, far from online noise.", weights: { e: 3, t: 2 }, motif: "solitary" }
         ]
       },
       {
         id: 14,
-        topic: "Mary, Saints & Ancestors",
-        prompt: "What place do Mary and the Saints hold in your spirituality?",
+        topic: "Ecumenism & World Faiths",
+        prompt: "How should we relate to other Christians and other religions?",
         options: [
-          { text: "Deep Marian devotion, the classic calendar of saints, relics, and traditional litanies.", t: 94, p: 20, e: 30, l: 92, b: 28, motif: "tridentine" },
-          { text: "Venerating the Theotokos and the cloud of witnesses through sacred icons as windows into heaven.", t: 84, p: 36, e: 76, l: 90, b: 62, motif: "syriac_eastern" },
-          { text: "Honoring Mary alongside national martyrs, social prophets, and beloved ancestors of the people.", t: 62, p: 86, e: 36, l: 68, b: 82, motif: "national_ifi" },
-          { text: "Seeing Mary and the saints as archetypes of Divine Sophia, ascended masters, and inner wisdom.", t: 22, p: 48, e: 98, l: 70, b: 84, motif: "gnostic" },
-          { text: "Loving rugged Celtic, local, and ecological saints tied to holy wells, forests, and seasons.", t: 64, p: 58, e: 74, l: 66, b: 84, motif: "celtic" },
-          { text: "Respecting them as inspiring historical companions in faith, while directing prayer straight to God.", t: 54, p: 66, e: 22, l: 30, b: 82, motif: "reformed" }
+          { text: "Pursue formal full-communion pacts (like Utrecht, Anglican, and IFI concordats).", weights: { c: 4, t: 2, p: 2 }, motif: "utrecht" },
+          { text: "Cherish seeds of truth everywhere while holding faithfully to classic Catholic fullness.", weights: { t: 4 }, motif: "synodal_pncc" },
+          { text: "Honor all great religions as expressions of one Perennial Wisdom and inner gnosis.", weights: { e: 4, c: 4 }, motif: "gnostic" },
+          { text: "Work shoulder-to-shoulder across faiths for earth care, peace, and human rights.", weights: { p: 4, c: 3 }, motif: "celtic" },
+          { text: "Weave progressive Christian hospitality together with Eastern and mystical wisdom.", weights: { p: 3, e: 3, c: 4 }, motif: "prog_mystic" }
         ]
       },
       {
         id: 15,
-        topic: "Ecumenism & Other Faiths",
-        prompt: "How should we relate to other Christian churches and world religions?",
+        topic: "Bishops & Miters",
+        prompt: "Be honest: what are bishops at their best in the ISM?",
         options: [
-          { text: "Build full communion partnerships (like Utrecht, Scranton, or Anglican-IFI concordats) rooted in historic faith.", t: 74, p: 72, e: 28, l: 70, b: 86, motif: "utrecht" },
-          { text: "Hold affectionately to the fullness of Catholic & Orthodox truth while respecting seeds of light elsewhere.", t: 92, p: 22, e: 28, l: 82, b: 34, motif: "tridentine" },
-          { text: "All great traditions are facets of one Perennial Wisdom shining through inclusive, evolving sacred languages.", t: 22, p: 78, e: 94, l: 64, b: 94, motif: "prog_mystic" },
-          { text: "Partner shoulder-to-shoulder across religions for peace, justice, and care for our shared earth.", t: 20, p: 96, e: 44, l: 36, b: 84, motif: "affirming" },
-          { text: "Seek reunion between East and West—recovering the undivided patristic spirit before medieval schisms.", t: 80, p: 46, e: 66, l: 84, b: 78, motif: "syriac_eastern" },
-          { text: "Study Christian mysticism freely alongside Sufism, Buddhism, Kabbalah, Vedanta, and depth psychology.", t: 18, p: 58, e: 96, l: 46, b: 96, motif: "gnostic" }
+          { text: "Guardians of valid sacraments, apostolic doctrine, and reverent liturgical order.", weights: { t: 4, l: 3 }, motif: "tridentine" },
+          { text: "Elected synodal servants accountable to lay and clergy delegates—never tiny popes.", weights: { t: 2, p: 3, c: 2 }, motif: "utrecht" },
+          { text: "Prophetic advocates for the poor and excluded, like Duarte Costa and Aglipay.", weights: { p: 4, t: 2 }, motif: "brazilian_icab" },
+          { text: "Consecrated channels of mystical blessing, initiatic beauty, and spiritual radiance.", weights: { e: 4, l: 3 }, motif: "theosophical" },
+          { text: "Humble bridge-builders who sign concordats—and laugh when miters outnumber pews.", weights: { c: 4, p: 2 }, motif: "lineage_bridge" }
         ]
       },
       {
         id: 16,
-        topic: "Salvation & Human Destiny",
-        prompt: "At the deepest level, what is salvation?",
+        topic: "Your Reading Stack",
+        prompt: "Whose books sit closest to your favorite chair?",
         options: [
-          { text: "Grace received through faith, the sacraments of the Church, and persevering charity.", t: 94, p: 22, e: 24, l: 86, b: 28, motif: "tridentine" },
-          { text: "Theosis: growing by grace into union with divine light—with Gregory of Nyssa's hope that Love restores all.", t: 72, p: 50, e: 86, l: 78, b: 78, motif: "syriac_eastern" },
-          { text: "Liberation from oppression, healing broken systems, and building God's beloved community here and now.", t: 24, p: 96, e: 30, l: 38, b: 74, motif: "national_ifi" },
-          { text: "Justification by grace alone through trust in Christ, naturally bearing fruit in joyful service.", t: 72, p: 52, e: 16, l: 38, b: 78, motif: "reformed" },
-          { text: "Gnosis and awakening—remembering our divine origin and realizing the indwelling Christ within.", t: 12, p: 56, e: 98, l: 42, b: 90, motif: "new_thought" },
-          { text: "Learning to live authentically and compassionately without pretending to know every cosmic blueprint.", t: 16, p: 90, e: 38, l: 24, b: 92, motif: "critical_scholar" }
-        ]
-      },
-      {
-        id: 17,
-        topic: "Sacramental Toolkit",
-        prompt: "What belongs in the Church's pastoral and ritual toolkit?",
-        options: [
-          { text: "The classic seven sacraments, the historic liturgical year, and time-tested Catholic blessings.", t: 95, p: 18, e: 20, l: 88, b: 24, motif: "utrecht" },
-          { text: "Community fiestas, workers' blessings, parish processions, and sacraments woven into civic solidarity.", t: 66, p: 84, e: 30, l: 72, b: 78, motif: "brazilian_icab" },
-          { text: "Sacraments alongside subtle-body energy work, angelic invocation, and ceremonial healing rites.", t: 26, p: 38, e: 98, l: 84, b: 68, motif: "theosophical" },
-          { text: "Affirmative healing circles, spiritual mind treatment, and quiet contemplative anointing.", t: 10, p: 66, e: 94, l: 20, b: 90, motif: "new_thought" },
-          { text: "Ancient seasonal blessings—rogations, holy wells, harvests, animals, and care for creation.", t: 64, p: 62, e: 76, l: 68, b: 86, motif: "celtic" },
-          { text: "Blessings for chosen families, queer unions, apartments, pets, and hospitals—wherever life needs grace.", t: 24, p: 96, e: 38, l: 40, b: 80, motif: "affirming" }
-        ]
-      },
-      {
-        id: 18,
-        topic: "Bishops & Miters",
-        prompt: "Be honest: what are bishops really for in the ISM?",
-        options: [
-          { text: "To guard apostolic doctrine, ordain well-formed clergy, and preserve valid sacramental order.", t: 94, p: 18, e: 24, l: 88, b: 24, motif: "tridentine" },
-          { text: "To serve as elected synodal pastors accountable to both clergy and lay delegates—never tiny popes.", t: 76, p: 66, e: 22, l: 62, b: 66, motif: "synodal_pncc" },
-          { text: "To be fearless defenders of the poor and excluded, like Dom Carlos Duarte Costa and Gregorio Aglipay.", t: 62, p: 88, e: 28, l: 64, b: 78, motif: "brazilian_icab" },
-          { text: "To act as consecrated channels of mystical blessing, initiatic continuity, and sacred beauty.", t: 44, p: 36, e: 95, l: 88, b: 62, motif: "theosophical" },
-          { text: "To weave concordats across divided streams—and still look splendid in a gold mitre on Easter.", t: 74, p: 52, e: 48, l: 92, b: 94, motif: "lineage_bridge" },
-          { text: "To mentor worker-priests humbly—and laugh affectionately when a synod has more miters than pews.", t: 28, p: 82, e: 44, l: 18, b: 88, motif: "house_church" }
-        ]
-      },
-      {
-        id: 19,
-        topic: "Your Reading Shelf",
-        prompt: "Whose books are most likely stacked beside your armchair?",
-        options: [
-          { text: "St. Thomas Aquinas, St. Ignatius of Antioch, and a leather-bound altar Missal.", t: 96, p: 12, e: 22, l: 94, b: 20, motif: "tridentine" },
-          { text: "Gregorio Aglipay, Bishop Francis Hodur, Dom Carlos Duarte Costa, and global independent church history.", t: 72, p: 76, e: 24, l: 68, b: 78, motif: "national_ifi" },
-          { text: "St. Gregory of Nyssa, Aftimios Ofiesh, Joseph René Vilatte, and treasures of the Syriac & Byzantine East.", t: 80, p: 42, e: 74, l: 88, b: 76, motif: "syriac_eastern" },
-          { text: "John Shelby Spong, Marcus Borg, Bart Ehrman, and reports from the Jesus Seminar.", t: 12, p: 96, e: 28, l: 26, b: 94, motif: "critical_scholar" },
-          { text: "Wedgwood, C. W. Leadbeater, Emanuel Swedenborg, Stephan Hoeller, Myrtle Fillmore, or Ernest Holmes.", t: 18, p: 50, e: 98, l: 58, b: 88, motif: "gnostic" },
-          { text: "Martin Luther, John Wesley, C. S. Lewis, and N. T. Wright.", t: 70, p: 54, e: 20, l: 42, b: 84, motif: "reformed" }
-        ]
-      },
-      {
-        id: 20,
-        topic: "The Future Mission",
-        prompt: "Where does Independent Catholicism shine brightest in the century ahead?",
-        options: [
-          { text: "Keeping classic Catholic & Eastern sacraments alive with dignity, free of Roman centralism.", t: 90, p: 26, e: 34, l: 88, b: 40, motif: "utrecht" },
-          { text: "Growing rooted, democratic, socially engaged parishes that stand with ordinary families.", t: 72, p: 76, e: 24, l: 66, b: 70, motif: "synodal_pncc" },
-          { text: "Modeling a fearless, fully affirming sacramental Christianity where everyone belongs at the altar.", t: 26, p: 98, e: 36, l: 50, b: 76, motif: "affirming" },
-          { text: "Preserving the esoteric, Gnostic, and contemplative mystery school at the heart of the Gospel.", t: 22, p: 46, e: 98, l: 70, b: 82, motif: "gnostic" },
-          { text: "Sending nimble house-church priests and deacons out to kitchen tables, hospitals, and forgotten places.", t: 32, p: 86, e: 38, l: 16, b: 82, motif: "house_church" },
-          { text: "Serving as a generous bridge where progressive inclusion, mystical liturgy, and East-West roots converse in peace.", t: 44, p: 84, e: 80, l: 68, b: 98, motif: "prog_mystic" }
+          { text: "St. Thomas Aquinas, St. Ignatius of Antioch, and a well-worn traditional Missal.", weights: { t: 4, l: 3 }, motif: "tridentine" },
+          { text: "Aglipay, Francis Hodur, Duarte Costa, Luther, or Wesley—reformers for the people.", weights: { t: 2, p: 3, c: 3 }, motif: "reformed" },
+          { text: "St. Gregory of Nyssa, Alvares, Ofiesh, Vilatte, and treasures of the Christian East.", weights: { t: 3, e: 3, l: 2, c: 2 }, motif: "syriac_eastern" },
+          { text: "John Shelby Spong, Marcus Borg, Bart Ehrman, and the Jesus Seminar.", weights: { p: 4, c: 3 }, motif: "critical_scholar" },
+          { text: "Wedgwood, Spruit, Stephan Hoeller, Swedenborg, Myrtle Fillmore, or Ernest Holmes.", weights: { e: 4, c: 3 }, motif: "gnostic" }
         ]
       }
     ];
 
     // =========================================================================
-    // 5. APPLICATION STATE & URL FRIEND-COMPARE PARSER
+    // 5. STATE, SESSION STORAGE PERSISTENCE & URL COMPARE PARSER
     // =========================================================================
+    const SESSION_KEY = "independens_quiz_session_v2";
+
     let state = {
       view: "landing", // landing | quiz | loading | results
       currentQ: 0,
       shuffledOptions: [],
       answers: {}, // { qIdx: { selected: [optIdx], starred: optIdx | null } }
       result: null,
-      friend: null, // { name, archetype, t, p, e, l, b }
+      friend: null, // { name, archetype, t, p, e, l, c }
       largePrint: false,
       activeAxisPreview: "t",
-      directoryFilter: "All Traditions",
-      landingDirectoryOpen: true,
+      directoryFilter: "All Dispositions",
+      landingDirectoryOpen: false, // Collapsed by default behind 4 Featured cards!
       resultsDirectoryOpen: true
     };
 
-    function loadPreferences() {
+    function loadPreferencesAndSession() {
       try {
         if (localStorage.getItem("independens_large_print") === "1") {
           state.largePrint = true;
@@ -940,6 +907,43 @@
         }
       } catch (_) {}
       syncTextSizeButton();
+
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (
+            saved &&
+            Array.isArray(saved.shuffledOptions) &&
+            saved.shuffledOptions.length === QUESTIONS.length &&
+            typeof saved.answers === "object"
+          ) {
+            state.shuffledOptions = saved.shuffledOptions;
+            state.answers = saved.answers;
+            state.currentQ = clamp(Number(saved.currentQ) || 0, 0, QUESTIONS.length - 1);
+            if (saved.inProgress) {
+              state.view = "quiz";
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    function saveQuizSession(inProgress = true) {
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+          inProgress,
+          currentQ: state.currentQ,
+          shuffledOptions: state.shuffledOptions,
+          answers: state.answers
+        }));
+      } catch (_) {}
+    }
+
+    function clearQuizSession() {
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch (_) {}
     }
 
     function syncTextSizeButton() {
@@ -956,8 +960,11 @@
       const p = parseInt(params.get("p"), 10);
       const e = parseInt(params.get("e"), 10);
       const l = parseInt(params.get("l"), 10);
-      const b = parseInt(params.get("b"), 10);
-      if (!isNaN(t) && !isNaN(p) && !isNaN(e) && !isNaN(l) && !isNaN(b)) {
+      // Accept 'c' (Ecumenical/Convergent) as well as legacy 'b' links
+      const rawC = params.get("c") !== null ? params.get("c") : params.get("b");
+      const c = parseInt(rawC, 10);
+
+      if (!isNaN(t) && !isNaN(p) && !isNaN(e) && !isNaN(l) && !isNaN(c)) {
         const fn = params.get("fn");
         const a = params.get("a");
         state.friend = {
@@ -967,7 +974,7 @@
           p: clamp(p, 0, 100),
           e: clamp(e, 0, 100),
           l: clamp(l, 0, 100),
-          b: clamp(b, 0, 100)
+          c: clamp(c, 0, 100)
         };
       }
     }
@@ -989,68 +996,85 @@
       state.currentQ = 0;
       state.answers = {};
       state.shuffledOptions = QUESTIONS.map(q => shuffleArray(q.options.map((_, i) => i)));
+      saveQuizSession(true);
     }
 
     // =========================================================================
-    // 6. 5-AXIS + MOTIF RESONANCE SCORING ENGINE
+    // 6. POSITIVE-ONLY ADDITIVE SCORING & ECCLESIAL MATCH ENGINE
+    // Allows genuine ISM hybrids (e.g., 90% Traditionalist AND 88% Progressive)
     // =========================================================================
     function computeResults() {
-      const totals = { t: 0, p: 0, e: 0, l: 0, b: 0 };
+      const earned = { t: 0, p: 0, e: 0, l: 0, c: 0 };
+      const singlePickMax = { t: 0, p: 0, e: 0, l: 0, c: 0 };
       const motifCounts = {};
       let totalWeight = 0;
-      let multiSelectCount = 0;
+      let dualPickQuestions = 0;
 
       QUESTIONS.forEach((q, qIdx) => {
+        Object.keys(singlePickMax).forEach(k => {
+          const topForQ = Math.max(0, ...q.options.map(o => (o.weights && o.weights[k]) ? o.weights[k] : 0));
+          singlePickMax[k] += topForQ;
+        });
+
         const ans = state.answers[qIdx];
         if (!ans || !ans.selected || ans.selected.length === 0) return;
-        if (ans.selected.length >= 2) multiSelectCount++;
+        if (ans.selected.length >= 2) dualPickQuestions++;
 
         ans.selected.forEach(optIdx => {
           const opt = q.options[optIdx];
-          const w = (ans.starred === optIdx) ? 2 : 1;
-          totals.t += opt.t * w;
-          totals.p += opt.p * w;
-          totals.e += opt.e * w;
-          totals.l += opt.l * w;
-          totals.b += opt.b * w;
-          if (opt.motif) {
-            motifCounts[opt.motif] = (motifCounts[opt.motif] || 0) + w;
+          if (!opt) return;
+          const mult = (ans.starred === optIdx) ? 2 : 1;
+          if (opt.weights) {
+            Object.entries(opt.weights).forEach(([k, val]) => {
+              if (earned[k] !== undefined) earned[k] += val * mult;
+            });
           }
-          totalWeight += w;
+          if (opt.motif) {
+            motifCounts[opt.motif] = (motifCounts[opt.motif] || 0) + mult;
+          }
+          totalWeight += mult;
         });
       });
 
       if (totalWeight === 0) {
-        return buildResultObject({ t: 55, p: 55, e: 50, l: 55, b: 65 }, {});
+        return buildResultObject({ t: 50, p: 50, e: 50, l: 50, c: 50 }, {}, 16);
       }
 
-      const eclecticBoost = Math.round((multiSelectCount / QUESTIONS.length) * 12);
-      const scores = {
-        t: clamp(Math.round(totals.t / totalWeight), 5, 100),
-        p: clamp(Math.round(totals.p / totalWeight), 5, 100),
-        e: clamp(Math.round(totals.e / totalWeight), 5, 100),
-        l: clamp(Math.round(totals.l / totalWeight), 5, 100),
-        b: clamp(Math.round(totals.b / totalWeight) + eclecticBoost, 5, 100)
-      };
+      // Subtle convergence boost when user frequently pairs two distinct streams
+      earned.c += dualPickQuestions * 0.45;
+
+      const scores = {};
+      Object.keys(earned).forEach(k => {
+        const ref = singlePickMax[k] || 1;
+        const ratio = earned[k] / ref;
+        let pct;
+        if (ratio <= 0.85) {
+          pct = Math.round(ratio * 100);
+        } else {
+          // Headroom from 85% -> 100% rewards ★ 2x primary starring & double-downs
+          pct = Math.round(85 + 15 * Math.min(1, (ratio - 0.85) / 0.85));
+        }
+        scores[k] = clamp(pct, 5, 100);
+      });
 
       return buildResultObject(scores, motifCounts, totalWeight);
     }
 
-    function buildResultObject(scores, motifCounts = {}, totalWeight = 20) {
-      const { t, p, e, l, b } = scores;
-
-      let bestArch = ARCHETYPES[0];
-      let bestDist = Infinity;
+    function buildResultObject(scores, motifCounts = {}, totalWeight = 16) {
+      const { t, p, e, l, c } = scores;
 
       function getMotifShare(motifKey) {
         if (!motifKey) return 0;
         if (motifKey === "prog_mystic") {
           const direct = motifCounts["prog_mystic"] || 0;
-          const overlap = Math.min(motifCounts["affirming"] || 0, motifCounts["theosophical"] || 0) * 1.4;
+          const overlap = Math.min(motifCounts["affirming"] || 0, motifCounts["theosophical"] || 0) * 1.35;
           return (direct + overlap) / Math.max(totalWeight, 1);
         }
         return (motifCounts[motifKey] || 0) / Math.max(totalWeight, 1);
       }
+
+      let bestArch = ARCHETYPES[0];
+      let bestDist = Infinity;
 
       ARCHETYPES.forEach(arch => {
         const baseDist = Math.hypot(
@@ -1058,10 +1082,9 @@
           p - arch.target.p,
           e - arch.target.e,
           l - arch.target.l,
-          (b - arch.target.b) * 0.82
+          (c - arch.target.c) * 0.85
         );
-        const motifShare = getMotifShare(arch.motif);
-        const motifBonus = Math.min(18, motifShare * 52);
+        const motifBonus = Math.min(20, getMotifShare(arch.motif) * 54);
         const d = baseDist - motifBonus;
         if (d < bestDist) {
           bestDist = d;
@@ -1074,32 +1097,40 @@
           t - th.t,
           p - th.p,
           e - th.e,
-          (l - th.l) * 0.75,
-          (b - th.b) * 0.75
+          (l - th.l) * 0.78,
+          (c - th.c) * 0.78
         );
-        const motifShare = getMotifShare(th.motif);
-        const sameAsArchBonus = (th.motif && th.motif === bestArch.motif) ? 5 : 0;
+        const motifBonus = Math.min(16, getMotifShare(th.motif) * 46);
+        const sameArchBonus = (th.motif && th.motif === bestArch.motif) ? 5 : 0;
         return {
           ...th,
-          dist: baseDist - Math.min(16, motifShare * 46) - sameAsArchBonus
+          dist: baseDist - motifBonus - sameArchBonus
         };
       }).sort((a, b2) => a.dist - b2.dist);
+
+      // Primary Historical Match strictly reserved for ecclesial/sacramental figures!
+      const primaryThinker = rankedThinkers.find(th => th.ecclesial) || rankedThinkers[0];
+      const shelfThinkers = rankedThinkers
+        .filter(th => th.name !== primaryThinker.name)
+        .slice(0, 3);
 
       return {
         scores,
         archetype: bestArch,
-        primaryThinker: rankedThinkers[0],
-        shelfThinkers: rankedThinkers.slice(1, 4) // 3 Reading Shelf companions
+        primaryThinker,
+        shelfThinkers
       };
     }
 
     // =========================================================================
-    // 7. 5-AXIS PARCHMENT SPIDER / RADAR CHART (SVG)
+    // 7. WIDE-VIEWBOX 5-AXIS PARCHMENT RADAR CHART (NO MOBILE LABEL CLIPPING)
     // =========================================================================
-    function renderRadarSVG({ scores, friend = null, size = 360, id = "radar-svg", showValues = true }) {
-      const cx = size / 2;
-      const cy = size / 2 + 6;
-      const radius = size * 0.295;
+    function renderRadarSVG({ scores, friend = null, id = "radar-svg", showValues = true }) {
+      const W = 480;
+      const H = 360;
+      const cx = 240;
+      const cy = 186;
+      const radius = 104;
       const count = AXES.length;
 
       const angleFor = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / count;
@@ -1109,27 +1140,25 @@
         return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
       };
 
-      // Subtle warm vellum rosette backdrop
-      const outerDisc = `<circle cx="${cx}" cy="${cy}" r="${(radius + 10).toFixed(1)}" fill="#FFFDF8" stroke="#E5D9C3" stroke-width="1" />`;
+      const descText = AXES.map(ax => `${ax.label}: ${scores[ax.key]}%`).join(", ");
 
-      // Concentric pentagon grid rings
+      const outerDisc = `<circle cx="${cx}" cy="${cy}" r="${radius + 11}" fill="#FFFDF8" stroke="#E5D9C3" stroke-width="1.2" />`;
+
       const rings = [20, 40, 60, 80, 100].map(pct => {
         const pts = AXES.map((_, i) => {
           const pt = pointAt(i, pct);
           return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
         }).join(" ");
         const stroke = pct === 100 ? "#C5A059" : "#E2D6C1";
-        const sw = pct === 100 ? "1.7" : "1";
+        const sw = pct === 100 ? "1.8" : "1";
         return `<polygon points="${pts}" fill="none" stroke="${stroke}" stroke-width="${sw}" />`;
       }).join("");
 
-      // Spokes
       const spokes = AXES.map((_, i) => {
         const outer = pointAt(i, 100);
         return `<line x1="${cx}" y1="${cy}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#DFD2BC" stroke-width="1" />`;
       }).join("");
 
-      // Optional Friend Overlay Polygon (Verdigris Teal dashed)
       let friendMarkup = "";
       if (friend) {
         const fPts = AXES.map((ax, i) => {
@@ -1138,15 +1167,14 @@
         }).join(" ");
         const fDots = AXES.map((ax, i) => {
           const pt = pointAt(i, friend[ax.key]);
-          return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.8" fill="#1B5E5A" stroke="#FFFDF9" stroke-width="1.5" />`;
+          return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4" fill="#1B5E5A" stroke="#FFFDF9" stroke-width="1.5" />`;
         }).join("");
         friendMarkup = `
-          <polygon points="${fPts}" fill="rgba(27, 94, 90, 0.13)" stroke="#1B5E5A" stroke-width="2.4" stroke-dasharray="6 4" />
+          <polygon points="${fPts}" fill="rgba(27, 94, 90, 0.13)" stroke="#1B5E5A" stroke-width="2.5" stroke-dasharray="6 4" />
           ${fDots}
         `;
       }
 
-      // User Polygon (Liturgical Burgundy & Gold Wash)
       const userPts = AXES.map((ax, i) => {
         const pt = pointAt(i, scores[ax.key]);
         return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
@@ -1154,27 +1182,28 @@
 
       const userDots = AXES.map((ax, i) => {
         const pt = pointAt(i, scores[ax.key]);
-        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5" fill="${ax.color}" stroke="#FFFDF9" stroke-width="2" />`;
+        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="5.2" fill="${ax.color}" stroke="#FFFDF9" stroke-width="2" />`;
       }).join("");
 
-      // Labels around outer edge
       const labels = AXES.map((ax, i) => {
         const a = angleFor(i);
-        const labelR = radius + 34;
+        const labelR = radius + 28;
         const lx = cx + labelR * Math.cos(a);
         const ly = cy + labelR * Math.sin(a);
         let anchor = "middle";
         if (Math.cos(a) > 0.25) anchor = "start";
         else if (Math.cos(a) < -0.25) anchor = "end";
-        const dy = Math.sin(a) > 0.4 ? 10 : (Math.sin(a) < -0.4 ? -6 : 2);
+        const dy = Math.sin(a) > 0.4 ? 12 : (Math.sin(a) < -0.4 ? -12 : 0);
         return `
-          <text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="${ax.color}">${ax.short}</text>
-          ${showValues ? `<text x="${lx.toFixed(1)}" y="${(ly + dy + 14.5).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#1F1917">${scores[ax.key]}%</text>` : ""}
+          <text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" font-size="13.5" font-weight="700" fill="${ax.color}">${ax.short}</text>
+          ${showValues ? `<text x="${lx.toFixed(1)}" y="${(ly + dy + 16).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="#1F1917">${scores[ax.key]}%</text>` : ""}
         `;
       }).join("");
 
       return `
-        <svg id="${id}" viewBox="0 0 ${size} ${size}" class="w-full max-w-[395px] h-auto mx-auto block select-none" role="img" aria-label="5-Axis ISM Spectrum Radar Chart">
+        <svg id="${id}" viewBox="0 0 ${W} ${H}" class="w-full max-w-[460px] h-auto mx-auto block select-none" role="img" aria-labelledby="${id}-title ${id}-desc">
+          <title id="${id}-title">5-Axis Independent Sacramental Spectrum Radar Chart</title>
+          <desc id="${id}-desc">${escapeHtml(descText)}</desc>
           <defs>
             <linearGradient id="${id}-grad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#6B1D2A" stop-opacity="0.28" />
@@ -1186,7 +1215,7 @@
           ${rings}
           ${spokes}
           ${friendMarkup}
-          <polygon id="${id}-poly" points="${userPts}" fill="url(#${id}-grad)" stroke="#6B1D2A" stroke-width="2.6" stroke-linejoin="round" />
+          <polygon points="${userPts}" fill="url(#${id}-grad)" stroke="#6B1D2A" stroke-width="2.7" stroke-linejoin="round" />
           ${userDots}
           ${labels}
         </svg>
@@ -1195,17 +1224,20 @@
 
     // =========================================================================
     // 8. HIGH-RES EX LIBRIS EPISCOPAL CERTIFICATE PNG EXPORT (1080x1350)
-    // Warm Ivory Parchment, Burgundy Rubrics & Wax Seal, Antique Gold Filigree
+    // Awaits document.fonts.ready so Cinzel & Cormorant Garamond always render
     // =========================================================================
-    function generateCertificateDataURL() {
+    async function generateCertificateDataURL() {
       if (!state.result) return null;
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) {}
+      }
+
       const { scores, archetype, primaryThinker, shelfThinkers } = state.result;
       const canvas = document.getElementById("export-canvas");
       const ctx = canvas.getContext("2d");
       const W = canvas.width;
       const H = canvas.height;
 
-      // 1. Warm Ivory Parchment Gradient Background
       const bg = ctx.createRadialGradient(W / 2, 260, 80, W / 2, H / 2, 920);
       bg.addColorStop(0, "#FFFDF9");
       bg.addColorStop(0.58, "#FAF4E8");
@@ -1213,7 +1245,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle archival rag-paper speckles (deterministic seed feel)
       ctx.fillStyle = "rgba(120, 92, 54, 0.045)";
       for (let i = 0; i < 420; i++) {
         const px = (i * 173) % W;
@@ -1224,7 +1255,6 @@
         ctx.fill();
       }
 
-      // 2. Ornamental Triple Frame (Burgundy Outer, Gold Double Inner)
       ctx.strokeStyle = "#A67C37";
       ctx.lineWidth = 4;
       ctx.strokeRect(38, 38, W - 76, H - 76);
@@ -1237,7 +1267,6 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(62, 62, W - 124, H - 124);
 
-      // Corner Flourish L-Brackets & Crosslets
       const corners = [
         [76, 76, 1, 1],
         [W - 76, 76, -1, 1],
@@ -1259,17 +1288,15 @@
         ctx.fill();
       });
 
-      // 3. Top Rubric Header
       ctx.textAlign = "center";
       ctx.fillStyle = "#6B1D2A";
       ctx.font = "700 22px Cinzel, Georgia, serif";
       ctx.fillText("✠   EX LIBRIS  •  ORDO INDEPENDENS   ✠", W / 2, 118);
 
-      ctx.fillStyle = "#8C6527";
+      ctx.fillStyle = "#7A571C";
       ctx.font = "700 17px 'Atkinson Hyperlegible', sans-serif";
       ctx.fillText("CERTIFICATE OF SACRAMENTAL DISPOSITION  •  ISM SPECTRUM", W / 2, 150);
 
-      // Gold Divider Rule with Central Diamond
       ctx.strokeStyle = "#C5A059";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -1283,9 +1310,8 @@
       ctx.font = "700 18px Cinzel, Georgia, serif";
       ctx.fillText("❖", W / 2, 180);
 
-      // 4. Archetype Title & Motto (Dynamic sizing for longer tradition names)
       ctx.fillStyle = "#1F1917";
-      const titleFontSize = archetype.name.length > 30 ? 44 : 52;
+      const titleFontSize = archetype.name.length > 30 ? 44 : 50;
       ctx.font = `700 ${titleFontSize}px Cinzel, Georgia, serif`;
       const afterTitleY = wrapCanvasCenter(ctx, archetype.name, W / 2, 238, W - 180, titleFontSize + 10);
 
@@ -1293,10 +1319,9 @@
       ctx.font = "italic 600 30px 'Cormorant Garamond', Georgia, serif";
       wrapCanvasCenter(ctx, `“${archetype.motto}”`, W / 2, afterTitleY + 38, W - 200, 36);
 
-      // 5. 5-Axis Parchment Radar Medallion
       const cx = W / 2;
-      const cy = 620;
-      const radius = 195;
+      const cy = 618;
+      const radius = 192;
       const count = AXES.length;
       const angleFor = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / count;
       const ptAt = (i, pct) => ({
@@ -1304,7 +1329,6 @@
         y: cy + (pct / 100) * radius * Math.sin(angleFor(i))
       });
 
-      // Vellum circular disc behind radar
       ctx.beginPath();
       ctx.arc(cx, cy, radius + 16, 0, Math.PI * 2);
       ctx.fillStyle = "#FFFDF9";
@@ -1313,7 +1337,6 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Pentagon Rings
       [20, 40, 60, 80, 100].forEach(pct => {
         ctx.beginPath();
         AXES.forEach((_, i) => {
@@ -1327,7 +1350,6 @@
         ctx.stroke();
       });
 
-      // Spokes
       AXES.forEach((_, i) => {
         const pt = ptAt(i, 100);
         ctx.beginPath();
@@ -1338,7 +1360,6 @@
         ctx.stroke();
       });
 
-      // Friend Overlay on PNG if active
       if (state.friend) {
         ctx.save();
         ctx.beginPath();
@@ -1357,7 +1378,6 @@
         ctx.restore();
       }
 
-      // User Polygon Fill & Stroke
       ctx.beginPath();
       AXES.forEach((ax, i) => {
         const pt = ptAt(i, scores[ax.key]);
@@ -1375,7 +1395,6 @@
       ctx.lineWidth = 4;
       ctx.stroke();
 
-      // Axis Dots & Labels
       AXES.forEach((ax, i) => {
         const pt = ptAt(i, scores[ax.key]);
         ctx.beginPath();
@@ -1399,11 +1418,10 @@
         ctx.fillText(`${scores[ax.key]}%`, lx, ly + offsetY + 27);
       });
 
-      // 6. Lower Archival Folio Box
       const boxX = 96;
-      const boxY = 912;
+      const boxY = 910;
       const boxW = W - 192;
-      const boxH = 278;
+      const boxH = 280;
 
       ctx.fillStyle = "#FFFDF9";
       ctx.fillRect(boxX, boxY, boxW, boxH);
@@ -1411,14 +1429,13 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(boxX, boxY, boxW, boxH);
 
-      // Left Burgundy Accent Strip inside Folio Box
       ctx.fillStyle = "#6B1D2A";
       ctx.fillRect(boxX, boxY, 8, boxH);
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#6B1D2A";
       ctx.font = "700 15px 'Atkinson Hyperlegible', sans-serif";
-      ctx.fillText("PRIMARY HISTORICAL MATCH", boxX + 34, boxY + 38);
+      ctx.fillText("PRIMARY HISTORICAL ECCLESIAL MATCH", boxX + 34, boxY + 38);
 
       ctx.fillStyle = "#1F1917";
       ctx.font = "700 32px Cinzel, Georgia, serif";
@@ -1428,7 +1445,7 @@
       ctx.font = "700 16px 'Atkinson Hyperlegible', sans-serif";
       ctx.fillText(primaryThinker.era, boxX + 34, boxY + 104);
 
-      ctx.fillStyle = "#8C6527";
+      ctx.fillStyle = "#7A571C";
       ctx.font = "700 15px 'Atkinson Hyperlegible', sans-serif";
       ctx.fillText("ON YOUR READING SHELF", boxX + 34, boxY + 144);
 
@@ -1445,11 +1462,9 @@
       ctx.font = "700 18px 'Atkinson Hyperlegible', sans-serif";
       wrapCanvasLeft(ctx, archetype.examples, boxX + 34, boxY + 244, boxW - 68, 23);
 
-      // 7. Silk Ribbons & Embossed Burgundy Wax Seal (Bottom Right)
       const sealX = W - 158;
       const sealY = 1236;
 
-      // Ribbon tails beneath seal
       ctx.fillStyle = "#6B1D2A";
       ctx.beginPath();
       ctx.moveTo(sealX - 18, sealY + 24);
@@ -1470,7 +1485,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Scalloped outer wax edge
       ctx.fillStyle = "#56131E";
       for (let k = 0; k < 16; k++) {
         const ang = (k * 2 * Math.PI) / 16;
@@ -1502,23 +1516,22 @@
       ctx.font = "700 30px Cinzel, Georgia, serif";
       ctx.fillText("✠", sealX, sealY + 11);
 
-      // Footer Colophon
       ctx.textAlign = "left";
       ctx.fillStyle = "#574C46";
       ctx.font = "italic 600 24px 'Cormorant Garamond', Georgia, serif";
       ctx.fillText("“Valid form, matter, and a healthy sense of humor.”", 96, 1236);
 
-      ctx.fillStyle = "#8C6527";
+      ctx.fillStyle = "#7A571C";
       ctx.font = "700 15px 'Atkinson Hyperlegible', sans-serif";
       ctx.fillText("INDEPENDENS  •  THE INDEPENDENT CATHOLIC & ISM SPECTRUM TEST", 96, 1266);
 
       return canvas.toDataURL("image/png");
     }
 
-    function downloadCertificatePNG() {
+    async function downloadCertificatePNG() {
       if (!state.result) return;
       try {
-        const dataUrl = generateCertificateDataURL();
+        const dataUrl = await generateCertificateDataURL();
         const link = document.createElement("a");
         link.download = `independens-certificate-${state.result.archetype.id}.png`;
         link.href = dataUrl;
@@ -1532,11 +1545,11 @@
     async function shareNativeCertificate() {
       if (!state.result) return;
       const { archetype, scores: s, primaryThinker } = state.result;
-      const shareText = `My Independens ISM Spectrum Result: ${archetype.name} — “${archetype.motto}” (Primary Match: ${primaryThinker.name} | T:${s.t}% P:${s.p}% E:${s.e}% L:${s.l}% B:${s.b}%)`;
+      const shareText = `My Independens ISM Spectrum Result: ${archetype.name} — “${archetype.motto}” (Ecclesial Match: ${primaryThinker.name} | T:${s.t}% P:${s.p}% E:${s.e}% L:${s.l}% C:${s.c}%)`;
 
       try {
         if (navigator.share) {
-          const dataUrl = generateCertificateDataURL();
+          const dataUrl = await generateCertificateDataURL();
           const res = await fetch(dataUrl);
           const blob = await res.blob();
           const file = new File([blob], `independens-${archetype.id}.png`, { type: "image/png" });
@@ -1548,12 +1561,14 @@
             });
             return;
           }
-          await navigator.share({
-            title: `Independens — ${archetype.name}`,
-            text: shareText,
-            url: window.location.origin + window.location.pathname
-          });
-          return;
+          if (window.location.protocol !== "file:") {
+            await navigator.share({
+              title: `Independens — ${archetype.name}`,
+              text: shareText,
+              url: window.location.origin + window.location.pathname
+            });
+            return;
+          }
         }
       } catch (err) {
         if (err && err.name === "AbortError") return;
@@ -1598,23 +1613,60 @@
     }
 
     // =========================================================================
-    // 9. REUSABLE DIRECTORY RENDERER (LANDING & RESULTS VIEWS)
+    // 9. SEMANTIC DIRECTORY RENDERER (VALID HTML5 <article> + ZERO-BLINK FILTER)
     // =========================================================================
-    function renderTraditionsDirectorySection({ isOpen, toggleFnName, highlightId = null }) {
-      const filtered = state.directoryFilter === "All Traditions"
+    function renderDispositionCardHtml(a, highlightId = null) {
+      const isYou = highlightId && a.id === highlightId;
+      return `
+        <article class="relative rounded-xl p-5 border-2 transition flex flex-col justify-between h-full group ${
+          isYou
+            ? 'bg-burgundysoft border-burgundy shadow-sm'
+            : 'bg-parchment/60 hover:bg-vellum border-borderwarm hover:border-gold'
+        }">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider ${isYou ? 'text-burgundy' : 'text-goldink'}">
+                ${isYou ? '★ YOUR DISPOSITION · ' : ''}${escapeHtml(a.stream)}
+              </span>
+              <button type="button" data-open-folio="${escapeHtml(a.id)}"
+                      aria-label="Open folio for ${escapeHtml(a.name)}"
+                      class="text-xs font-bold text-burgundy opacity-80 group-hover:opacity-100 transition after:content-[''] after:absolute after:inset-0 after:rounded-xl">
+                Folio →
+              </button>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink mt-1.5 leading-snug group-hover:text-burgundy transition">
+              ${escapeHtml(a.name)}
+            </h3>
+            <p class="font-serif italic text-base text-burgundy mt-1.5 leading-snug">
+              “${escapeHtml(a.motto)}”
+            </p>
+            <p class="text-sm text-inkmuted mt-2.5 leading-relaxed">
+              ${escapeHtml(a.desc)}
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-borderwarm/70">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-burgundy">Example Jurisdictions &amp; Streams</div>
+            <div class="text-xs font-bold text-ink mt-0.5 leading-snug">${escapeHtml(a.examples)}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDirectoryInnerBody(highlightId = null) {
+      const filtered = state.directoryFilter === "All Dispositions"
         ? ARCHETYPES
         : ARCHETYPES.filter(a => a.stream === state.directoryFilter);
 
       const filterPills = DIRECTORY_STREAMS.map(stream => {
         const active = state.directoryFilter === stream;
-        const count = stream === "All Traditions"
+        const count = stream === "All Dispositions"
           ? ARCHETYPES.length
           : ARCHETYPES.filter(a => a.stream === stream).length;
         return `
-          <button type="button" onclick="setDirectoryFilter('${escapeHtml(stream)}')"
+          <button type="button" data-stream="${escapeHtml(stream)}" aria-pressed="${active}"
                   class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition ${
                     active
-                      ? 'bg-burgundy text-vellum border-burgundy shadow-2xs'
+                      ? 'bg-burgundy text-vellum border-burgundy shadow-sm'
                       : 'bg-parchment text-ink border-borderwarm hover:border-gold'
                   }">
             ${escapeHtml(stream)} (${count})
@@ -1622,76 +1674,66 @@
         `;
       }).join("");
 
-      const cardsHtml = filtered.map(a => {
-        const isYou = highlightId && a.id === highlightId;
-        return `
-          <button type="button" onclick="openArchetypeModal('${a.id}')"
-                  class="text-left rounded-xl p-5 border-2 transition flex flex-col justify-between h-full group ${
-                    isYou
-                      ? 'bg-burgundysoft border-burgundy shadow-sm'
-                      : 'bg-parchment/60 hover:bg-vellum border-borderwarm hover:border-gold'
-                  }">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider ${isYou ? 'text-burgundy' : 'text-gold'}">
-                  ${isYou ? '★ YOUR DISPOSITION · ' : ''}${escapeHtml(a.stream)}
-                </span>
-                <span class="text-xs font-bold text-burgundy opacity-70 group-hover:opacity-100 transition">Folio →</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-ink mt-1.5 leading-snug group-hover:text-burgundy transition">
-                ${escapeHtml(a.name)}
-              </h3>
-              <p class="font-serif italic text-base text-burgundy mt-1.5 leading-snug">
-                “${escapeHtml(a.motto)}”
-              </p>
-              <p class="text-sm text-inkmuted mt-2.5 line-clamp-3 leading-relaxed">
-                ${escapeHtml(a.desc)}
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-borderwarm/70">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-burgundy">Example Jurisdictions &amp; Streams</div>
-              <div class="text-xs font-bold text-ink mt-0.5 leading-snug">${escapeHtml(a.examples)}</div>
-            </div>
-          </button>
-        `;
-      }).join("");
+      const cardsHtml = filtered.map(a => renderDispositionCardHtml(a, highlightId)).join("");
 
       return `
-        <section id="traditions-directory" class="missal-card rounded-2xl p-6 sm:p-8">
-          <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" role="group" aria-label="Filter dispositions by stream">
+          ${filterPills}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function renderTraditionsDirectorySection({ isOpen, toggleAction, highlightId = null, showFeaturedWhenClosed = false }) {
+      const featuredCards = showFeaturedWhenClosed && !isOpen
+        ? ARCHETYPES.filter(a => FEATURED_DISPOSITION_IDS.includes(a.id))
+            .map(a => renderDispositionCardHtml(a, highlightId)).join("")
+        : "";
+
+      return `
+        <section id="traditions-directory" class="missal-card rounded-2xl p-6 sm:p-8" data-highlight-id="${highlightId ? escapeHtml(highlightId) : ''}">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
               <div class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">
                 ✠ Types of Independent Catholicism
               </div>
               <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">
-                Explore All ${ARCHETYPES.length} Sacramental Dispositions
+                ${isOpen ? `All ${ARCHETYPES.length} Sacramental Dispositions` : `Featured Dispositions (${ARCHETYPES.length} Total)`}
               </h2>
               <p class="text-sm text-inkmuted mt-1.5 max-w-2xl">
                 Each descriptive disposition maps a distinct theological and liturgical posture across the movement, paired with real-world example jurisdictions and lineages. Tap any card to open its full folio.
               </p>
             </div>
-            <button type="button" onclick="${toggleFnName}()" aria-expanded="${isOpen}"
-                    class="px-3.5 py-2 rounded-xl bg-parchmentdeep hover:bg-goldsoft border border-borderwarm text-ink font-bold text-sm shrink-0 transition">
-              ${isOpen ? 'Collapse −' : 'Browse +'}
+            <button type="button" data-action="${toggleAction}" aria-expanded="${isOpen}"
+                    class="self-start px-4 py-2.5 rounded-xl bg-parchmentdeep hover:bg-goldsoft border-2 border-gold text-ink font-bold text-sm shrink-0 transition">
+              ${isOpen ? 'Show Fewer −' : `Explore All ${ARCHETYPES.length} Dispositions +`}
             </button>
           </div>
 
-          ${isOpen ? `
-            <div class="mt-6 pt-5 border-t border-borderwarm">
-              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" role="tablist" aria-label="Filter Independent Catholic traditions">
-                ${filterPills}
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                ${cardsHtml}
-              </div>
-            </div>
-          ` : ''}
+          <div id="directory-dynamic-body" class="mt-6 pt-5 border-t border-borderwarm">
+            ${isOpen
+              ? renderDirectoryInnerBody(highlightId)
+              : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  ${featuredCards}
+                </div>
+                <div class="mt-5 text-center">
+                  <button type="button" data-action="${toggleAction}"
+                          class="px-6 py-3 rounded-xl bg-vellum hover:bg-goldsoft border-2 border-gold text-burgundy font-bold text-sm transition shadow-sm">
+                    Browse All ${ARCHETYPES.length} Dispositions &amp; Filter by Stream →
+                  </button>
+                </div>
+              `
+            }
+          </div>
         </section>
       `;
     }
 
     // =========================================================================
-    // 10. VIEW RENDERERS
+    // 10. VIEW RENDERERS + TARGETED ZERO-BLINK DOM UPDATERS
     // =========================================================================
     function render() {
       const app = document.getElementById("app");
@@ -1707,57 +1749,76 @@
       else if (state.view === "results") renderResults(app);
     }
 
-    function renderLanding(app) {
-      const friendBanner = state.friend ? `
-        <div class="mb-6 missal-card rounded-2xl p-5 border-2 border-verdigris bg-vellum flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-up">
-          <div class="flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-verdigris text-vellum flex items-center justify-center font-display font-bold text-lg shrink-0 shadow-xs">✠</div>
-            <div>
-              <div class="font-bold text-verdigris text-base">${escapeHtml(state.friend.name)} invited you to compare sacramental profiles!</div>
-              <p class="text-sm text-inkmuted mt-0.5">
-                Complete the 20 questions to plot your 5-axis polygon directly over ${escapeHtml(state.friend.name)}'s${state.friend.archetype ? ` (${escapeHtml(state.friend.archetype)})` : ""}.
-              </p>
-            </div>
-          </div>
-          <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-verdigris hover:brightness-95 text-vellum font-bold text-sm shrink-0 transition">
-            Accept &amp; Begin →
-          </button>
-        </div>
-      ` : "";
-
+    function renderLandingAxisExplorerInner() {
       const activeAx = AXES.find(a => a.key === state.activeAxisPreview) || AXES[0];
-
-      // Sample polygon changes gently when user inspects each axis on landing page
       const previewProfiles = {
-        t: { t: 92, p: 36, e: 40, l: 88, b: 54 },
-        p: { t: 48, p: 94, e: 42, l: 60, b: 82 },
-        e: { t: 40, p: 52, e: 95, l: 82, b: 78 },
-        l: { t: 78, p: 46, e: 70, l: 96, b: 68 },
-        b: { t: 68, p: 72, e: 64, l: 74, b: 96 }
+        t: { t: 92, p: 30, e: 36, l: 88, c: 48 },
+        p: { t: 48, p: 94, e: 38, l: 60, c: 82 },
+        e: { t: 36, p: 52, e: 96, l: 80, c: 78 },
+        l: { t: 80, p: 40, e: 70, l: 96, c: 64 },
+        c: { t: 68, p: 72, e: 60, l: 74, c: 96 }
       };
 
-      const axesInteractiveCards = AXES.map(ax => {
+      const axesCards = AXES.map(ax => {
         const isFocused = ax.key === activeAx.key;
         return `
-          <button type="button" onclick="selectAxisPreview('${ax.key}')"
-                  class="text-left rounded-xl p-4 border-2 transition ${
+          <button type="button" data-axis-preview="${ax.key}" aria-pressed="${isFocused}"
+                  class="text-left rounded-xl p-4 border-2 transition block w-full ${
                     isFocused
-                      ? 'bg-goldsoft border-gold shadow-2xs'
+                      ? 'bg-goldsoft border-gold shadow-sm'
                       : 'bg-parchment/70 border-borderwarm hover:border-gold/70 hover:bg-vellum'
                   }">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
+            <span class="flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2.5">
                 <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${ax.color}"></span>
                 <span class="font-display font-bold text-sm tracking-wide" style="color:${ax.color}">
                   ${ax.roman}. ${escapeHtml(ax.label)}
                 </span>
-              </div>
+              </span>
               <span class="text-xs font-bold ${isFocused ? 'text-burgundy' : 'text-inkmuted'}">${isFocused ? 'Inspecting' : 'Inspect'}</span>
-            </div>
-            <p class="text-sm text-ink mt-1.5 leading-snug">${escapeHtml(ax.summary)}</p>
+            </span>
+            <span class="block text-sm text-ink mt-1.5 leading-snug">${escapeHtml(ax.summary)}</span>
           </button>
         `;
       }).join("");
+
+      return `
+        <div class="lg:col-span-5 bg-parchment/80 border border-borderwarm rounded-2xl p-4">
+          ${renderRadarSVG({ scores: previewProfiles[activeAx.key], id: "landing-radar" })}
+          <div class="mt-3 p-3.5 rounded-xl bg-vellum border border-borderwarm">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color:${activeAx.color}">
+              Axis ${activeAx.roman}: ${escapeHtml(activeAx.label)}
+            </div>
+            <p class="text-sm text-ink mt-1 leading-relaxed">
+              ${escapeHtml(activeAx.detail)}
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 gap-3">
+          ${axesCards}
+        </div>
+      `;
+    }
+
+    function renderLanding(app) {
+      const hasSavedProgress = Object.keys(state.answers).length > 0 && state.shuffledOptions.length === QUESTIONS.length;
+
+      const friendBanner = state.friend ? `
+        <div class="missal-card rounded-2xl p-5 border-2 border-verdigris bg-vellum flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-verdigris text-vellum flex items-center justify-center font-display font-bold text-lg shrink-0 shadow-sm">✠</div>
+            <div>
+              <div class="font-bold text-verdigris text-base">${escapeHtml(state.friend.name)} invited you to compare sacramental profiles!</div>
+              <p class="text-sm text-inkmuted mt-0.5">
+                Complete the 16 questions to plot your 5-axis polygon directly over ${escapeHtml(state.friend.name)}'s${state.friend.archetype ? ` (${escapeHtml(state.friend.archetype)})` : ""}.
+              </p>
+            </div>
+          </div>
+          <button type="button" data-action="start-quiz" class="px-5 py-2.5 rounded-xl bg-verdigris hover:brightness-95 text-vellum font-bold text-sm shrink-0 transition">
+            Accept &amp; Begin →
+          </button>
+        </div>
+      ` : "";
 
       app.innerHTML = `
         <div class="space-y-8 animate-fade-up">
@@ -1783,23 +1844,34 @@
                 From Utrecht, Manila, Scranton, and Rio to Syriac thuribles, Gnostic chapels, and kitchen-table missions.
               </p>
               <p class="text-base text-inkmuted mt-4 leading-relaxed">
-                Forced-choice triangles flatten the Independent Sacramental Movement. Here you can <strong class="text-ink">choose every answer that applies</strong>, star (<span class="text-gold font-bold">★</span>) your primary conviction for double weight, and receive an archival <strong class="text-ink">Ex Libris Episcopal Certificate</strong>.
+                Forced-choice triangles flatten the Independent Sacramental Movement. Our <strong class="text-ink">additive multi-select engine</strong> lets you pick <strong class="text-ink">1 or 2 answers per question</strong> without averaging away your convictions—so you can score high on both ancient liturgy and progressive or mystical openness.
               </p>
 
               <!-- Primary Hero CTAs -->
               <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-7">
-                <button onclick="startQuiz()"
-                        class="w-full sm:w-auto px-8 py-4 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base shadow-md transition">
-                  Begin the 20-Question Spectrum →
-                </button>
-                <button onclick="showDemoResult()"
-                        class="w-full sm:w-auto px-6 py-4 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-base transition">
-                  Preview Sample Certificate
-                </button>
+                ${hasSavedProgress ? `
+                  <button type="button" data-action="resume-quiz"
+                          class="w-full sm:w-auto px-8 py-4 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base shadow-md transition">
+                    Resume Quiz (Question ${state.currentQ + 1}/${QUESTIONS.length}) →
+                  </button>
+                  <button type="button" data-action="retake-quiz"
+                          class="w-full sm:w-auto px-6 py-4 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-base transition">
+                    Start Fresh
+                  </button>
+                ` : `
+                  <button type="button" data-action="start-quiz"
+                          class="w-full sm:w-auto px-8 py-4 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base shadow-md transition">
+                    Begin the 16-Question Spectrum →
+                  </button>
+                  <button type="button" data-action="demo-result"
+                          class="w-full sm:w-auto px-6 py-4 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-base transition">
+                    Preview Sample Certificate
+                  </button>
+                `}
               </div>
 
               <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-bold text-inkmuted mt-5">
-                <span>✓ Multi-Select + ★ 2× Primary Weight</span>
+                <span>✓ Pick 1–2 Answers + ★ 2× Primary Weight</span>
                 <span>✓ Tap A / A+ Above for 22px Large Print</span>
                 <span>✓ Instant 1080×1350 PNG Certificate</span>
               </div>
@@ -1809,158 +1881,166 @@
           <!-- INTRODUCTION: EXPLAINING THE 5 AXES -->
           <section class="missal-card rounded-2xl p-6 sm:p-8">
             <div class="rubric-rule text-xs font-bold uppercase tracking-[0.2em] text-burgundy mb-2">
-              <span>Rubric I &bull; Why Five Independent Axes?</span>
+              <span>Rubric I &bull; Five Decoupled Dimensions</span>
             </div>
             <p class="text-base text-inkmuted text-center max-w-2xl mx-auto mb-6">
-              In Independent Catholicism, someone can celebrate a cloud-filled Eastern or Tridentine liturgy while championing labor justice, synodal democracy, or esoteric mysticism. Tap any axis below to see how our 5-dimensional radar maps your disposition:
+              Because each axis is scored additively on its own scale, choosing an affirming or mystical answer never penalizes your Traditionalist or Liturgical Pomp score. Tap any axis below to inspect it:
             </p>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div class="lg:col-span-5 bg-parchment/80 border border-borderwarm rounded-2xl p-4">
-                ${renderRadarSVG({ scores: previewProfiles[activeAx.key], size: 340, id: "landing-radar" })}
-                <div class="mt-3 p-3.5 rounded-xl bg-vellum border border-borderwarm">
-                  <div class="text-xs font-bold uppercase tracking-wider" style="color:${activeAx.color}">
-                    Axis ${activeAx.roman}: ${escapeHtml(activeAx.label)}
-                  </div>
-                  <p class="text-sm text-ink mt-1 leading-relaxed">
-                    ${escapeHtml(activeAx.detail)}
-                  </p>
-                </div>
-              </div>
-
-              <div class="lg:col-span-7 grid grid-cols-1 gap-3">
-                ${axesInteractiveCards}
-              </div>
+            <div id="landing-axis-explorer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              ${renderLandingAxisExplorerInner()}
             </div>
           </section>
 
-          <!-- BROWSABLE TYPES OF INDEPENDENT CATHOLICISM DIRECTORY -->
+          <!-- FEATURED / BROWSABLE DISPOSITIONS DIRECTORY -->
           ${renderTraditionsDirectorySection({
             isOpen: state.landingDirectoryOpen,
-            toggleFnName: "toggleLandingDirectory",
-            highlightId: null
+            toggleAction: "toggle-landing-dir",
+            highlightId: null,
+            showFeaturedWhenClosed: true
           })}
         </div>
       `;
     }
 
-    function renderQuiz(app) {
-      const qIdx = state.currentQ;
+    // Builds ONLY the option rows HTML (sibling checkbox + sibling ★ button: valid ARIA!)
+    function buildQuizOptionsHtml(qIdx) {
       const q = QUESTIONS[qIdx];
       const order = state.shuffledOptions[qIdx];
       const ans = state.answers[qIdx] || { selected: [], starred: null };
-      const progress = Math.round(((qIdx + 1) / QUESTIONS.length) * 100);
-      const canNext = ans.selected.length > 0;
-      const letters = ["A", "B", "C", "D", "E", "F"];
+      const letters = ["A", "B", "C", "D", "E"];
+      const atCap = ans.selected.length >= MAX_SELECTIONS;
 
-      let rubricNote = "";
-      if (qIdx === 0) rubricNote = "First Lesson · Select one or as many options as fit you.";
-      else if (qIdx === 9) rubricNote = "Halfway through the Ordo · Keep choosing honestly.";
-      else if (qIdx === QUESTIONS.length - 1) rubricNote = "Final Canon · Your Ex Libris seal awaits.";
-
-      const optionsHtml = order.map((optIdx, displayIdx) => {
+      return order.map((optIdx, displayIdx) => {
         const opt = q.options[optIdx];
         const isSelected = ans.selected.includes(optIdx);
         const isStarred = ans.starred === optIdx;
+        const dimmed = atCap && !isSelected;
 
         return `
-          <div onclick="toggleOption(${qIdx}, ${optIdx})"
-               role="checkbox" aria-checked="${isSelected}" tabindex="0"
-               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleOption(${qIdx},${optIdx});}"
-               class="option-tile cursor-pointer rounded-xl p-4 sm:p-5 border-2 flex items-start gap-3.5 sm:gap-4 select-none ${
-                 isSelected
-                   ? 'bg-burgundysoft border-burgundy shadow-sm'
-                   : 'bg-vellum border-borderwarm hover:border-gold hover:bg-goldsoft/40'
-               }">
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 border-2 transition ${
-              isSelected
-                ? 'bg-burgundy text-vellum border-burgundy'
-                : 'bg-parchment text-inkmuted border-borderwarm'
-            }">
-              ${isSelected ? '✓' : letters[displayIdx]}
-            </div>
-
-            <div class="flex-1 min-w-0">
-              <div class="text-base leading-relaxed ${isSelected ? 'text-ink font-bold' : 'text-ink'}">
-                ${escapeHtml(opt.text)}
-              </div>
-              ${isStarred ? `
-                <div class="inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-gold bg-goldsoft border border-gold/40 px-2.5 py-0.5 rounded-md">
-                  ★ Primary Conviction (2× Weight)
-                </div>
-              ` : ''}
-            </div>
+          <div class="option-tile rounded-xl border-2 flex items-stretch overflow-hidden ${
+            isSelected
+              ? 'bg-burgundysoft border-burgundy shadow-sm'
+              : dimmed
+                ? 'bg-vellum/60 border-borderwarm/70 opacity-75 hover:opacity-100'
+                : 'bg-vellum border-borderwarm hover:border-gold hover:bg-goldsoft/40'
+          }">
+            <button type="button"
+                    role="checkbox"
+                    aria-checked="${isSelected}"
+                    data-q="${qIdx}"
+                    data-opt="${optIdx}"
+                    class="flex-1 text-left p-4 sm:p-5 flex items-start gap-3.5 sm:gap-4 min-w-0">
+              <span class="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 border-2 transition ${
+                isSelected
+                  ? 'bg-burgundy text-vellum border-burgundy'
+                  : 'bg-parchment text-inkmuted border-borderwarm'
+              }">
+                ${isSelected ? '✓' : letters[displayIdx]}
+              </span>
+              <span class="flex-1 min-w-0 block">
+                <span class="block text-base leading-relaxed ${isSelected ? 'text-ink font-bold' : 'text-ink'}">
+                  ${escapeHtml(opt.text)}
+                </span>
+                ${isStarred ? `
+                  <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-bold text-goldink bg-goldsoft border border-gold/50 px-2.5 py-0.5 rounded-md">
+                    ★ Primary Conviction (2× Weight)
+                  </span>
+                ` : ''}
+              </span>
+            </button>
 
             ${isSelected ? `
               <button type="button"
-                      onclick="toggleStar(event, ${qIdx}, ${optIdx})"
-                      aria-label="${isStarred ? 'Remove 2x primary star' : 'Mark as Primary choice for 2x weight'}"
-                      title="Give this answer 2× weight as your Primary choice"
-                      class="shrink-0 px-3 py-2 -my-1 rounded-xl border-2 flex items-center gap-1 text-sm font-bold transition ${
+                      aria-pressed="${isStarred}"
+                      data-star-q="${qIdx}"
+                      data-star-opt="${optIdx}"
+                      aria-label="${isStarred ? 'Remove 2x primary weight from this choice' : 'Mark this choice as Primary for 2x weight'}"
+                      title="Toggle 2× Primary Conviction weight"
+                      class="shrink-0 min-w-[74px] sm:min-w-[86px] px-3 border-l-2 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition ${
                         isStarred
-                          ? 'bg-goldink text-vellum border-goldink shadow-2xs'
-                          : 'bg-vellum border-borderwarm text-inkmuted hover:text-gold hover:border-gold'
+                          ? 'bg-goldink text-vellum border-goldink'
+                          : 'bg-vellum/80 hover:bg-goldsoft text-inkmuted hover:text-goldink border-burgundy/25'
                       }">
-                <span>★</span>
-                <span class="hidden sm:inline text-xs">${isStarred ? '2×' : 'Primary'}</span>
+                <span class="text-lg leading-none" aria-hidden="true">★</span>
+                <span>${isStarred ? '2× On' : 'Primary'}</span>
               </button>
             ` : ''}
           </div>
         `;
       }).join("");
+    }
+
+    function getQuizStatusCopy(ans) {
+      if (!ans || ans.selected.length === 0) {
+        return "Choose 1 or 2 options to proceed";
+      }
+      const base = `${ans.selected.length} of ${MAX_SELECTIONS} chosen`;
+      return ans.starred !== null ? `${base} · ★ Primary marked (2×)` : `${base} · Optional: tap ★ for 2×`;
+    }
+
+    function renderQuiz(app) {
+      const qIdx = state.currentQ;
+      const q = QUESTIONS[qIdx];
+      const ans = state.answers[qIdx] || { selected: [], starred: null };
+      const progress = Math.round(((qIdx + 1) / QUESTIONS.length) * 100);
+      const canNext = ans.selected.length > 0;
+
+      let rubricNote = "";
+      if (qIdx === 0) rubricNote = "First Lesson · Pick 1 or 2 options that fit you.";
+      else if (qIdx === 7) rubricNote = "Halfway through the Ordo · Keep choosing honestly.";
+      else if (qIdx === QUESTIONS.length - 1) rubricNote = "Final Canon · Your Ex Libris seal awaits.";
 
       app.innerHTML = `
         <div class="animate-fade-up max-w-3xl mx-auto">
-          <!-- Top Quiz Progress Bar -->
           <div class="flex items-center justify-between text-sm font-bold text-inkmuted mb-2.5">
-            <button onclick="${qIdx > 0 ? 'prevQuestion()' : 'goHome()'}" class="py-1.5 pr-3 text-ink hover:text-burgundy transition flex items-center gap-1">
+            <button type="button" data-action="${qIdx > 0 ? 'prev-question' : 'go-home'}"
+                    class="py-1.5 pr-3 text-ink hover:text-burgundy transition flex items-center gap-1">
               <span>←</span>
-              <span>${qIdx > 0 ? 'Previous Question' : 'Exit to Intro'}</span>
+              <span>${qIdx > 0 ? 'Previous Question' : 'Save &amp; Exit'}</span>
             </button>
             <span class="font-display text-burgundy font-bold">Question ${qIdx + 1} of ${QUESTIONS.length}</span>
           </div>
 
-          <div class="w-full h-3 bg-parchmentdeep border border-borderwarm rounded-full overflow-hidden mb-6 p-0.5">
+          <div class="w-full h-3 bg-parchmentdeep border border-borderwarm rounded-full overflow-hidden mb-6 p-0.5" role="progressbar" aria-valuenow="${qIdx + 1}" aria-valuemin="1" aria-valuemax="${QUESTIONS.length}">
             <div class="h-full rounded-full bg-gradient-to-r from-burgundy via-gold to-burgundy transition-all duration-300" style="width:${progress}%"></div>
           </div>
 
-          <!-- Question Card -->
           <div class="missal-card rounded-2xl p-5 sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">
                 ✠ ${escapeHtml(q.topic)}
               </span>
-              ${rubricNote ? `<span class="text-xs italic font-serif text-gold font-semibold">${escapeHtml(rubricNote)}</span>` : ''}
+              ${rubricNote ? `<span class="text-xs italic font-serif text-goldink font-semibold">${escapeHtml(rubricNote)}</span>` : ''}
             </div>
 
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-snug">
               ${escapeHtml(q.prompt)}
             </h2>
 
-            <p class="text-sm text-inkmuted mt-2 mb-6 pb-4 border-b border-borderwarm">
-              Choose all that apply. Tap <span class="text-gold font-bold">★ Primary</span> on your strongest answer to give it double weight.
+            <p class="text-sm text-inkmuted mt-2 mb-5 pb-4 border-b border-borderwarm">
+              Choose <strong class="text-ink">1 or 2 options</strong>. Tap <strong class="text-goldink">★ Primary</strong> beside your strongest conviction to give it double weight.
             </p>
 
-            <!-- Options Stack -->
-            <div class="space-y-3">
-              ${optionsHtml}
-            </div>
-
-            <!-- Navigation Footer -->
-            <div class="mt-8 pt-5 border-t border-borderwarm flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="text-sm font-bold ${ans.selected.length === 0 ? 'text-inkmuted' : 'text-burgundy'}">
-                ${ans.selected.length === 0
-                  ? 'Select at least 1 answer to proceed'
-                  : `${ans.selected.length} selected${ans.starred !== null ? ' · ★ Primary marked (2×)' : ''}`}
+            <fieldset class="border-0 p-0 m-0">
+              <legend class="sr-only">${escapeHtml(q.prompt)} (Choose up to 2 options)</legend>
+              <div id="quiz-options-list" class="space-y-3">
+                ${buildQuizOptionsHtml(qIdx)}
               </div>
-              <button onclick="nextQuestion()"
+            </fieldset>
+
+            <div class="mt-8 pt-5 border-t border-borderwarm flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div id="quiz-status-text" aria-live="polite" class="text-sm font-bold ${canNext ? 'text-burgundy' : 'text-inkmuted'}">
+                ${escapeHtml(getQuizStatusCopy(ans))}
+              </div>
+              <button id="quiz-next-btn" type="button" data-action="next-question"
                       ${canNext ? '' : 'disabled'}
                       class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base transition ${
                         canNext
                           ? 'bg-burgundy hover:bg-burgundydark text-vellum shadow-md'
                           : 'bg-parchmentdeep text-inkmuted/60 border border-borderwarm cursor-not-allowed'
                       }">
-                ${qIdx === QUESTIONS.length - 1 ? 'Seal & Reveal Certificate →' : 'Next Question →'}
+                ${qIdx === QUESTIONS.length - 1 ? 'Seal &amp; Reveal Certificate →' : 'Next Question →'}
               </button>
             </div>
           </div>
@@ -1968,14 +2048,38 @@
       `;
     }
 
+    // Surgical update for option/star clicks — ZERO page flash or fadeUp replay!
+    function updateQuizInteractionDOM(qIdx) {
+      const listEl = document.getElementById("quiz-options-list");
+      const statusEl = document.getElementById("quiz-status-text");
+      const nextBtn = document.getElementById("quiz-next-btn");
+      if (!listEl || !statusEl || !nextBtn) {
+        render();
+        return;
+      }
+      const ans = state.answers[qIdx] || { selected: [], starred: null };
+      const canNext = ans.selected.length > 0;
+
+      listEl.innerHTML = buildQuizOptionsHtml(qIdx);
+      statusEl.textContent = getQuizStatusCopy(ans);
+      statusEl.className = `text-sm font-bold ${canNext ? 'text-burgundy' : 'text-inkmuted'}`;
+
+      nextBtn.disabled = !canNext;
+      nextBtn.className = `w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base transition ${
+        canNext
+          ? 'bg-burgundy hover:bg-burgundydark text-vellum shadow-md'
+          : 'bg-parchmentdeep text-inkmuted/60 border border-borderwarm cursor-not-allowed'
+      }`;
+    }
+
     let loadingInterval = null;
     function renderLoading(app) {
       const animFrames = [
-        { t: 88, p: 32, e: 45, l: 90, b: 55 },
-        { t: 65, p: 82, e: 35, l: 70, b: 80 },
-        { t: 35, p: 55, e: 92, l: 78, b: 84 },
-        { t: 78, p: 44, e: 72, l: 88, b: 72 },
-        state.result ? state.result.scores : { t: 65, p: 65, e: 65, l: 65, b: 75 }
+        { t: 88, p: 32, e: 45, l: 90, c: 55 },
+        { t: 65, p: 84, e: 35, l: 70, c: 82 },
+        { t: 35, p: 58, e: 92, l: 78, c: 84 },
+        { t: 80, p: 44, e: 74, l: 90, c: 70 },
+        state.result ? state.result.scores : { t: 65, p: 65, e: 65, l: 65, c: 75 }
       ];
 
       app.innerHTML = `
@@ -1993,15 +2097,15 @@
           </h2>
 
           <div id="loading-radar-wrap" class="my-6">
-            ${renderRadarSVG({ scores: animFrames[0], size: 300, id: "loading-radar", showValues: false })}
+            ${renderRadarSVG({ scores: animFrames[0], id: "loading-radar", showValues: false })}
           </div>
 
-          <p id="loading-line" class="font-serif italic text-2xl text-burgundy mt-3 min-h-[38px]">
+          <p id="loading-line" aria-live="polite" class="font-serif italic text-2xl text-burgundy mt-3 min-h-[38px]">
             ${LOADING_LINES[0]}
           </p>
 
-          <button onclick="finishLoadingImmediately()"
-                  class="mt-6 px-5 py-2 rounded-lg bg-parchmentdeep hover:bg-goldsoft border border-borderwarm text-xs font-bold text-inkmuted hover:text-ink transition">
+          <button type="button" data-action="skip-loading"
+                  class="mt-6 px-5 py-2.5 rounded-lg bg-parchmentdeep hover:bg-goldsoft border border-borderwarm text-xs font-bold text-inkmuted hover:text-ink transition">
             Skip straight to Certificate →
           </button>
         </div>
@@ -2020,11 +2124,11 @@
         if (step < LOADING_LINES.length) {
           lineEl.textContent = LOADING_LINES[step];
           const frame = animFrames[step % animFrames.length];
-          wrapEl.innerHTML = renderRadarSVG({ scores: frame, size: 300, id: "loading-radar", showValues: false });
+          wrapEl.innerHTML = renderRadarSVG({ scores: frame, id: "loading-radar", showValues: false });
         } else {
           finishLoadingImmediately();
         }
-      }, 480);
+      }, 450);
     }
 
     function finishLoadingImmediately() {
@@ -2060,7 +2164,7 @@
       const shelfHtml = r.shelfThinkers.map(th => `
         <div class="bg-parchment/75 border border-borderwarm rounded-xl p-4 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-gold">${escapeHtml(th.group)}</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-goldink">${escapeHtml(th.group)}</div>
             <div class="font-display font-bold text-ink text-lg mt-0.5">${escapeHtml(th.name)}</div>
             <div class="text-xs font-bold text-burgundy">${escapeHtml(th.era)}</div>
             <p class="text-sm text-inkmuted mt-2 leading-relaxed">${escapeHtml(th.bio)}</p>
@@ -2081,7 +2185,7 @@
             <div class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy">
               ✠ Ex Libris &bull; Certificate of Sacramental Disposition ✠
             </div>
-            <div class="inline-block mt-2.5 px-3 py-1 rounded-md bg-goldsoft border border-borderwarm text-xs font-bold text-gold">
+            <div class="inline-block mt-2.5 px-3 py-1 rounded-md bg-goldsoft border border-borderwarm text-xs font-bold text-goldink">
               ${escapeHtml(arch.category)}
             </div>
 
@@ -2093,12 +2197,12 @@
             </p>
 
             <!-- 5-Axis Parchment Radar Chart -->
-            <div class="my-6">
-              ${renderRadarSVG({ scores: s, friend: state.friend, size: 370, id: "result-radar" })}
+            <div class="my-5">
+              ${renderRadarSVG({ scores: s, friend: state.friend, id: "result-radar" })}
             </div>
 
             ${state.friend ? `
-              <div class="inline-flex flex-wrap items-center justify-center gap-4 text-xs font-bold bg-vellum border-2 border-borderwarm px-4 py-2.5 rounded-xl mb-5 shadow-2xs">
+              <div class="inline-flex flex-wrap items-center justify-center gap-4 text-xs font-bold bg-vellum border-2 border-borderwarm px-4 py-2.5 rounded-xl mb-5 shadow-sm">
                 <span class="flex items-center gap-2 text-burgundy">
                   <span class="w-4 h-1 bg-burgundy inline-block rounded"></span>
                   You (${escapeHtml(arch.name)})
@@ -2111,9 +2215,9 @@
             ` : ''}
 
             <!-- Archival Folio Strip inside Certificate -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left bg-vellum border-2 border-gold/45 rounded-xl p-5 mt-3 shadow-2xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left bg-vellum border-2 border-gold/45 rounded-xl p-5 mt-3 shadow-sm">
               <div>
-                <div class="text-xs font-bold uppercase tracking-widest text-burgundy">Primary Historical Match</div>
+                <div class="text-xs font-bold uppercase tracking-widest text-burgundy">Primary Historical Ecclesial Match</div>
                 <div class="font-display text-xl font-bold text-ink mt-1">${escapeHtml(r.primaryThinker.name)}</div>
                 <div class="text-xs font-bold text-inkmuted mt-0.5">${escapeHtml(r.primaryThinker.era)}</div>
               </div>
@@ -2130,7 +2234,7 @@
                 <p class="font-serif italic text-lg text-ink">
                   “Valid form, matter, and a healthy sense of humor.”
                 </p>
-                <p class="text-xs font-bold uppercase tracking-wider text-gold mt-0.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-goldink mt-0.5">
                   Given under the Seal of Ordo Independens
                 </p>
               </div>
@@ -2142,22 +2246,22 @@
 
           <!-- 2. CERTIFICATE EXPORT & SHARE BAR -->
           <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button onclick="downloadCertificatePNG()"
+            <button type="button" data-action="download-png"
                     class="py-4 px-5 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base shadow-md transition flex items-center justify-center gap-2">
               <span>↓</span>
               <span>Download Certificate (PNG)</span>
             </button>
-            <button onclick="shareNativeCertificate()"
+            <button type="button" data-action="share-result"
                     class="py-4 px-5 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-base transition">
               Share / Copy Summary
             </button>
-            <button onclick="startQuiz()"
+            <button type="button" data-action="retake-quiz"
                     class="py-4 px-5 rounded-xl bg-parchmentdeep hover:bg-vellum text-ink border border-borderwarm font-bold text-base transition">
-              Retake 20 Questions
+              Retake 16 Questions
             </button>
           </section>
 
-          <!-- 3. YOUR DISPOSITION, ROOTS & 5-AXIS BREAKDOWN -->
+          <!-- 3. YOUR DISPOSITION, JURISDICTIONS, ROOTS & 5-AXIS BREAKDOWN -->
           <section class="missal-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div>
               <div class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">✠ Your Sacramental Disposition</div>
@@ -2171,22 +2275,22 @@
                   <p class="text-sm text-ink font-bold mt-1 leading-relaxed">${escapeHtml(arch.examples)}</p>
                 </div>
                 <div class="p-4 rounded-xl bg-parchment border border-borderwarm">
-                  <div class="text-xs font-bold uppercase tracking-widest text-gold">Historical Roots &amp; Lineage</div>
+                  <div class="text-xs font-bold uppercase tracking-widest text-goldink">Historical Roots &amp; Lineage</div>
                   <p class="text-sm text-ink mt-1 leading-relaxed">${escapeHtml(arch.roots)}</p>
                 </div>
               </div>
             </div>
 
             <div class="pt-6 border-t border-borderwarm space-y-4">
-              <div class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">5-Axis Disposition Breakdown</div>
+              <div class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">5-Axis Additive Breakdown</div>
               ${axisBarsHtml}
             </div>
           </section>
 
-          <!-- 4. HISTORICAL MATCH & YOUR READING SHELF -->
+          <!-- 4. PRIMARY ECCLESIAL MATCH & READING SHELF -->
           <section class="missal-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="bg-burgundysoft/65 border border-burgundy/25 rounded-xl p-5">
-              <div class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">Primary Historical Match</div>
+              <div class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">Primary Historical Ecclesial Match</div>
               <div class="flex flex-wrap items-baseline justify-between gap-2 mt-1">
                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">${escapeHtml(r.primaryThinker.name)}</h2>
                 <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-vellum border border-borderwarm text-burgundy">${escapeHtml(r.primaryThinker.era)}</span>
@@ -2195,8 +2299,8 @@
             </div>
 
             <div>
-              <div class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-3">
-                Also on Your Reading Shelf (3 Companions)
+              <div class="text-xs font-bold uppercase tracking-[0.18em] text-goldink mb-3">
+                On Your Reading Shelf (Scholars, Mystics &amp; Companions)
               </div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 ${shelfHtml}
@@ -2214,20 +2318,22 @@
               Enter your name or clerical title to create a serverless comparison link. When your friend completes the quiz, both 5-axis polygons plot side-by-side on the parchment radar.
             </p>
             <div class="flex flex-col sm:flex-row gap-3 mt-5">
+              <label for="compare-name-input" class="sr-only">Your name or clerical title</label>
               <input id="compare-name-input" type="text" maxlength="26" placeholder="Your name (e.g. Bp. Maria or Fr. Thomas)"
                      class="flex-1 px-4 py-3.5 rounded-xl bg-parchment border-2 border-borderwarm text-ink text-base placeholder:text-inkmuted/60 focus:border-burgundy" />
-              <button onclick="copyCompareLink()"
-                      class="px-6 py-3.5 rounded-xl bg-verdigris hover:brightness-95 text-vellum font-bold text-base transition shrink-0 shadow-xs">
+              <button type="button" data-action="copy-compare"
+                      class="px-6 py-3.5 rounded-xl bg-verdigris hover:brightness-95 text-vellum font-bold text-base transition shrink-0 shadow-sm">
                 Copy Compare Link
               </button>
             </div>
           </section>
 
-          <!-- 6. FULL ISM TRADITIONS DIRECTORY (HIGHLIGHTING USER'S MATCH) -->
+          <!-- 6. FULL ISM DISPOSITIONS DIRECTORY (HIGHLIGHTING USER'S MATCH) -->
           ${renderTraditionsDirectorySection({
             isOpen: state.resultsDirectoryOpen,
-            toggleFnName: "toggleResultsDirectory",
-            highlightId: arch.id
+            toggleAction: "toggle-results-dir",
+            highlightId: arch.id,
+            showFeaturedWhenClosed: false
           })}
 
         </div>
@@ -2235,7 +2341,7 @@
     }
 
     // =========================================================================
-    // 11. INTERACTION & ACCESSIBILITY HANDLERS
+    // 11. DELEGATED INTERACTIONS, ACCESSIBLE DIALOG & CLIPBOARD HANDLERS
     // =========================================================================
     function toggleTextSize() {
       state.largePrint = !state.largePrint;
@@ -2249,28 +2355,62 @@
 
     function selectAxisPreview(axisKey) {
       state.activeAxisPreview = axisKey;
-      render();
+      const explorer = document.getElementById("landing-axis-explorer");
+      if (explorer) {
+        explorer.innerHTML = renderLandingAxisExplorerInner();
+      } else {
+        render();
+      }
     }
 
     function setDirectoryFilter(stream) {
       state.directoryFilter = stream;
-      render();
+      const dirSection = document.getElementById("traditions-directory");
+      const dirBody = document.getElementById("directory-dynamic-body");
+      if (dirSection && dirBody) {
+        const highlightId = dirSection.getAttribute("data-highlight-id") || null;
+        dirBody.innerHTML = renderDirectoryInnerBody(highlightId);
+      } else {
+        render();
+      }
     }
 
     function toggleLandingDirectory() {
       state.landingDirectoryOpen = !state.landingDirectoryOpen;
-      render();
+      const dirSection = document.getElementById("traditions-directory");
+      if (dirSection) {
+        dirSection.outerHTML = renderTraditionsDirectorySection({
+          isOpen: state.landingDirectoryOpen,
+          toggleAction: "toggle-landing-dir",
+          highlightId: null,
+          showFeaturedWhenClosed: true
+        });
+      } else {
+        render();
+      }
     }
 
     function toggleResultsDirectory() {
       state.resultsDirectoryOpen = !state.resultsDirectoryOpen;
-      render();
+      const dirSection = document.getElementById("traditions-directory");
+      if (dirSection && state.result) {
+        dirSection.outerHTML = renderTraditionsDirectorySection({
+          isOpen: state.resultsDirectoryOpen,
+          toggleAction: "toggle-results-dir",
+          highlightId: state.result.archetype.id,
+          showFeaturedWhenClosed: false
+        });
+      } else {
+        render();
+      }
     }
 
     function scrollToDirectory() {
-      if (state.view === "landing") state.landingDirectoryOpen = true;
-      if (state.view === "results") state.resultsDirectoryOpen = true;
-      render();
+      if (state.view === "landing" && !state.landingDirectoryOpen) {
+        toggleLandingDirectory();
+      } else if (state.view === "results" && !state.resultsDirectoryOpen) {
+        toggleResultsDirectory();
+      }
       const el = document.getElementById("traditions-directory");
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -2282,7 +2422,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function startQuiz() {
+    function startFreshQuiz() {
       clearInterval(loadingInterval);
       initQuizSession();
       state.view = "quiz";
@@ -2290,11 +2430,21 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function resumeSavedQuiz() {
+      clearInterval(loadingInterval);
+      if (state.shuffledOptions.length !== QUESTIONS.length) {
+        initQuizSession();
+      }
+      state.view = "quiz";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function showDemoResult() {
       state.result = buildResultObject(
-        { t: 78, p: 46, e: 74, l: 90, b: 72 },
-        { syriac_eastern: 6, lineage_bridge: 3 },
-        20
+        { t: 84, p: 42, e: 76, l: 92, c: 68 },
+        { syriac_eastern: 5, lineage_bridge: 2 },
+        16
       );
       state.view = "results";
       render();
@@ -2307,26 +2457,31 @@
       }
       const ans = state.answers[qIdx];
       const idx = ans.selected.indexOf(optIdx);
-      if (idx === -1) {
-        ans.selected.push(optIdx);
-      } else {
+      if (idx > -1) {
         ans.selected.splice(idx, 1);
         if (ans.starred === optIdx) ans.starred = null;
+      } else if (ans.selected.length < MAX_SELECTIONS) {
+        ans.selected.push(optIdx);
+      } else {
+        showToast("Pick up to 2 choices per question — uncheck one to switch.");
+        return;
       }
-      render();
+      saveQuizSession(true);
+      updateQuizInteractionDOM(qIdx);
     }
 
-    function toggleStar(event, qIdx, optIdx) {
-      event.stopPropagation();
+    function toggleStar(qIdx, optIdx) {
       const ans = state.answers[qIdx];
-      if (!ans) return;
+      if (!ans || !ans.selected.includes(optIdx)) return;
       ans.starred = (ans.starred === optIdx) ? null : optIdx;
-      render();
+      saveQuizSession(true);
+      updateQuizInteractionDOM(qIdx);
     }
 
     function prevQuestion() {
       if (state.currentQ > 0) {
         state.currentQ--;
+        saveQuizSession(true);
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -2338,9 +2493,11 @@
 
       if (state.currentQ < QUESTIONS.length - 1) {
         state.currentQ++;
+        saveQuizSession(true);
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
+        clearQuizSession();
         state.result = computeResults();
         state.view = "loading";
         render();
@@ -2375,21 +2532,36 @@
         ${barsHtml}
       `;
 
-      const modal = document.getElementById("archetype-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      const dialog = document.getElementById("archetype-modal");
+      document.body.classList.add("overflow-hidden");
+      if (typeof dialog.showModal === "function") {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
     }
 
     function closeModal() {
-      const modal = document.getElementById("archetype-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      const dialog = document.getElementById("archetype-modal");
+      document.body.classList.remove("overflow-hidden");
+      if (!dialog) return;
+      if (typeof dialog.close === "function" && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+      }
     }
 
-    // Escape closes modal
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
+    // Native dialog close cleanup + backdrop click dismissal
+    const modalDialogEl = document.getElementById("archetype-modal");
+    if (modalDialogEl) {
+      modalDialogEl.addEventListener("close", () => {
+        document.body.classList.remove("overflow-hidden");
+      });
+      modalDialogEl.addEventListener("click", (e) => {
+        if (e.target === modalDialogEl) closeModal();
+      });
+    }
 
     async function copyTextToClipboard(text, msg) {
       try {
@@ -2422,8 +2594,8 @@
         `✠ INDEPENDENS — Independent Catholic & ISM Spectrum`,
         `Disposition: ${archetype.name}`,
         `“${archetype.motto}”`,
-        `Traditionalist: ${s.t}% | Progressive: ${s.p}% | Esoteric: ${s.e}% | Liturgical Pomp: ${s.l}% | Eclectic: ${s.b}%`,
-        `Primary Historical Match: ${primaryThinker.name}`,
+        `Traditionalist: ${s.t}% | Progressive: ${s.p}% | Esoteric: ${s.e}% | Liturgical Pomp: ${s.l}% | Convergent: ${s.c}%`,
+        `Primary Historical Ecclesial Match: ${primaryThinker.name}`,
         `Reading Shelf: ${shelfThinkers.map(t => t.name).join(", ")}`,
         `Example Jurisdictions & Streams: ${archetype.examples}`,
         `Signature Liturgy: ${archetype.liturgy}`
@@ -2436,18 +2608,81 @@
       const { scores: s, archetype } = state.result;
       const input = document.getElementById("compare-name-input");
       const name = (input && input.value.trim()) ? input.value.trim() : "Parish Friend";
-      const baseUrl = window.location.origin + window.location.pathname;
       const params = new URLSearchParams({
         t: s.t,
         p: s.p,
         e: s.e,
         l: s.l,
-        b: s.b,
+        c: s.c,
         a: archetype.name,
         fn: name
       });
-      copyTextToClipboard(`${baseUrl}?${params.toString()}`, "Friend comparison link copied!");
+
+      const isLocalFile = window.location.protocol === "file:" || window.location.origin === "null";
+      const baseUrl = isLocalFile
+        ? window.location.href.split("?")[0].split("#")[0]
+        : (window.location.origin + window.location.pathname);
+
+      const toastMsg = isLocalFile
+        ? "Local file link copied (deploy to Cloudflare Pages to share online!)"
+        : "Friend comparison link copied!";
+
+      copyTextToClipboard(`${baseUrl}?${params.toString()}`, toastMsg);
     }
+
+    // Unified Delegated Click Handler (Zero inline onclick string-escaping issues)
+    document.addEventListener("click", (e) => {
+      const starBtn = e.target.closest("[data-star-q]");
+      if (starBtn) {
+        toggleStar(Number(starBtn.dataset.starQ), Number(starBtn.dataset.starOpt));
+        return;
+      }
+
+      const optBtn = e.target.closest("[data-q][data-opt]");
+      if (optBtn) {
+        toggleOption(Number(optBtn.dataset.q), Number(optBtn.dataset.opt));
+        return;
+      }
+
+      const streamBtn = e.target.closest("[data-stream]");
+      if (streamBtn) {
+        setDirectoryFilter(streamBtn.dataset.stream);
+        return;
+      }
+
+      const axisBtn = e.target.closest("[data-axis-preview]");
+      if (axisBtn) {
+        selectAxisPreview(axisBtn.dataset.axisPreview);
+        return;
+      }
+
+      const folioBtn = e.target.closest("[data-open-folio]");
+      if (folioBtn) {
+        openArchetypeModal(folioBtn.dataset.openFolio);
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-action]");
+      if (actionBtn) {
+        const act = actionBtn.dataset.action;
+        if (act === "go-home") goHome();
+        else if (act === "start-quiz") startFreshQuiz();
+        else if (act === "retake-quiz") startFreshQuiz();
+        else if (act === "resume-quiz") resumeSavedQuiz();
+        else if (act === "demo-result") showDemoResult();
+        else if (act === "prev-question") prevQuestion();
+        else if (act === "next-question") nextQuestion();
+        else if (act === "skip-loading") finishLoadingImmediately();
+        else if (act === "toggle-landing-dir") toggleLandingDirectory();
+        else if (act === "toggle-results-dir") toggleResultsDirectory();
+        else if (act === "scroll-directory") scrollToDirectory();
+        else if (act === "toggle-text-size") toggleTextSize();
+        else if (act === "download-png") downloadCertificatePNG();
+        else if (act === "share-result") shareNativeCertificate();
+        else if (act === "copy-compare") copyCompareLink();
+        else if (act === "close-modal") closeModal();
+      }
+    });
 
     let toastTimer = null;
     function showToast(msg) {
@@ -2459,7 +2694,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.add("opacity-0", "translate-y-2");
         toast.classList.remove("opacity-100", "translate-y-0");
-      }, 2600);
+      }, 2700);
     }
 
     function escapeHtml(str) {
@@ -2472,8 +2707,8 @@
     }
 
     // Boot
-    loadPreferences();
     parseFriendParams();
+    loadPreferencesAndSession();
     render();
   </script>
 </body>
