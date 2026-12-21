@@ -139,6 +139,35 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
+    /* Tactile 3D Cylindrical Glass-Tube Progress Bars */
+    .cyl-track {
+      background: linear-gradient(180deg, #E2D5BF 0%, #EFE5D3 50%, #F9F3E7 100%);
+      border: 1px solid #CDBA9D;
+      box-shadow:
+        inset 0 2px 4px rgba(48, 34, 20, 0.22),
+        inset 0 -1px 1px rgba(255, 253, 249, 0.85);
+      border-radius: 9999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .cyl-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background-color: var(--bar-color, #6B1D2A);
+      background-image: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.14) 36%,
+        rgba(0, 0, 0, 0.04) 58%,
+        rgba(0, 0, 0, 0.28) 100%
+      );
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.24),
+        0 1px 2px rgba(31, 25, 23, 0.18);
+      transition: width 0.5s ease-out;
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -242,7 +271,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-borderwarm bg-parchmentdeep/85 mt-16 py-9 px-4">
+  <footer id="site-footer" class="border-t border-borderwarm bg-parchmentdeep/85 mt-16 py-9 px-4">
     <div class="max-w-4xl mx-auto text-center space-y-2.5">
       <div class="flex items-center justify-center gap-2 text-burgundy font-display font-bold tracking-widest text-sm">
         <span>✠</span>
@@ -257,6 +286,22 @@
       </p>
     </div>
   </footer>
+
+  <!-- Sticky Bottom Action Bar (Results View Only) -->
+  <div id="results-sticky-bar" class="hidden fixed bottom-0 inset-x-0 z-30 bg-parchment/95 backdrop-blur-md border-t-2 border-gold shadow-lg">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
+      <button type="button" data-action="download-png"
+              class="flex-1 py-3.5 px-4 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+        <span aria-hidden="true">↓</span>
+        <span>Download PNG</span>
+      </button>
+      <button type="button" data-action="share-result"
+              class="flex-1 py-3.5 px-4 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
+        <span aria-hidden="true">↗</span>
+        <span>Share Result</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite"
@@ -917,7 +962,8 @@
       result: null,
       friend: null, // { name, archetype, t, p, e, l, c }
       largePrint: false,
-      activeAxisPreview: "t",
+      activeAxisPreview: null, // Null on initial load so the gentle living landing radar cycles until user clicks an axis
+      landingCycleIdx: 0,
       directoryFilter: "All Dispositions",
       landingDirectoryOpen: false, // Collapsed by default behind 4 Featured cards!
       resultsDirectoryOpen: true
@@ -1348,7 +1394,7 @@
         try { await document.fonts.ready; } catch (_) {}
       }
 
-      const { scores, archetype, primaryThinker, shelfThinkers } = state.result;
+      const { scores, archetype, primaryThinker, shelfThinkers, paradox } = state.result;
       const canvas = document.getElementById("export-canvas");
       const ctx = canvas.getContext("2d");
       const W = canvas.width;
@@ -1435,9 +1481,46 @@
       ctx.font = "italic 600 30px 'Cormorant Garamond', Georgia, serif";
       const afterMottoY = wrapCanvasCenter(ctx, `“${archetype.motto}”`, W / 2, afterTitleY + 38, W - 200, 36);
 
+      // Optional Hybrid Paradox gold-bordered pill badge tucked cleanly between motto & radar
+      let contentBottomY = afterMottoY;
+      if (paradox) {
+        const badgeText = `❖  HYBRID PARADOX: ${paradox.title.toUpperCase()}`;
+        ctx.font = "700 16px 'Atkinson Hyperlegible', sans-serif";
+        const textW = ctx.measureText(badgeText).width;
+        const pillW = Math.min(W - 180, textW + 44);
+        const pillH = 36;
+        const pillX = (W - pillW) / 2;
+        const pillY = afterMottoY + 18;
+        const r = pillH / 2;
+
+        ctx.beginPath();
+        ctx.moveTo(pillX + r, pillY);
+        ctx.lineTo(pillX + pillW - r, pillY);
+        ctx.arcTo(pillX + pillW, pillY, pillX + pillW, pillY + r, r);
+        ctx.arcTo(pillX + pillW, pillY + pillH, pillX + pillW - r, pillY + pillH, r);
+        ctx.lineTo(pillX + r, pillY + pillH);
+        ctx.arcTo(pillX, pillY + pillH, pillX, pillY + r, r);
+        ctx.arcTo(pillX, pillY, pillX + r, pillY, r);
+        ctx.closePath();
+
+        ctx.fillStyle = "#FBF5E8";
+        ctx.fill();
+        ctx.strokeStyle = "#A67C37";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#6B1D2A";
+        ctx.fillText(badgeText, W / 2, pillY + 23.5);
+        contentBottomY = pillY + pillH;
+      }
+
       const cx = W / 2;
-      const radius = 174;
-      const cy = Math.max(645, afterMottoY + radius + 92);
+      const radius = paradox ? 156 : 174;
+      const labelPad = paradox ? 48 : 52;
+      const cy = paradox
+        ? Math.max(668, contentBottomY + radius + 94)
+        : Math.max(645, contentBottomY + radius + 92);
       const count = AXES.length;
       const angleFor = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / count;
       const ptAt = (i, pct) => ({
@@ -1522,8 +1605,8 @@
         ctx.stroke();
 
         const a = angleFor(i);
-        const lx = cx + (radius + 52) * Math.cos(a);
-        const ly = cy + (radius + 52) * Math.sin(a);
+        const lx = cx + (radius + labelPad) * Math.cos(a);
+        const ly = cy + (radius + labelPad) * Math.sin(a);
         ctx.textAlign = Math.cos(a) > 0.25 ? "left" : (Math.cos(a) < -0.25 ? "right" : "center");
         const offsetY = Math.sin(a) > 0.45 ? 14 : (Math.sin(a) < -0.45 ? -12 : 0);
         ctx.fillStyle = ax.color;
@@ -1535,9 +1618,9 @@
       });
 
       const boxX = 96;
-      const boxY = 910;
+      const boxY = 916;
       const boxW = W - 192;
-      const boxH = 280;
+      const boxH = 276;
 
       ctx.fillStyle = "#FFFDF9";
       ctx.fillRect(boxX, boxY, boxW, boxH);
@@ -1660,8 +1743,8 @@
 
     async function shareNativeCertificate() {
       if (!state.result) return;
-      const { archetype, scores: s, primaryThinker } = state.result;
-      const shareText = `My Independens ISM Spectrum Result: ${archetype.name} — “${archetype.motto}” (Ecclesial Match: ${primaryThinker.name} | T:${s.t}% P:${s.p}% E:${s.e}% L:${s.l}% C:${s.c}%)`;
+      const { archetype } = state.result;
+      const shareText = buildShareSummaryText(true);
 
       try {
         if (navigator.share) {
@@ -1849,24 +1932,83 @@
     }
 
     // =========================================================================
-    // 10. VIEW RENDERERS + TARGETED ZERO-BLINK DOM UPDATERS
+    // 10. VIEW RENDERERS + LIVING LANDING RADAR + SOLEMN PROCLAMATION REVEAL
     // =========================================================================
+    function prefersReducedMotion() {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    const LIVING_LANDING_SILHOUETTES = [
+      { label: "Eastern-Rite & Syriac Mystical", scores: { t: 84, p: 36, e: 78, l: 92, c: 64 } },
+      { label: "Liberation & Peoples' Sacramentalist", scores: { t: 62, p: 88, e: 24, l: 72, c: 84 } },
+      { label: "Progressive-Mystical & Liberal Altar", scores: { t: 34, p: 88, e: 88, l: 72, c: 88 } },
+      { label: "Classic Synodal Old Catholic", scores: { t: 78, p: 72, e: 22, l: 70, c: 76 } }
+    ];
+
+    let landingCycleTimer = null;
+    function stopLandingRadarCycle() {
+      if (landingCycleTimer) {
+        clearInterval(landingCycleTimer);
+        landingCycleTimer = null;
+      }
+    }
+
+    function startLandingRadarCycle() {
+      stopLandingRadarCycle();
+      if (state.view !== "landing" || state.activeAxisPreview !== null || prefersReducedMotion()) return;
+
+      landingCycleTimer = setInterval(() => {
+        if (state.view !== "landing" || state.activeAxisPreview !== null || prefersReducedMotion()) {
+          stopLandingRadarCycle();
+          return;
+        }
+        state.landingCycleIdx = (state.landingCycleIdx + 1) % LIVING_LANDING_SILHOUETTES.length;
+        const slot = document.getElementById("landing-radar-slot");
+        const caption = document.getElementById("landing-radar-caption");
+        if (!slot || !caption) {
+          stopLandingRadarCycle();
+          return;
+        }
+        const sil = LIVING_LANDING_SILHOUETTES[state.landingCycleIdx];
+        slot.innerHTML = renderRadarSVG({ scores: sil.scores, id: "landing-radar" });
+        caption.textContent = `Sample silhouette: ${sil.label}`;
+      }, 2800);
+    }
+
     function render() {
       const app = document.getElementById("app");
-      document.getElementById("header-retake-btn").classList.toggle("hidden", state.view !== "results");
+      const isResults = state.view === "results";
+
+      document.getElementById("header-retake-btn").classList.toggle("hidden", !isResults);
       const dirBtn = document.getElementById("header-directory-btn");
       if (dirBtn) {
         dirBtn.classList.toggle("hidden", state.view === "quiz" || state.view === "loading");
       }
 
-      if (state.view === "landing") renderLanding(app);
+      // Results-only sticky bottom bar, footer clearance & toast elevation
+      const stickyBar = document.getElementById("results-sticky-bar");
+      if (stickyBar) stickyBar.classList.toggle("hidden", !isResults);
+      const footer = document.getElementById("site-footer");
+      if (footer) footer.classList.toggle("pb-28", isResults);
+      const toast = document.getElementById("toast");
+      if (toast) {
+        toast.classList.toggle("bottom-24", isResults);
+        toast.classList.toggle("bottom-6", !isResults);
+      }
+
+      stopLandingRadarCycle();
+
+      if (state.view === "landing") {
+        renderLanding(app);
+        startLandingRadarCycle();
+      }
       else if (state.view === "quiz") renderQuiz(app);
       else if (state.view === "loading") renderLoading(app);
       else if (state.view === "results") renderResults(app);
     }
 
     function renderLandingAxisExplorerInner() {
-      const activeAx = AXES.find(a => a.key === state.activeAxisPreview) || AXES[0];
+      const activeAx = AXES.find(a => a.key === state.activeAxisPreview) || null;
       const previewProfiles = {
         t: { t: 92, p: 30, e: 36, l: 88, c: 48 },
         p: { t: 48, p: 94, e: 38, l: 60, c: 82 },
@@ -1874,41 +2016,57 @@
         l: { t: 80, p: 40, e: 70, l: 96, c: 64 },
         c: { t: 68, p: 72, e: 60, l: 74, c: 96 }
       };
+      const currentSil = LIVING_LANDING_SILHOUETTES[state.landingCycleIdx % LIVING_LANDING_SILHOUETTES.length];
+      const radarScores = activeAx ? previewProfiles[activeAx.key] : currentSil.scores;
+      const radarCaption = activeAx
+        ? `Sample radar emphasizing ${activeAx.label}`
+        : `Sample silhouette: ${currentSil.label}`;
 
       const axesCards = AXES.map(ax => {
-        const isFocused = ax.key === activeAx.key;
+        const isOpen = Boolean(activeAx && ax.key === activeAx.key);
         return `
-          <button type="button" data-axis-preview="${ax.key}" aria-pressed="${isFocused}"
-                  class="text-left rounded-xl p-4 border-2 transition block w-full ${
-                    isFocused
-                      ? 'bg-goldsoft border-gold shadow-sm'
-                      : 'bg-parchment/70 border-borderwarm hover:border-gold/70 hover:bg-vellum'
-                  }">
-            <span class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2.5">
-                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${ax.color}"></span>
-                <span class="font-display font-bold text-sm tracking-wide" style="color:${ax.color}">
-                  ${ax.roman}. ${escapeHtml(ax.label)}
+          <div class="rounded-xl border-2 overflow-hidden transition ${
+            isOpen
+              ? 'bg-goldsoft border-gold shadow-sm'
+              : 'bg-parchment/70 border-borderwarm hover:border-gold/70 hover:bg-vellum'
+          }">
+            <button type="button"
+                    data-axis-preview="${ax.key}"
+                    aria-expanded="${isOpen}"
+                    aria-controls="axis-dropdown-${ax.key}"
+                    class="text-left p-4 block w-full">
+              <span class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${ax.color}"></span>
+                  <span class="font-display font-bold text-sm tracking-wide" style="color:${ax.color}">
+                    ${ax.roman}. ${escapeHtml(ax.label)}
+                  </span>
+                </span>
+                <span class="text-xs font-bold shrink-0 ${isOpen ? 'text-burgundy' : 'text-inkmuted'}">
+                  ${isOpen ? 'Close ▴' : 'Details ▾'}
                 </span>
               </span>
-              <span class="text-xs font-bold ${isFocused ? 'text-burgundy' : 'text-inkmuted'}">${isFocused ? 'Inspecting' : 'Inspect'}</span>
-            </span>
-            <span class="block text-sm text-ink mt-1.5 leading-snug">${escapeHtml(ax.summary)}</span>
-          </button>
+              <span class="block text-sm text-ink mt-1.5 leading-snug">${escapeHtml(ax.summary)}</span>
+            </button>
+            ${isOpen ? `
+              <div id="axis-dropdown-${ax.key}" class="px-4 py-3.5 bg-vellum border-t border-gold/40">
+                <p class="text-sm text-ink leading-relaxed">
+                  ${escapeHtml(ax.detail)}
+                </p>
+              </div>
+            ` : ''}
+          </div>
         `;
       }).join("");
 
       return `
-        <div class="lg:col-span-5 bg-parchment/80 border border-borderwarm rounded-2xl p-4">
-          ${renderRadarSVG({ scores: previewProfiles[activeAx.key], id: "landing-radar" })}
-          <div class="mt-3 p-3.5 rounded-xl bg-vellum border border-borderwarm">
-            <div class="text-xs font-bold uppercase tracking-wider" style="color:${activeAx.color}">
-              Axis ${activeAx.roman}: ${escapeHtml(activeAx.label)}
-            </div>
-            <p class="text-sm text-ink mt-1 leading-relaxed">
-              ${escapeHtml(activeAx.detail)}
-            </p>
+        <div class="lg:col-span-5 bg-parchment/80 border border-borderwarm rounded-2xl p-4 lg:sticky lg:top-24">
+          <div id="landing-radar-slot">
+            ${renderRadarSVG({ scores: radarScores, id: "landing-radar" })}
           </div>
+          <p id="landing-radar-caption" class="text-center text-xs font-bold text-inkmuted mt-2">
+            ${escapeHtml(radarCaption)}
+          </p>
         </div>
         <div class="lg:col-span-7 grid grid-cols-1 gap-3">
           ${axesCards}
@@ -1985,8 +2143,11 @@
                   </button>
                 `}
               </div>
+              <p class="text-sm font-bold text-goldink mt-3">
+                Free &middot; No sign-up &middot; Takes about 3 minutes
+              </p>
 
-              <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-bold text-inkmuted mt-5">
+              <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-bold text-inkmuted mt-4">
                 <span>✓ Pick 1–2 Answers + ★ 2× Primary Weight</span>
                 <span>✓ Tap A / A+ Above for 22px Large Print</span>
                 <span>✓ Instant 1080×1350 PNG Certificate</span>
@@ -2189,36 +2350,63 @@
     }
 
     let loadingInterval = null;
+    let proclamationTimeout = null;
+
+    function clearRevealTimers() {
+      if (loadingInterval) {
+        clearInterval(loadingInterval);
+        loadingInterval = null;
+      }
+      if (proclamationTimeout) {
+        clearTimeout(proclamationTimeout);
+        proclamationTimeout = null;
+      }
+    }
+
     function renderLoading(app) {
+      clearRevealTimers();
+
+      // Honor prefers-reduced-motion: skip animation delay straight to results
+      if (prefersReducedMotion()) {
+        finishLoadingImmediately();
+        return;
+      }
+
       const animFrames = [
         { t: 88, p: 32, e: 45, l: 90, c: 55 },
         { t: 65, p: 84, e: 35, l: 70, c: 82 },
         { t: 35, p: 58, e: 92, l: 78, c: 84 },
         { t: 80, p: 44, e: 74, l: 90, c: 70 },
+        { t: 54, p: 76, e: 66, l: 78, c: 92 },
         state.result ? state.result.scores : { t: 65, p: 65, e: 65, l: 65, c: 75 }
       ];
 
       app.innerHTML = `
-        <div class="ex-libris-frame rounded-2xl p-8 sm:p-12 text-center my-6 max-w-2xl mx-auto animate-fade-up">
+        <div id="reveal-frame" class="ex-libris-frame rounded-2xl p-8 sm:p-12 text-center my-6 max-w-2xl mx-auto animate-fade-up">
           <div class="corner-flourish corner-tl"></div>
           <div class="corner-flourish corner-tr"></div>
           <div class="corner-flourish corner-bl"></div>
           <div class="corner-flourish corner-br"></div>
 
-          <div class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy">
-            ✠ Chancellery of Ordo Independens ✠
-          </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
-            Examining Your Sacramental Disposition
-          </h2>
+          <div id="reveal-stage">
+            <div class="text-xs font-bold uppercase tracking-[0.22em] text-burgundy">
+              ✠ Chancellery of Ordo Independens ✠
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-2">
+              Examining Your Sacramental Disposition
+            </h2>
+            <p id="loading-canon" class="text-xs font-bold uppercase tracking-widest text-goldink mt-2">
+              Examining Canon 3 of ${QUESTIONS.length}...
+            </p>
 
-          <div id="loading-radar-wrap" class="my-6">
-            ${renderRadarSVG({ scores: animFrames[0], id: "loading-radar", showValues: false })}
-          </div>
+            <div id="loading-radar-wrap" class="my-5">
+              ${renderRadarSVG({ scores: animFrames[0], id: "loading-radar", showValues: false })}
+            </div>
 
-          <p id="loading-line" aria-live="polite" class="font-serif italic text-2xl text-burgundy mt-3 min-h-[38px]">
-            ${LOADING_LINES[0]}
-          </p>
+            <p id="loading-line" aria-live="polite" class="font-serif italic text-2xl text-burgundy mt-3 min-h-[38px]">
+              ${LOADING_LINES[0]}
+            </p>
+          </div>
 
           <button type="button" data-action="skip-loading"
                   class="mt-6 px-5 py-2.5 rounded-lg bg-parchmentdeep hover:bg-goldsoft border border-borderwarm text-xs font-bold text-inkmuted hover:text-ink transition">
@@ -2227,28 +2415,64 @@
         </div>
       `;
 
-      clearInterval(loadingInterval);
       let step = 0;
       loadingInterval = setInterval(() => {
         step++;
         const lineEl = document.getElementById("loading-line");
+        const canonEl = document.getElementById("loading-canon");
         const wrapEl = document.getElementById("loading-radar-wrap");
         if (!lineEl || !wrapEl) {
-          clearInterval(loadingInterval);
+          clearRevealTimers();
           return;
         }
         if (step < LOADING_LINES.length) {
           lineEl.textContent = LOADING_LINES[step];
+          if (canonEl) {
+            const canonNum = Math.min(QUESTIONS.length, Math.round(((step + 1) / LOADING_LINES.length) * QUESTIONS.length));
+            canonEl.textContent = `Examining Canon ${canonNum} of ${QUESTIONS.length}...`;
+          }
           const frame = animFrames[step % animFrames.length];
           wrapEl.innerHTML = renderRadarSVG({ scores: frame, id: "loading-radar", showValues: false });
         } else {
-          finishLoadingImmediately();
+          // Step 2: Solemn Proclamation pause (~1.4s)
+          clearInterval(loadingInterval);
+          loadingInterval = null;
+          const stage = document.getElementById("reveal-stage");
+          if (stage && state.result) {
+            const { archetype, paradox } = state.result;
+            stage.innerHTML = `
+              <div class="py-4 sm:py-6 animate-fade-up">
+                <div class="wax-seal w-20 h-20 rounded-full flex items-center justify-center text-goldsoft font-display text-4xl font-bold mx-auto shadow-lg" aria-hidden="true">
+                  ✠
+                </div>
+                <div class="text-xs font-bold uppercase tracking-[0.24em] text-burgundy mt-6">
+                  ✠ Solemn Proclamation ✠
+                </div>
+                <p class="font-serif italic text-xl sm:text-2xl text-inkmuted mt-2">
+                  Your Sacramental Disposition is…
+                </p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink mt-3 leading-tight">
+                  ${escapeHtml(archetype.name)}
+                </h2>
+                ${paradox ? `
+                  <div class="inline-block mt-4 px-4 py-1.5 rounded-full bg-goldsoft border-2 border-gold text-xs font-bold uppercase tracking-wider text-burgundy">
+                    ❖ ${escapeHtml(paradox.title)}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+            proclamationTimeout = setTimeout(() => {
+              finishLoadingImmediately();
+            }, 1450);
+          } else {
+            finishLoadingImmediately();
+          }
         }
-      }, 450);
+      }, 420);
     }
 
     function finishLoadingImmediately() {
-      clearInterval(loadingInterval);
+      clearRevealTimers();
       state.view = "results";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2269,13 +2493,26 @@
                 ${s[ax.key]}%${friendVal !== null ? ` <span class="text-verdigris font-normal text-xs">(vs. ${escapeHtml(state.friend.name)}: ${friendVal}%)</span>` : ''}
               </span>
             </div>
-            <div class="w-full h-3.5 bg-parchmentdeep border border-borderwarm rounded-full overflow-hidden p-0.5">
-              <div class="h-full rounded-full transition-all duration-500" style="width:${s[ax.key]}%; background:${ax.color}"></div>
+            <div class="cyl-track w-full h-4">
+              <div class="cyl-fill" style="width:${s[ax.key]}%; --bar-color:${ax.color}"></div>
             </div>
             <p class="text-xs text-inkmuted mt-1">${escapeHtml(ax.summary)}</p>
           </div>
         `;
       }).join("");
+
+      // Pre-built social share intent URLs using prayer-bead summary
+      const fullShareText = buildShareSummaryText(false);
+      const compactShareText = buildShareSummaryText(true);
+      const livePageUrl = (window.location.protocol !== "file:" && window.location.origin !== "null")
+        ? (window.location.origin + window.location.pathname)
+        : "";
+      const waHref = `https://wa.me/?text=${encodeURIComponent(fullShareText)}`;
+      const fbHref = livePageUrl
+        ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(livePageUrl)}&quote=${encodeURIComponent(compactShareText)}`
+        : `https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(compactShareText)}`;
+      const xHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(compactShareText)}`;
+      const threadsHref = `https://www.threads.net/intent/post?text=${encodeURIComponent(fullShareText)}`;
 
       const shelfHtml = r.shelfThinkers.map(th => `
         <div class="bg-parchment/75 border border-borderwarm rounded-xl p-4 flex flex-col justify-between">
@@ -2360,21 +2597,70 @@
             </div>
           </section>
 
-          <!-- 2. CERTIFICATE EXPORT & SHARE BAR -->
-          <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button type="button" data-action="download-png"
-                    class="py-4 px-5 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base shadow-md transition flex items-center justify-center gap-2">
-              <span>↓</span>
-              <span>Download Certificate (PNG)</span>
-            </button>
-            <button type="button" data-action="share-result"
-                    class="py-4 px-5 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-base transition">
-              Share / Copy Summary
-            </button>
-            <button type="button" data-action="retake-quiz"
-                    class="py-4 px-5 rounded-xl bg-parchmentdeep hover:bg-vellum text-ink border border-borderwarm font-bold text-base transition">
-              Retake 18 Questions
-            </button>
+          <!-- 2. ONE-TAP SOCIAL SHARE STRIP & CERTIFICATE ACTIONS -->
+          <section class="missal-card rounded-2xl p-5 sm:p-6 space-y-5">
+            <div>
+              <div class="text-center text-xs font-bold uppercase tracking-[0.18em] text-goldink mb-3.5">
+                Share Your Sacramental Disposition
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" aria-label="Share your result on WhatsApp"
+                   class="group flex flex-col items-center gap-1.5 min-w-[58px]">
+                  <span class="w-12 h-12 rounded-full bg-parchment border-2 border-borderwarm group-hover:border-olive group-hover:bg-goldsoft text-olive flex items-center justify-center shadow-sm transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.28-1.39A9.92 9.92 0 1 0 12.04 2Zm5.8 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.05.91 2.2.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.12.08.71-.16 1.39Z"/></svg>
+                  </span>
+                  <span class="text-xs font-bold text-ink">WhatsApp</span>
+                </a>
+
+                <a href="${fbHref}" target="_blank" rel="noopener noreferrer" aria-label="Share your result on Facebook"
+                   class="group flex flex-col items-center gap-1.5 min-w-[58px]">
+                  <span class="w-12 h-12 rounded-full bg-parchment border-2 border-borderwarm group-hover:border-burgundy group-hover:bg-goldsoft text-burgundy flex items-center justify-center shadow-sm transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.87.24-1.46 1.5-1.46h1.6V4.15c-.28-.04-1.23-.15-2.34-.15-2.31 0-3.9 1.41-3.9 4v2.2H7.8v3h2.56V21h3.14Z"/></svg>
+                  </span>
+                  <span class="text-xs font-bold text-ink">Facebook</span>
+                </a>
+
+                <a href="${xHref}" target="_blank" rel="noopener noreferrer" aria-label="Share your result on X"
+                   class="group flex flex-col items-center gap-1.5 min-w-[58px]">
+                  <span class="w-12 h-12 rounded-full bg-parchment border-2 border-borderwarm group-hover:border-ink group-hover:bg-goldsoft text-ink flex items-center justify-center shadow-sm transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </span>
+                  <span class="text-xs font-bold text-ink">X</span>
+                </a>
+
+                <a href="${threadsHref}" target="_blank" rel="noopener noreferrer" aria-label="Share your result on Threads"
+                   class="group flex flex-col items-center gap-1.5 min-w-[58px]">
+                  <span class="w-12 h-12 rounded-full bg-parchment border-2 border-borderwarm group-hover:border-tyrian group-hover:bg-goldsoft text-tyrian flex items-center justify-center shadow-sm transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-7 7c4.5 0 7-2.2 7-6.2 0-3.2-2-5.3-5.2-5.3-2.5 0-4.3 1.5-4.3 3.7 0 1.8 1.2 3.1 3 3.1 1.6 0 2.7-.9 2.9-2.4"/><path d="M15.4 10.6c-.2 2.4.7 3.7 2.1 3.7"/></svg>
+                  </span>
+                  <span class="text-xs font-bold text-ink">Threads</span>
+                </a>
+
+                <button type="button" data-action="copy-summary" aria-label="Copy prayer-bead summary to clipboard"
+                        class="group flex flex-col items-center gap-1.5 min-w-[58px]">
+                  <span class="w-12 h-12 rounded-full bg-parchment border-2 border-borderwarm group-hover:border-gold group-hover:bg-goldsoft text-goldink flex items-center justify-center shadow-sm transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </span>
+                  <span class="text-xs font-bold text-ink">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-borderwarm grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" data-action="download-png"
+                      class="py-3.5 px-5 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+                <span>↓</span>
+                <span>Download PNG</span>
+              </button>
+              <button type="button" data-action="share-result"
+                      class="py-3.5 px-5 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-base transition">
+                Share Certificate
+              </button>
+              <button type="button" data-action="retake-quiz"
+                      class="py-3.5 px-5 rounded-xl bg-parchmentdeep hover:bg-vellum text-ink border border-borderwarm font-bold text-base transition">
+                Retake 18 Questions
+              </button>
+            </div>
           </section>
 
           <!-- 3. YOUR DISPOSITION, PARADOX CALLOUT, JURISDICTIONS, ROOTS & 5-AXIS BREAKDOWN -->
@@ -2485,12 +2771,28 @@
     }
 
     function selectAxisPreview(axisKey) {
-      state.activeAxisPreview = axisKey;
+      const prevBtn = document.querySelector(`[data-axis-preview="${axisKey}"]`);
+      const prevTop = prevBtn ? prevBtn.getBoundingClientRect().top : null;
+
+      state.activeAxisPreview = (state.activeAxisPreview === axisKey) ? null : axisKey;
+      stopLandingRadarCycle();
+
       const explorer = document.getElementById("landing-axis-explorer");
       if (explorer) {
         explorer.innerHTML = renderLandingAxisExplorerInner();
+        if (prevTop !== null) {
+          const nextBtn = explorer.querySelector(`[data-axis-preview="${axisKey}"]`);
+          if (nextBtn) {
+            const delta = nextBtn.getBoundingClientRect().top - prevTop;
+            if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: "instant" });
+          }
+        }
       } else {
         render();
+      }
+
+      if (state.view === "landing" && state.activeAxisPreview === null) {
+        startLandingRadarCycle();
       }
     }
 
@@ -2547,14 +2849,14 @@
     }
 
     function goHome() {
-      clearInterval(loadingInterval);
+      clearRevealTimers();
       state.view = "landing";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function startFreshQuiz() {
-      clearInterval(loadingInterval);
+      clearRevealTimers();
       initQuizSession();
       state.view = "quiz";
       render();
@@ -2562,7 +2864,7 @@
     }
 
     function resumeSavedQuiz() {
-      clearInterval(loadingInterval);
+      clearRevealTimers();
       if (state.shuffledOptions.length !== QUESTIONS.length) {
         initQuizSession();
       }
@@ -2651,8 +2953,8 @@
       const barsHtml = AXES.map(ax => `
         <div class="flex items-center gap-3 text-xs font-bold">
           <span class="w-28 shrink-0" style="color:${ax.color}">${escapeHtml(ax.short)}</span>
-          <div class="flex-1 h-2.5 bg-parchmentdeep border border-borderwarm rounded-full overflow-hidden">
-            <div class="h-full rounded-full" style="width:${a.target[ax.key]}%; background:${ax.color}"></div>
+          <div class="cyl-track flex-1 h-3">
+            <div class="cyl-fill" style="width:${a.target[ax.key]}%; --bar-color:${ax.color}"></div>
           </div>
           <span class="w-9 text-right text-ink">${a.target[ax.key]}%</span>
         </div>
@@ -2717,20 +3019,54 @@
       document.body.removeChild(ta);
     }
 
-    function copyShareableResult() {
-      if (!state.result) return;
+    function formatBeadBar(pct) {
+      const filled = Math.max(0, Math.min(5, Math.round(pct / 20)));
+      return "●".repeat(filled) + "○".repeat(5 - filled);
+    }
+
+    function buildShareSummaryText(compact = false) {
+      if (!state.result) return "";
       const { scores: s, archetype, primaryThinker, shelfThinkers, paradox } = state.result;
+      const liveUrl = (window.location.protocol !== "file:" && window.location.origin !== "null")
+        ? (window.location.origin + window.location.pathname)
+        : "";
+
+      const beadLines = [
+        `Traditionalist  ${formatBeadBar(s.t)} ${s.t}%`,
+        `Progressive     ${formatBeadBar(s.p)} ${s.p}%`,
+        `Esoteric        ${formatBeadBar(s.e)} ${s.e}%`,
+        `Liturgical Pomp ${formatBeadBar(s.l)} ${s.l}%`,
+        `Convergent      ${formatBeadBar(s.c)} ${s.c}%`
+      ];
+
+      if (compact) {
+        const lines = [
+          `✠ Independens: ${archetype.name}${paradox ? ` (${paradox.title})` : ""}`,
+          ...beadLines,
+          `Ecclesial Match: ${primaryThinker.name}`
+        ];
+        if (liveUrl) lines.push(liveUrl);
+        return lines.join("\n");
+      }
+
       const lines = [
         `✠ INDEPENDENS — Independent Catholic & ISM Spectrum`,
         `Disposition: ${archetype.name}${paradox ? ` (${paradox.title})` : ""}`,
         `“${archetype.motto}”`,
-        `Traditionalist: ${s.t}% | Progressive: ${s.p}% | Esoteric: ${s.e}% | Liturgical Pomp: ${s.l}% | Convergent: ${s.c}%`,
-        `Primary Historical Ecclesial Match: ${primaryThinker.name}`,
+        ``,
+        ...beadLines,
+        ``,
+        `Primary Ecclesial Match: ${primaryThinker.name}`,
         `Reading Shelf: ${shelfThinkers.map(t => t.name).join(", ")}`,
-        `Example Jurisdictions & Streams: ${archetype.examples}`,
-        `Signature Liturgy: ${archetype.liturgy}`
-      ].join("\n");
-      copyTextToClipboard(lines, "Shareable summary copied!");
+        `Example Streams: ${archetype.examples}`
+      ];
+      if (liveUrl) lines.push(``, `Take the test: ${liveUrl}`);
+      return lines.join("\n");
+    }
+
+    function copyShareableResult() {
+      if (!state.result) return;
+      copyTextToClipboard(buildShareSummaryText(false), "Prayer-bead summary copied!");
     }
 
     function copyCompareLink() {
@@ -2809,6 +3145,7 @@
         else if (act === "toggle-text-size") toggleTextSize();
         else if (act === "download-png") downloadCertificatePNG();
         else if (act === "share-result") shareNativeCertificate();
+        else if (act === "copy-summary") copyShareableResult();
         else if (act === "copy-compare") copyCompareLink();
         else if (act === "close-modal") closeModal();
       }
