@@ -2049,10 +2049,16 @@
               <span class="block text-sm text-ink mt-1.5 leading-snug">${escapeHtml(ax.summary)}</span>
             </button>
             ${isOpen ? `
-              <div id="axis-dropdown-${ax.key}" class="px-4 py-3.5 bg-vellum border-t border-gold/40">
+              <div id="axis-dropdown-${ax.key}" class="px-4 py-3.5 bg-vellum border-t border-gold/40 space-y-3">
                 <p class="text-sm text-ink leading-relaxed">
                   ${escapeHtml(ax.detail)}
                 </p>
+                <div class="lg:hidden bg-parchment/80 border border-borderwarm rounded-xl p-3">
+                  ${renderRadarSVG({ scores: previewProfiles[ax.key], id: `axis-mobile-radar-${ax.key}` })}
+                  <p class="text-center text-xs font-bold text-inkmuted mt-1">
+                    Sample spider profile emphasizing ${escapeHtml(ax.label)}
+                  </p>
+                </div>
               </div>
             ` : ''}
           </div>
