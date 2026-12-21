@@ -1146,16 +1146,25 @@
 
       earned.c += crossStreamDualPicks * 0.55;
 
-      // Calibrated so a consistent unstarred lane reaches 95%–100%, while ★ breaks ties & emphasizes dual-picks
+      // Track how many questions were actually answered
+      const answeredCount = Object.values(state.answers)
+        .filter(a => a && a.selected && a.selected.length > 0).length || 1;
+
+      // avgMult is 1.0 for single unstarred picks, up to ~3.0 for 2 picks + ★
+      const avgMult = totalWeight / answeredCount;
+
+      // Scale denominator up gently when user picks 2 options / uses ★
+      const scaleFactor = 0.88 + (avgMult - 1) * 0.42;
+
       const scores = {};
       Object.keys(earned).forEach(k => {
-        const naturalFull = (singlePickMax[k] || 1) * 0.88;
+        const naturalFull = (singlePickMax[k] || 1) * scaleFactor;
         const norm = earned[k] / naturalFull;
         let pct;
-        if (norm <= 0.94) {
+        if (norm <= 0.92) {
           pct = Math.round(norm * 100);
         } else {
-          pct = Math.round(94 + 6 * Math.min(1, (norm - 0.94) / 0.28));
+          pct = Math.round(92 + 8 * Math.min(1, (norm - 0.92) / 0.35));
         }
         scores[k] = clamp(pct, 5, 100);
       });
@@ -1424,11 +1433,11 @@
 
       ctx.fillStyle = "#6B1D2A";
       ctx.font = "italic 600 30px 'Cormorant Garamond', Georgia, serif";
-      wrapCanvasCenter(ctx, `“${archetype.motto}”`, W / 2, afterTitleY + 38, W - 200, 36);
+      const afterMottoY = wrapCanvasCenter(ctx, `“${archetype.motto}”`, W / 2, afterTitleY + 38, W - 200, 36);
 
       const cx = W / 2;
-      const cy = 618;
-      const radius = 192;
+      const radius = 174;
+      const cy = Math.max(645, afterMottoY + radius + 92);
       const count = AXES.length;
       const angleFor = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / count;
       const ptAt = (i, pct) => ({
