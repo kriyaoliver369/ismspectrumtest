@@ -253,7 +253,7 @@
         Inspired by classic theological spectrum tests; built independently for the ISM.
       </p>
       <p class="text-xs text-inkmuted">
-        16 Additive Multi-Select Questions &bull; 5-Axis Parchment Radar &bull; 17 Global Dispositions &bull; Zero Backend Tracking
+        18 Additive Multi-Select Questions &bull; 5-Axis Parchment Radar &bull; 17 Global Dispositions &bull; Zero Backend Tracking
       </p>
     </div>
   </footer>
@@ -680,8 +680,8 @@
     ];
 
     // =========================================================================
-    // 4. 16 STREAMLINED QUESTIONS × 5 PUNCHY OPTIONS (POSITIVE-ONLY WEIGHTS)
-    // Each option contributes ONLY positive weights (1–4) to relevant axes.
+    // 4. 18 STREAMLINED QUESTIONS × 5 PUNCHY OPTIONS (90 OPTIONS, POSITIVE-ONLY)
+    // Liturgical Pomp (l) is cleanly decoupled from Traditionalist Doctrine (t).
     // =========================================================================
     const MAX_SELECTIONS = 2;
 
@@ -691,11 +691,11 @@
         topic: "Sunday Liturgy",
         prompt: "What does your ideal Sunday liturgy look and feel like?",
         options: [
-          { text: "Solemn High Mass: Gregorian chant, six beeswax candles, and thick clouds of frankincense.", weights: { l: 4, t: 3 }, motif: "tridentine" },
-          { text: "An Eastern or Syriac Divine Liturgy alive with icons, chanted litanies, and mystery.", weights: { l: 4, e: 3, t: 2 }, motif: "syriac_eastern" },
-          { text: "A vibrant vernacular parish Mass rooted in local culture and solidarity with working people.", weights: { p: 3, l: 2, t: 2, c: 2 }, motif: "national_ifi" },
-          { text: "A radiant Liberal-Catholic or Gnostic Eucharist tuned to inner light and angelic harmony.", weights: { e: 4, l: 3 }, motif: "theosophical" },
-          { text: "A linen cloth on a kitchen table, a stole over everyday clothes, and fresh coffee nearby.", weights: { p: 3, c: 2 }, motif: "house_church" }
+          { text: "Solemn High Mass: Gregorian chant, six beeswax candles, and thick clouds of frankincense.", weights: { l: 4 }, motif: "tridentine" },
+          { text: "An Eastern or Syriac Divine Liturgy alive with icons, chanted litanies, and mystery.", weights: { l: 4, e: 2 }, motif: "syriac_eastern" },
+          { text: "A vibrant vernacular parish Mass rooted in local culture and solidarity with working people.", weights: { p: 3, l: 2, c: 2 }, motif: "national_ifi" },
+          { text: "A radiant Liberal-Catholic or Gnostic Eucharist tuned to inner light and angelic harmony.", weights: { l: 3, e: 3 }, motif: "theosophical" },
+          { text: "A linen cloth on a kitchen table, a stole over everyday clothes, and fresh coffee nearby.", weights: { p: 2, c: 2 }, motif: "house_church" }
         ]
       },
       {
@@ -703,9 +703,9 @@
         topic: "The Eucharist",
         prompt: "What happens at the altar during the Eucharist?",
         options: [
-          { text: "Christ becomes truly and substantially present—Body, Blood, Soul, and Divinity.", weights: { t: 4, l: 2 }, motif: "tridentine" },
-          { text: "Through the Spirit's epiclesis, bread, wine, and worshippers are transfigured toward divine life.", weights: { t: 3, e: 3, l: 2 }, motif: "syriac_eastern" },
-          { text: "A luminous outpouring of spiritual energy and Christ-consciousness blesses the neighborhood.", weights: { e: 4, l: 2 }, motif: "theosophical" },
+          { text: "Christ becomes truly and substantially present—Body, Blood, Soul, and Divinity.", weights: { t: 4 }, motif: "tridentine" },
+          { text: "Through the Spirit's epiclesis, bread, wine, and worshippers are transfigured toward divine life.", weights: { t: 3, e: 3 }, motif: "syriac_eastern" },
+          { text: "A luminous outpouring of spiritual energy and Christ-consciousness blesses the neighborhood.", weights: { e: 4 }, motif: "theosophical" },
           { text: "An open-rail meal of radical welcome where everyone belongs without doctrinal gatekeeping.", weights: { p: 4, c: 2 }, motif: "affirming" },
           { text: "Transformative sacred poetry and shared table fellowship—meaningful without medieval metaphysics.", weights: { p: 3, c: 3 }, motif: "critical_scholar" }
         ]
@@ -715,10 +715,10 @@
         topic: "Apostolic Succession",
         prompt: "How do you view Apostolic Succession and episcopal lineages?",
         options: [
-          { text: "Essential: strict form, matter, and intent traced cleanly through Utrecht or Old Roman lines.", weights: { t: 4, l: 2 }, motif: "utrecht" },
-          { text: "A living mystical link—especially honoring the pre-1912 Malankara-Syriac and Eastern heritage.", weights: { t: 3, e: 3, l: 2 }, motif: "syriac_eastern" },
+          { text: "Essential: strict form, matter, and intent traced cleanly through Utrecht or Old Roman lines.", weights: { t: 4 }, motif: "utrecht" },
+          { text: "A living mystical link—especially honoring the pre-1912 Malankara-Syriac and Eastern heritage.", weights: { t: 3, e: 3 }, motif: "syriac_eastern" },
           { text: "A pastoral gift meant to free the sacraments for ordinary people, as Duarte Costa and Hodur showed.", weights: { p: 3, t: 2, c: 2 }, motif: "brazilian_icab" },
-          { text: "A tapestry best woven together—multiple valid lines united in generous concordats.", weights: { c: 4, t: 2, l: 2 }, motif: "lineage_bridge" },
+          { text: "A tapestry best woven together—multiple valid lines united in generous concordats.", weights: { c: 4, t: 2 }, motif: "lineage_bridge" },
           { text: "An outer symbol of an inner anointing; the Spirit is never trapped in framed parchment.", weights: { e: 3, p: 2, c: 2 }, motif: "new_thought" }
         ]
       },
@@ -727,7 +727,7 @@
         topic: "Why Independent?",
         prompt: "What is the strongest reason for Independent Catholicism to exist?",
         options: [
-          { text: "Guarding classic pre-conciliar Catholic doctrine and liturgy free from modern compromises.", weights: { t: 4, l: 3 }, motif: "tridentine" },
+          { text: "Guarding classic pre-conciliar Catholic doctrine and canons free from modern compromises.", weights: { t: 4 }, motif: "tridentine" },
           { text: "Democratic parish synods, married pastors, and national autonomy free of foreign empire.", weights: { t: 3, p: 2, c: 2 }, motif: "synodal_pncc" },
           { text: "Welcoming women, LGBTQ+ clergy, and everyone excluded by institutional gatekeepers.", weights: { p: 4, c: 2 }, motif: "affirming" },
           { text: "Creating a free sanctuary for Gnostic, Theosophical, and mystical Christianity without heresy trials.", weights: { e: 4, c: 2 }, motif: "gnostic" },
@@ -739,7 +739,7 @@
         topic: "Holy Orders & Ministry",
         prompt: "Who belongs at the altar as deacon, priest, or bishop?",
         options: [
-          { text: "Men formed in classic seminary rigor, preserving historic Western Catholic custom.", weights: { t: 4, l: 2 }, motif: "tridentine" },
+          { text: "Men formed in classic seminary rigor, preserving historic Western Catholic custom.", weights: { t: 4 }, motif: "tridentine" },
           { text: "Married and celibate men called by synodal parishes, in classic Scranton and Eastern fashion.", weights: { t: 4 }, motif: "synodal_pncc" },
           { text: "Called people of every gender and LGBTQ+ identity, within recognizable Catholic order.", weights: { p: 4, t: 1, c: 2 }, motif: "affirming" },
           { text: "The soul transcends gender; anyone inwardly awakened and mystically prepared may serve.", weights: { p: 3, e: 4, c: 2 }, motif: "prog_mystic" },
@@ -764,7 +764,7 @@
         prompt: "Which spiritual landscape feels closest to your soul?",
         options: [
           { text: "Sober European Old Catholicism (Utrecht): scholarly, conciliar, and ecumenically engaged.", weights: { t: 3, p: 2, c: 3 }, motif: "utrecht" },
-          { text: "The Antiochian, Syriac, and Byzantine East: icons, incense, and apophatic wonder.", weights: { t: 3, e: 3, l: 3 }, motif: "syriac_eastern" },
+          { text: "The Antiochian, Syriac, and Byzantine East: icons, incense, and apophatic wonder.", weights: { t: 2, e: 3, l: 3 }, motif: "syriac_eastern" },
           { text: "Inculturated peoples' Catholicism (Manila to Rio): public fiestas, courage, and social solidarity.", weights: { p: 4, l: 2, c: 2 }, motif: "national_ifi" },
           { text: "Ancient Celtic and Sarum uses: chanted psalms, local saints, holy wells, and wild creation.", weights: { e: 3, t: 2, l: 2, c: 3 }, motif: "celtic" },
           { text: "A progressive-mystical sanctuary where Liberal-Catholic ritual meets inclusive modern seekers.", weights: { p: 3, e: 4, l: 2, c: 3 }, motif: "prog_mystic" }
@@ -775,10 +775,10 @@
         topic: "Vestments & Aesthetics",
         prompt: "What belongs on the priest and around the altar?",
         options: [
-          { text: "The full classical kit: lace alb, maniple, Roman or Gothic chasuble, and biretta.", weights: { l: 4, t: 3 }, motif: "tridentine" },
-          { text: "Brocade Eastern vestments or solemn cope, hand-written icons, and hanging oil lamps.", weights: { l: 4, e: 2, t: 2 }, motif: "syriac_eastern" },
-          { text: "Symbolic Liberal-Catholic colors, sacred geometry, and stately ceremonial choreography.", weights: { l: 4, e: 3 }, motif: "theosophical" },
-          { text: "A clean linen alb and woven stole that keeps attention on the gathered congregation.", weights: { p: 2, t: 2, c: 2 }, motif: "reformed" },
+          { text: "The full classical kit: lace alb, maniple, Roman or Gothic chasuble, and biretta.", weights: { l: 4 }, motif: "tridentine" },
+          { text: "Brocade Eastern vestments or solemn cope, hand-written icons, and hanging oil lamps.", weights: { l: 4, e: 2 }, motif: "syriac_eastern" },
+          { text: "Symbolic Liberal-Catholic colors, sacred geometry, and stately ceremonial choreography.", weights: { l: 4, e: 2 }, motif: "theosophical" },
+          { text: "A clean linen alb and woven stole that keeps attention on the gathered congregation.", weights: { c: 2 }, motif: "reformed" },
           { text: "A quiet wooden home altar with a single beeswax candle—or a stole carried in a pocket.", weights: { e: 2 }, motif: "solitary" }
         ]
       },
@@ -787,9 +787,9 @@
         topic: "Confession & Healing",
         prompt: "How should the Church approach sin, confession, and healing?",
         options: [
-          { text: "Regular private confession to a priest as a vital sacrament of mercy and discipline.", weights: { t: 4, l: 2 }, motif: "tridentine" },
+          { text: "Regular private confession to a priest as a vital sacrament of mercy and discipline.", weights: { t: 4 }, motif: "tridentine" },
           { text: "General parish absolution during Mass, with private confession available whenever desired.", weights: { t: 3, p: 2 }, motif: "synodal_pncc" },
-          { text: "Like an Eastern soul-hospital: Holy Unction and gentle spiritual medicine rather than courtroom law.", weights: { t: 2, e: 3, l: 2, c: 2 }, motif: "syriac_eastern" },
+          { text: "Like an Eastern soul-hospital: Holy Unction and gentle spiritual medicine rather than courtroom law.", weights: { t: 2, e: 3, c: 2 }, motif: "syriac_eastern" },
           { text: "Affirmative prayer and spiritual mind treatment—releasing fear to align with original blessing.", weights: { e: 4, p: 2, c: 2 }, motif: "new_thought" },
           { text: "Truth-telling, healing religious trauma, and making concrete amends where harm was done.", weights: { p: 4, c: 2 }, motif: "affirming" }
         ]
@@ -814,7 +814,7 @@
           { text: "Standing visibly with laborers, migrants, and movements for national and human dignity.", weights: { p: 4, t: 1, c: 2 }, motif: "national_ifi" },
           { text: "Defending poor families directly in the spirit of Dom Carlos Duarte Costa's street-level mercy.", weights: { p: 4, t: 2 }, motif: "brazilian_icab" },
           { text: "Championing marriage equality, trans and queer dignity, and fully inclusive ministry.", weights: { p: 4, c: 2 }, motif: "affirming" },
-          { text: "Bearing witness to classic Christian moral teaching and sacred reverence in a secular age.", weights: { t: 4, l: 2 }, motif: "tridentine" },
+          { text: "Bearing witness to classic Christian moral teaching and timeless natural law in a secular age.", weights: { t: 4 }, motif: "tridentine" },
           { text: "Radiating peace, conscious meditation, and spiritual healing into human collective life.", weights: { e: 4, p: 2, c: 2 }, motif: "prog_mystic" }
         ]
       },
@@ -823,10 +823,10 @@
         topic: "Sacred Sound",
         prompt: "What music lifts your heart highest in prayer?",
         options: [
-          { text: "Pipe organ, Latin polyphony, and ancient Gregorian plainchant.", weights: { l: 4, t: 3 }, motif: "tridentine" },
-          { text: "Byzantine, Syriac, or Slavic chant resonating over a deep vocal drone.", weights: { l: 4, e: 3, t: 2 }, motif: "syriac_eastern" },
+          { text: "Pipe organ, Latin polyphony, and ancient Gregorian plainchant.", weights: { l: 4 }, motif: "tridentine" },
+          { text: "Byzantine, Syriac, or Slavic chant resonating over a deep vocal drone.", weights: { l: 4, e: 2 }, motif: "syriac_eastern" },
           { text: "Four-part Reformation and Wesleyan hymns sung heartily by the whole congregation.", weights: { t: 2, c: 3 }, motif: "reformed" },
-          { text: "Inculturated folk Mass settings, Taizé refrains, and songs of global liberation.", weights: { p: 4, c: 3 }, motif: "national_ifi" },
+          { text: "Inculturated folk Mass settings, Taizé refrains, and songs of global liberation.", weights: { p: 4, l: 1, c: 3 }, motif: "national_ifi" },
           { text: "Celtic harp, contemplative modes, singing bowls, or long stretches of sacred silence.", weights: { e: 4, c: 2 }, motif: "celtic" }
         ]
       },
@@ -835,8 +835,8 @@
         topic: "Weekday Prayer",
         prompt: "What anchors your personal prayer during the week?",
         options: [
-          { text: "Praying the Breviary, Rosary, or classic devotions with ribbons marking the liturgical year.", weights: { t: 4, l: 3 }, motif: "tridentine" },
-          { text: "The Jesus Prayer on a knotted prayer rope before an icon corner and oil lamp.", weights: { e: 3, t: 3, l: 2 }, motif: "syriac_eastern" },
+          { text: "Praying the traditional Breviary, Daily Office, or classic rule of Christian discipline.", weights: { t: 4 }, motif: "tridentine" },
+          { text: "The Jesus Prayer on a knotted prayer rope in quiet Eastern recollection.", weights: { e: 3, t: 3 }, motif: "syriac_eastern" },
           { text: "Silent Unity / affirmative prayer and contemplative alignment with indwelling Spirit.", weights: { e: 4, p: 2 }, motif: "new_thought" },
           { text: "Critical biblical study, honest questioning, and journaling over morning coffee.", weights: { p: 3, c: 3 }, motif: "critical_scholar" },
           { text: "Quietly chanting Compline by one candle in my home oratory, far from online noise.", weights: { e: 3, t: 2 }, motif: "solitary" }
@@ -859,10 +859,10 @@
         topic: "Bishops & Miters",
         prompt: "Be honest: what are bishops at their best in the ISM?",
         options: [
-          { text: "Guardians of valid sacraments, apostolic doctrine, and reverent liturgical order.", weights: { t: 4, l: 3 }, motif: "tridentine" },
+          { text: "Guardians of valid sacraments, apostolic doctrine, and historic canonical order.", weights: { t: 4 }, motif: "tridentine" },
           { text: "Elected synodal servants accountable to lay and clergy delegates—never tiny popes.", weights: { t: 2, p: 3, c: 2 }, motif: "utrecht" },
           { text: "Prophetic advocates for the poor and excluded, like Duarte Costa and Aglipay.", weights: { p: 4, t: 2 }, motif: "brazilian_icab" },
-          { text: "Consecrated channels of mystical blessing, initiatic beauty, and spiritual radiance.", weights: { e: 4, l: 3 }, motif: "theosophical" },
+          { text: "Consecrated channels of mystical blessing, initiatic wisdom, and spiritual radiance.", weights: { e: 4 }, motif: "theosophical" },
           { text: "Humble bridge-builders who sign concordats—and laugh when miters outnumber pews.", weights: { c: 4, p: 2 }, motif: "lineage_bridge" }
         ]
       },
@@ -871,11 +871,35 @@
         topic: "Your Reading Stack",
         prompt: "Whose books sit closest to your favorite chair?",
         options: [
-          { text: "St. Thomas Aquinas, St. Ignatius of Antioch, and a well-worn traditional Missal.", weights: { t: 4, l: 3 }, motif: "tridentine" },
-          { text: "Aglipay, Francis Hodur, Duarte Costa, Luther, or Wesley—reformers for the people.", weights: { t: 2, p: 3, c: 3 }, motif: "reformed" },
-          { text: "St. Gregory of Nyssa, Alvares, Ofiesh, Vilatte, and treasures of the Christian East.", weights: { t: 3, e: 3, l: 2, c: 2 }, motif: "syriac_eastern" },
+          { text: "St. Thomas Aquinas, St. Ignatius of Antioch, and classic patristic dogmatics.", weights: { t: 4 }, motif: "tridentine" },
+          { text: "Aglipay, Francis Hodur, Duarte Costa, Luther, or Wesley—reformers for the people.", weights: { t: 3, p: 2, c: 3 }, motif: "reformed" },
+          { text: "St. Gregory of Nyssa, Alvares, Ofiesh, Vilatte, and treasures of the Christian East.", weights: { t: 3, e: 3, c: 2 }, motif: "syriac_eastern" },
           { text: "John Shelby Spong, Marcus Borg, Bart Ehrman, and the Jesus Seminar.", weights: { p: 4, c: 3 }, motif: "critical_scholar" },
           { text: "Wedgwood, Spruit, Stephan Hoeller, Swedenborg, Myrtle Fillmore, or Ernest Holmes.", weights: { e: 4, c: 3 }, motif: "gnostic" }
+        ]
+      },
+      {
+        id: 17,
+        topic: "Salvation & Human Destiny",
+        prompt: "At the deepest level, what is salvation?",
+        options: [
+          { text: "Grace received through faith, Christ's redemptive sacrifice, and the sacraments of the Church.", weights: { t: 4 }, motif: "tridentine" },
+          { text: "Theosis: growing by grace into divine union—with Gregory of Nyssa's hope that Love restores all.", weights: { e: 3, t: 3, c: 2 }, motif: "syriac_eastern" },
+          { text: "Liberation from oppression, healing broken systems, and building God's beloved community now.", weights: { p: 4, c: 2 }, motif: "national_ifi" },
+          { text: "Justification by grace alone through trust in Christ, bearing fruit in joyful neighbor-service.", weights: { t: 3, c: 3 }, motif: "reformed" },
+          { text: "Gnosis and awakening—remembering our divine origin and realizing the indwelling Christ within.", weights: { e: 4, p: 2 }, motif: "new_thought" }
+        ]
+      },
+      {
+        id: 18,
+        topic: "Mary, Saints & Ancestors",
+        prompt: "What place do Mary and the Saints hold in your spiritual life?",
+        options: [
+          { text: "Classic Marian devotion, relics, processions, and traditional litanies of the saints.", weights: { t: 2, l: 3 }, motif: "tridentine" },
+          { text: "Venerating the Theotokos and the cloud of witnesses through sacred icons as windows into heaven.", weights: { t: 2, e: 3, l: 3 }, motif: "syriac_eastern" },
+          { text: "Honoring Mary alongside national martyrs, social prophets, and beloved ancestors of the people.", weights: { p: 4, c: 3, l: 2 }, motif: "national_ifi" },
+          { text: "Seeing Mary and the saints as archetypes of Divine Sophia and radiant inner wisdom.", weights: { e: 4, l: 2 }, motif: "gnostic" },
+          { text: "Respecting them as inspiring historical companions while directing prayer straight to God.", weights: { t: 2, p: 2, c: 3 }, motif: "reformed" }
         ]
       }
     ];
@@ -883,7 +907,7 @@
     // =========================================================================
     // 5. STATE, SESSION STORAGE PERSISTENCE & URL COMPARE PARSER
     // =========================================================================
-    const SESSION_KEY = "independens_quiz_session_v2";
+    const SESSION_KEY = "independens_quiz_session_v3";
 
     let state = {
       view: "landing", // landing | quiz | loading | results
@@ -1000,15 +1024,83 @@
     }
 
     // =========================================================================
-    // 6. POSITIVE-ONLY ADDITIVE SCORING & ECCLESIAL MATCH ENGINE
-    // Allows genuine ISM hybrids (e.g., 90% Traditionalist AND 88% Progressive)
+    // 6. POSITIVE-ONLY ADDITIVE SCORING, PER-MOTIF FAIRNESS & PARADOX DETECTOR
     // =========================================================================
+    const MOTIF_STREAM_FAMILY = {
+      tridentine: "trad_west",
+      synodal_pncc: "trad_west",
+      utrecht: "old_catholic",
+      lineage_bridge: "old_catholic",
+      syriac_eastern: "eastern",
+      national_ifi: "peoples_liberation",
+      brazilian_icab: "peoples_liberation",
+      affirming: "progressive_critical",
+      critical_scholar: "progressive_critical",
+      theosophical: "esoteric_mystic",
+      gnostic: "esoteric_mystic",
+      new_thought: "esoteric_mystic",
+      prog_mystic: "esoteric_mystic",
+      celtic: "pastoral_contemplative",
+      house_church: "pastoral_contemplative",
+      solitary: "solitary_oratory",
+      reformed: "reformed_evangelical"
+    };
+
+    // Precompute how many questions each motif actually appears in
+    const MOTIF_APPEARANCES = (() => {
+      const counts = {};
+      QUESTIONS.forEach(q => {
+        const seenInQ = new Set();
+        q.options.forEach(o => {
+          if (o.motif && !seenInQ.has(o.motif)) {
+            seenInQ.add(o.motif);
+            counts[o.motif] = (counts[o.motif] || 0) + 1;
+          }
+        });
+      });
+      return counts;
+    })();
+
+    function detectHybridParadox(s) {
+      if (s.l >= 70 && s.p >= 70 && s.t <= 45) {
+        return {
+          title: "Smells & Bells Progressive",
+          desc: "You cherish the ancient theatrical majesty of the altar—incense, chant, and high ceremonial—without rigid dogmatic gatekeeping."
+        };
+      }
+      if (s.l <= 35 && s.t >= 70) {
+        return {
+          title: "Plain-Altar Orthodox",
+          desc: "Firm on apostolic faith, historic doctrine, and valid orders, with zero interest in lace, smoke, or ceremonial pomp."
+        };
+      }
+      if (s.e >= 70 && s.l <= 35) {
+        return {
+          title: "Minimalist Mystic",
+          desc: "Deeply drawn to gnosis, healing prayer, or quiet contemplation, preferring a single lit candle over grand cathedral ritual."
+        };
+      }
+      if (s.t >= 70 && s.p >= 70) {
+        return {
+          title: "Radical Orthodox Hybrid",
+          desc: "You hold deep traditional sacramental and doctrinal roots alongside fierce pastoral inclusion and social openness."
+        };
+      }
+      if (s.t >= 70 && s.e >= 70) {
+        return {
+          title: "Mystical Traditionalist",
+          desc: "You unite strict patristic or apostolic fidelity with deep contemplative, apophatic, or esoteric wonder."
+        };
+      }
+      return null;
+    }
+
     function computeResults() {
       const earned = { t: 0, p: 0, e: 0, l: 0, c: 0 };
       const singlePickMax = { t: 0, p: 0, e: 0, l: 0, c: 0 };
       const motifCounts = {};
       let totalWeight = 0;
-      let dualPickQuestions = 0;
+      let crossStreamDualPicks = 0;
 
       QUESTIONS.forEach((q, qIdx) => {
         Object.keys(singlePickMax).forEach(k => {
@@ -1018,7 +1110,19 @@
 
         const ans = state.answers[qIdx];
         if (!ans || !ans.selected || ans.selected.length === 0) return;
-        if (ans.selected.length >= 2) dualPickQuestions++;
+
+        // Only boost Convergent (c) when the two selected options come from distinct motifs AND stream families
+        if (ans.selected.length === 2) {
+          const optA = q.options[ans.selected[0]];
+          const optB = q.options[ans.selected[1]];
+          if (optA && optB && optA.motif !== optB.motif) {
+            const famA = MOTIF_STREAM_FAMILY[optA.motif] || optA.motif;
+            const famB = MOTIF_STREAM_FAMILY[optB.motif] || optB.motif;
+            if (famA !== famB) {
+              crossStreamDualPicks++;
+            }
+          }
+        }
 
         ans.selected.forEach(optIdx => {
           const opt = q.options[optIdx];
@@ -1037,40 +1141,42 @@
       });
 
       if (totalWeight === 0) {
-        return buildResultObject({ t: 50, p: 50, e: 50, l: 50, c: 50 }, {}, 16);
+        return buildResultObject({ t: 50, p: 50, e: 50, l: 50, c: 50 }, {});
       }
 
-      // Subtle convergence boost when user frequently pairs two distinct streams
-      earned.c += dualPickQuestions * 0.45;
+      earned.c += crossStreamDualPicks * 0.55;
 
+      // Calibrated so a consistent unstarred lane reaches 95%–100%, while ★ breaks ties & emphasizes dual-picks
       const scores = {};
       Object.keys(earned).forEach(k => {
-        const ref = singlePickMax[k] || 1;
-        const ratio = earned[k] / ref;
+        const naturalFull = (singlePickMax[k] || 1) * 0.88;
+        const norm = earned[k] / naturalFull;
         let pct;
-        if (ratio <= 0.85) {
-          pct = Math.round(ratio * 100);
+        if (norm <= 0.94) {
+          pct = Math.round(norm * 100);
         } else {
-          // Headroom from 85% -> 100% rewards ★ 2x primary starring & double-downs
-          pct = Math.round(85 + 15 * Math.min(1, (ratio - 0.85) / 0.85));
+          pct = Math.round(94 + 6 * Math.min(1, (norm - 0.94) / 0.28));
         }
         scores[k] = clamp(pct, 5, 100);
       });
 
-      return buildResultObject(scores, motifCounts, totalWeight);
+      return buildResultObject(scores, motifCounts);
     }
 
-    function buildResultObject(scores, motifCounts = {}, totalWeight = 16) {
+    function buildResultObject(scores, motifCounts = {}) {
       const { t, p, e, l, c } = scores;
 
-      function getMotifShare(motifKey) {
+      // Normalized relative to how many times each motif actually appears in QUESTIONS
+      function getMotifAffinity(motifKey) {
         if (!motifKey) return 0;
+        const avail = Math.max(MOTIF_APPEARANCES[motifKey] || 1, 1);
         if (motifKey === "prog_mystic") {
-          const direct = motifCounts["prog_mystic"] || 0;
-          const overlap = Math.min(motifCounts["affirming"] || 0, motifCounts["theosophical"] || 0) * 1.35;
-          return (direct + overlap) / Math.max(totalWeight, 1);
+          const directRatio = (motifCounts["prog_mystic"] || 0) / avail;
+          const affRatio = (motifCounts["affirming"] || 0) / Math.max(MOTIF_APPEARANCES["affirming"] || 1, 1);
+          const theoRatio = (motifCounts["theosophical"] || 0) / Math.max(MOTIF_APPEARANCES["theosophical"] || 1, 1);
+          return Math.min(1.25, directRatio + Math.min(affRatio, theoRatio) * 0.85);
         }
-        return (motifCounts[motifKey] || 0) / Math.max(totalWeight, 1);
+        return Math.min(1.25, (motifCounts[motifKey] || 0) / avail);
       }
 
       let bestArch = ARCHETYPES[0];
@@ -1084,7 +1190,7 @@
           l - arch.target.l,
           (c - arch.target.c) * 0.85
         );
-        const motifBonus = Math.min(20, getMotifShare(arch.motif) * 54);
+        const motifBonus = Math.min(20, getMotifAffinity(arch.motif) * 16);
         const d = baseDist - motifBonus;
         if (d < bestDist) {
           bestDist = d;
@@ -1100,7 +1206,7 @@
           (l - th.l) * 0.78,
           (c - th.c) * 0.78
         );
-        const motifBonus = Math.min(16, getMotifShare(th.motif) * 46);
+        const motifBonus = Math.min(16, getMotifAffinity(th.motif) * 12.8);
         const sameArchBonus = (th.motif && th.motif === bestArch.motif) ? 5 : 0;
         return {
           ...th,
@@ -1118,7 +1224,8 @@
         scores,
         archetype: bestArch,
         primaryThinker,
-        shelfThinkers
+        shelfThinkers,
+        paradox: detectHybridParadox(scores)
       };
     }
 
@@ -1810,7 +1917,7 @@
             <div>
               <div class="font-bold text-verdigris text-base">${escapeHtml(state.friend.name)} invited you to compare sacramental profiles!</div>
               <p class="text-sm text-inkmuted mt-0.5">
-                Complete the 16 questions to plot your 5-axis polygon directly over ${escapeHtml(state.friend.name)}'s${state.friend.archetype ? ` (${escapeHtml(state.friend.archetype)})` : ""}.
+                Complete the 18 questions to plot your 5-axis polygon directly over ${escapeHtml(state.friend.name)}'s${state.friend.archetype ? ` (${escapeHtml(state.friend.archetype)})` : ""}.
               </p>
             </div>
           </div>
@@ -1861,7 +1968,7 @@
                 ` : `
                   <button type="button" data-action="start-quiz"
                           class="w-full sm:w-auto px-8 py-4 rounded-xl bg-burgundy hover:bg-burgundydark text-vellum font-bold text-base shadow-md transition">
-                    Begin the 16-Question Spectrum →
+                    Begin the 18-Question Spectrum →
                   </button>
                   <button type="button" data-action="demo-result"
                           class="w-full sm:w-auto px-6 py-4 rounded-xl bg-vellum hover:bg-goldsoft text-ink border-2 border-gold font-bold text-base transition">
@@ -1988,7 +2095,7 @@
 
       let rubricNote = "";
       if (qIdx === 0) rubricNote = "First Lesson · Pick 1 or 2 options that fit you.";
-      else if (qIdx === 7) rubricNote = "Halfway through the Ordo · Keep choosing honestly.";
+      else if (qIdx === 8) rubricNote = "Halfway through the Ordo · Keep choosing honestly.";
       else if (qIdx === QUESTIONS.length - 1) rubricNote = "Final Canon · Your Ex Libris seal awaits.";
 
       app.innerHTML = `
@@ -2257,11 +2364,11 @@
             </button>
             <button type="button" data-action="retake-quiz"
                     class="py-4 px-5 rounded-xl bg-parchmentdeep hover:bg-vellum text-ink border border-borderwarm font-bold text-base transition">
-              Retake 16 Questions
+              Retake 18 Questions
             </button>
           </section>
 
-          <!-- 3. YOUR DISPOSITION, JURISDICTIONS, ROOTS & 5-AXIS BREAKDOWN -->
+          <!-- 3. YOUR DISPOSITION, PARADOX CALLOUT, JURISDICTIONS, ROOTS & 5-AXIS BREAKDOWN -->
           <section class="missal-card rounded-2xl p-6 sm:p-8 space-y-6">
             <div>
               <div class="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">✠ Your Sacramental Disposition</div>
@@ -2269,6 +2376,21 @@
               <p class="text-base text-ink mt-3 leading-relaxed">
                 ${escapeHtml(arch.desc)}
               </p>
+
+              ${r.paradox ? `
+                <div class="mt-4 p-4 sm:p-5 rounded-xl bg-goldsoft/85 border border-gold border-l-4 border-l-burgundy shadow-sm">
+                  <div class="text-xs font-bold uppercase tracking-[0.16em] text-burgundy">
+                    ❖ Notable Hybrid Paradox
+                  </div>
+                  <div class="font-display text-lg font-bold text-ink mt-1">
+                    ${escapeHtml(r.paradox.title)}
+                  </div>
+                  <p class="text-sm text-ink mt-1 leading-relaxed">
+                    ${escapeHtml(r.paradox.desc)}
+                  </p>
+                </div>
+              ` : ''}
+
               <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="p-4 rounded-xl bg-burgundysoft/55 border border-burgundy/20">
                   <div class="text-xs font-bold uppercase tracking-widest text-burgundy">Example Jurisdictions &amp; Streams</div>
@@ -2443,8 +2565,7 @@
     function showDemoResult() {
       state.result = buildResultObject(
         { t: 84, p: 42, e: 76, l: 92, c: 68 },
-        { syriac_eastern: 5, lineage_bridge: 2 },
-        16
+        { syriac_eastern: 5, lineage_bridge: 2 }
       );
       state.view = "results";
       render();
@@ -2589,10 +2710,10 @@
 
     function copyShareableResult() {
       if (!state.result) return;
-      const { scores: s, archetype, primaryThinker, shelfThinkers } = state.result;
+      const { scores: s, archetype, primaryThinker, shelfThinkers, paradox } = state.result;
       const lines = [
         `✠ INDEPENDENS — Independent Catholic & ISM Spectrum`,
-        `Disposition: ${archetype.name}`,
+        `Disposition: ${archetype.name}${paradox ? ` (${paradox.title})` : ""}`,
         `“${archetype.motto}”`,
         `Traditionalist: ${s.t}% | Progressive: ${s.p}% | Esoteric: ${s.e}% | Liturgical Pomp: ${s.l}% | Convergent: ${s.c}%`,
         `Primary Historical Ecclesial Match: ${primaryThinker.name}`,
