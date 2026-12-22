@@ -219,9 +219,9 @@
 
   <!-- Top Liturgical Masthead (Valid HTML5 phrasing spans inside button) -->
   <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-borderwarm shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <button type="button" data-action="go-home" class="flex items-center gap-3 text-left group rounded-lg p-1 -ml-1">
-        <span class="w-11 h-11 rounded-xl bg-burgundy border-2 border-goldbright flex items-center justify-center shrink-0 shadow-sm group-hover:bg-burgundydark transition">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <button type="button" data-action="go-home" class="flex items-center gap-2 sm:gap-3 flex-1 basis-[12rem] min-w-0 text-left group rounded-lg p-1 -ml-1">
+        <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-burgundy border-2 border-goldbright flex items-center justify-center shrink-0 shadow-sm group-hover:bg-burgundydark transition">
           <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <circle cx="14" cy="14" r="10.5" stroke="#C5A059" stroke-width="1.4" stroke-dasharray="2 1.5" />
             <path d="M14 4.5V23.5M6.5 13H21.5" stroke="#FAF6EE" stroke-width="2.1" stroke-linecap="round" />
@@ -229,13 +229,13 @@
             <circle cx="14" cy="13" r="2.3" fill="#C5A059" />
           </svg>
         </span>
-        <span class="block">
-          <span class="font-display text-lg sm:text-xl font-extrabold tracking-wider text-burgundy block leading-none">INDEPENDENS</span>
+        <span class="block min-w-0">
+          <span class="font-display text-[min(1.125rem,5.2vw)] sm:text-xl font-extrabold tracking-wide sm:tracking-wider text-burgundy block leading-none">INDEPENDENS</span>
           <span class="text-xs text-inkmuted font-bold tracking-wide block mt-1">Independent Catholic &amp; ISM Spectrum</span>
         </span>
       </button>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 ml-auto">
         <button id="header-directory-btn" type="button" data-action="scroll-directory"
                 class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-parchmentdeep hover:bg-goldsoft border border-borderwarm text-ink text-sm font-bold transition">
           Dispositions
@@ -537,7 +537,7 @@
         name: "Affirming & Inclusive Sacramentalist",
         stream: "Affirming & Critical",
         category: "Traditional-Progressive · Open Table · Inclusive Orders",
-        examples: "Catholic Apostolic Church of Antioch (Spruit post-2009 branch), Ecumenical Catholic Communion (ECC) & Inclusive Catholic parishes",
+        examples: "Catholic Apostolic Church of Antioch (Spruit–Newman branch), Ecumenical Catholic Communion (ECC) & Inclusive Catholic parishes",
         motto: "Valid sacraments, wide-open altar rails, and zero institutional gatekeeping.",
         desc: "You hold together recognizable Catholic liturgy and valid apostolic sacraments with wholehearted progressive inclusion—women's and LGBTQ+ ordination, an open communion rail, and active pastoral justice.",
         roots: "Pioneered early in the ISM by Herman Adrian and Matriarch Meri Louise Spruit's women's ordinations (carried forward in a grounded Catholic key by CACA under Bp. Mark Newman) alongside the Ecumenical Catholic Communion.",
@@ -565,7 +565,7 @@
         name: "Progressive-Mystical & Liberal Sacramentalist",
         stream: "Esoteric & Mystical",
         category: "Progressive Christian · Liberal-Catholic Mysticism",
-        examples: "Ascension Alliance / Australian Church of Antioch (Spruit mystica aeterna branch), Young Rite & progressive Liberal Catholic synods",
+        examples: "Ascension Alliance / Australian Church of Antioch (Spruit mystical branch), Young Rite & progressive Liberal Catholic synods",
         motto: "Inclusive progressive Christianity wedded to a radiant, mystical Liberal-Catholic altar.",
         desc: "You bridge progressive Christian openness and social inclusion with the esoteric sacramental grace of the Liberal Catholic tradition—celebrating feminine and masculine faces of the Divine without frozen Edwardian formalism.",
         roots: "Grew out of Archbishop Herman Adrian Spruit's 1958 Church of Antioch synthesis of Liberal Catholic succession and progressive mysticism, flourishing today in the Australian Church of Antioch / Ascension Alliance and progressive LCC renewals.",
@@ -1975,7 +1975,7 @@
       document.getElementById("header-retake-btn").classList.toggle("hidden", !isResults);
       const dirBtn = document.getElementById("header-directory-btn");
       if (dirBtn) {
-        dirBtn.classList.toggle("hidden", state.view === "quiz" || state.view === "loading");
+        dirBtn.classList.toggle("sm:inline-flex", !(state.view === "quiz" || state.view === "loading"));
       }
 
       // Results-only sticky bottom bar, footer clearance & toast elevation
@@ -2105,7 +2105,7 @@
             <div class="corner-flourish corner-br"></div>
 
             <div class="text-center max-w-2xl mx-auto">
-              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-burgundy bg-burgundysoft border border-burgundy/25 px-4 py-1.5 rounded-full">
+              <div class="inline-flex max-w-full items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-burgundy bg-burgundysoft border border-burgundy/25 px-4 py-1.5 rounded-full">
                 <span>✠</span>
                 <span>Independent Catholic &amp; Sacramental Spectrum</span>
                 <span>✠</span>
